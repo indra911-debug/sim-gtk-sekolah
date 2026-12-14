@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diagnostik SIM GTK Sekolah</title>
+<style>
+:root{--ink:#172235;--muted:#5d6b80;--line:#d9e0ea;--bg:#f5f7fb;--ok:#0f7a55;--bad:#b42318;--warn:#8a5a00;--blue:#2864dc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,"Segoe UI",Arial,sans-serif}
+main{max-width:900px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:23px;margin:0 0 4px}h2{font-size:16px;margin:0 0 5px}
+p{margin:6px 0}.muted{color:var(--muted);font-size:13px}
+code{background:#eef2f8;padding:2px 5px;border-radius:5px;font-size:12px;word-break:break-all}
+button{font:inherit;cursor:pointer;border:0;border-radius:9px;padding:11px 16px;background:var(--blue);color:#fff;font-weight:650}
+button.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}
+button:disabled{opacity:.55;cursor:wait}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.summary,.test{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.summary{display:none;border-width:2px}
+.testhead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.status{font-weight:750;font-size:13px;white-space:nowrap}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}.neutral{color:var(--muted)}
+pre{background:#f0f3f8;border-radius:8px;padding:10px;margin:8px 0 0;white-space:pre-wrap;word-break:break-word;font-size:12px;max-height:230px;overflow:auto}
+details{margin-top:8px}summary{cursor:pointer;color:#42526a;font-size:12px}
+.small{font-size:12px}.notice{background:#fff9e9;border:1px solid #f5e6bd;color:#80601d;border-radius:10px;padding:12px;margin:14px 0;font-size:12px}
+.progress{height:8px;background:#e8edf5;border-radius:20px;overflow:hidden;margin:12px 0}.progress>div{height:100%;width:0;background:var(--blue);transition:width .2s}
+</style>
+</head>
+<body>
+<main>
+<h1>Diagnostik SIM GTK Sekolah</h1>
+<p class="muted">Pemeriksaan koneksi, publikasi frontend, API backend, sesi login, dan akses fitur. Tes ini bersifat baca-saja: tidak membuat, mengubah, atau menghapus data.</p>
+<p class="muted">Halaman: <code id="asal"></code></p>
+<p class="muted">API Worker: <code id="workerLabel"></code></p>
+<div class="notice">Jalankan halaman ini dari GitHub Pages yang sama dengan portal SIM GTK. Untuk tes fitur yang memerlukan login, masuk dahulu ke portal pada tab lain dengan akun yang ingin diperiksa. Halaman ini membaca token sesi dari sessionStorage pada origin yang sama; token tidak ditampilkan atau disalin ke laporan.</div>
+<div class="bar">
+  <button id="btnSemua">Jalankan semua pemeriksaan</button>
+  <button id="btnSalin" class="sec">Salin laporan</button>
+</div>
+<div class="progress"><div id="progressFill"></div></div>
+<div id="summary" class="summary"></div>
+<div id="hasil"></div>
+<script>
+const GAS_URL='https://script.google.com/macros/s/AKfycby_QFQRtD5FJNdFtIUgZMoSel7SpicEm7nnouEwAwsSdVSM7yQ99h8_IJVmZH88hSrQ/exec';
+const WORKER_URL='https://sim-gtk-api.indrasaputra933.workers.dev';
+const EXPECTED_FRONTEND=['apiProfilSaya','apiAdministrasiSaya','apiMonitoringBidang','apiDashboardSekolah','schoolNav','profileNav','administrationNav'];
+const tests=[
+{id:'front',title:'1. File frontend GitHub Pages',desc:'Memastikan index.html yang diterbitkan memuat menu dan pemanggilan fitur baru.',run:testFrontend},
+{id:'gasget',title:'2. Apps Script langsung — GET ping',desc:'Memeriksa apakah Web App Apps Script menjawab permintaan ping.',run:()=>requestTest(GAS_URL+'?api=ping','GET',null,'Ping Apps Script')},
+{id:'gaspost',title:'3. Apps Script langsung — POST tanpa sesi',desc:'Galat sesi tidak valid adalah jawaban normal untuk tes tanpa token.',run:()=>requestTest(GAS_URL,'POST',{action:'apiKategoriDokumen',token:'tes-tanpa-sesi',args:[]},'POST Apps Script')},
+{id:'workerget',title:'4. Cloudflare Worker — GET',desc:'Memeriksa apakah Worker dapat dijangkau dan mengembalikan JSON.',run:()=>requestTest(WORKER_URL,'GET',null,'GET Worker')},
+{id:'workerpost',title:'5. Cloudflare Worker — POST tanpa sesi',desc:'Memeriksa jalur POST Worker menuju Apps Script. Galat sesi tidak valid diharapkan.',run:()=>requestTest(WORKER_URL,'POST',{action:'apiKategoriDokumen',token:'tes-tanpa-sesi',args:[]},'POST Worker')},
+{id:'session',title:'6. Sesi login pada browser ini',desc:'Mendeteksi sesi SIM GTK tersimpan tanpa menampilkan token.',run:testSession},
+{id:'loginapi',title:'7. Validasi sesi melalui API',desc:'Jika sesi tersedia, memeriksa apakah backend mengenalinya.',run:testLoginApi},
+{id:'profile',title:'8. API Profil Saya',desc:'Memeriksa endpoint profil untuk akun yang sedang login.',run:()=>authedTest('apiProfilSaya',[])},
+{id:'administrasi',title:'9. API Administrasi Saya',desc:'Memeriksa endpoint daftar kewajiban administrasi.',run:()=>authedTest('apiAdministrasiSaya',[])},
+{id:'monitoring',title:'10. API Monitoring Bidang',desc:'Diuji hanya jika akun memiliki scope monitoring.',run:testMonitoring},
+{id:'school',title:'11. API Dashboard Sekolah',desc:'Diuji hanya untuk ADMIN atau KEPALA_SEKOLAH.',run:testSchool}
+];
+const results={};let sessionToken='';let user=null;
+document.getElementById('asal').textContent=location.origin;
+document.getElementById('workerLabel').textContent=WORKER_URL;
+function card(t){const d=document.createElement('section');d.className='test';d.id='card-'+t.id;const head=document.createElement('div');head.className='testhead';const left=document.createElement('div');const h=document.createElement('h2');h.textContent=t.title;const desc=document.createElement('div');desc.className='muted';desc.textContent=t.desc;left.append(h,desc);const st=document.createElement('div');st.className='status neutral';st.id='st-'+t.id;st.textContent='Belum diuji';head.append(left,st);const detail=document.createElement('pre');detail.id='detail-'+t.id;detail.hidden=true;d.append(head,detail);document.getElementById('hasil').append(d)}
+tests.forEach(card);
+function setResult(id,status,detail,kind='warn'){results[id]={status,detail};const st=document.getElementById('st-'+id);st.textContent=status;st.className='status '+kind;const pre=document.getElementById('detail-'+id);pre.textContent=detail||'';pre.hidden=!detail}
+async function fetchJson(url,method='GET',body=null,token=null){
+ const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),25000);
+ const opt={method,signal:ctl.signal};
+ if(body){opt.headers={'Content-Type':'text/plain;charset=utf-8'};opt.body=JSON.stringify(body)}
+ const start=performance.now();
+ try{const r=await fetch(url,opt);const raw=await r.text();let data=null;try{data=JSON.parse(raw)}catch(e){}
+ return {http:r.status,ms:Math.round(performance.now()-start),type:r.headers.get('content-type')||'?',raw:raw.slice(0,900),data}}
+ finally{clearTimeout(timer)}
+}
+async function requestTest(url,method,body,label){
+ try{const r=await fetchJson(url,method,body);let ok=false;
+ if(label==='Ping Apps Script')ok=!!r.data&&r.data.ok===true;
+ else if(label==='GET Worker')ok=!!r.data&&r.data.ok===true;
+ else ok=!!r.data&&r.data.ok===false&&/sesi login/i.test(r.data.error||'');
+ setResult(label==='Ping Apps Script'?'gasget':label==='GET Worker'?'workerget':url===GAS_URL?'gaspost':'workerpost',ok?'LULUS':'PERLU DIPERIKSA',`HTTP ${r.http} | ${r.ms} ms | ${r.type}\n${r.raw}`,ok?'ok':'warn');
+ }catch(e){setResult(label==='Ping Apps Script'?'gasget':label==='GET Worker'?'workerget':url===GAS_URL?'gaspost':'workerpost','GAGAL',`${e.name||'Error'}: ${e.message||e}\nKemungkinan: URL salah, jaringan bermasalah, timeout, atau CORS memblokir pembacaan respons.`,'bad')}
+}
+async function testFrontend(){
+ try{const r=await fetch('./index.html?diagnostic='+Date.now(),{cache:'no-store'});const txt=await r.text();const missing=EXPECTED_FRONTEND.filter(x=>!txt.includes(x));const ok=r.ok&&missing.length===0;
+ setResult('front',ok?'LULUS':'VERSI BELUM SESUAI',`HTTP ${r.status}\nUkuran terbaca: ${txt.length} karakter\nPemeriksaan penanda: ${EXPECTED_FRONTEND.length-missing.length}/${EXPECTED_FRONTEND.length}\n${missing.length?'Belum ditemukan: '+missing.join(', '):'Semua penanda fitur baru ditemukan.'}`,ok?'ok':'bad');
+ }catch(e){setResult('front','GAGAL',e.message||String(e),'bad')}
+}
+function testSession(){
+ try{sessionToken=sessionStorage.getItem('SIMGTK_SESSION')||'';if(!sessionToken){setResult('session','BELUM ADA SESI','Tidak ditemukan SIMGTK_SESSION pada origin ini. Login di portal GitHub Pages dahulu, lalu buka halaman tes pada origin yang sama.','warn');return}
+ setResult('session','TOKEN TERDETEKSI','Sesi tersimpan ditemukan. Nilai token sengaja tidak ditampilkan.','ok');
+ }catch(e){setResult('session','TIDAK DAPAT DIBACA',e.message||String(e),'bad')}
+}
+async function api(action,args=[]){
+ if(!sessionToken)throw new Error('Tidak ada sesi login. Login ke portal SIM GTK pada origin yang sama terlebih dahulu.');
+ const r=await fetchJson(WORKER_URL,'POST',{action,token:sessionToken,args});
+ if(!r.data)throw new Error(`Respons bukan JSON. HTTP ${r.http}: ${r.raw}`);
+ if(!r.data.ok)throw new Error(r.data.error||'API mengembalikan ok=false');
+ return r.data.data;
+}
+async function testLoginApi(){
+ if(!sessionToken){setResult('loginapi','TIDAK DIUJI','Tidak ada sesi login.','warn');return}
+ try{const d=await api('apiLogin',[]);user=d.user||null;setResult('loginapi','LULUS',`Sesi diterima.\nPeran: ${user?.peran||'tidak tersedia'}\nEmail: ${user?.email||'tidak tersedia'}`,'ok')}
+ catch(e){setResult('loginapi','GAGAL',e.message||String(e),'bad')}
+}
+async function authedTest(action,args){
+ if(!sessionToken){setResult(action==='apiProfilSaya'?'profile':'administrasi','TIDAK DIUJI','Login belum tersedia pada halaman tes.','warn');return}
+ try{const d=await api(action,args);const count=Array.isArray(d)?d.length:(d&&typeof d==='object'?Object.keys(d).length:'—');setResult(action==='apiProfilSaya'?'profile':'administrasi','LULUS',`API ${action} merespons sukses.\nBentuk data: ${Array.isArray(d)?'array':typeof d}\nJumlah elemen/kunci tingkat atas: ${count}`,'ok')}
+ catch(e){setResult(action==='apiProfilSaya'?'profile':'administrasi','GAGAL',e.message||String(e),'bad')}
+}
+async function testMonitoring(){
+ if(!sessionToken){setResult('monitoring','TIDAK DIUJI','Login belum tersedia.','warn');return}
+ try{const p=await api('apiProfilSaya',[]);const scopes=p?.profil?.scopeMonitoring||[];
+ if(!scopes.length){setResult('monitoring','TIDAK BERLAKU','Akun ini tidak memiliki scope monitoring. Ini normal untuk akun tanpa tugas Waka.','warn');return}
+ const d=await api('apiMonitoringBidang',[scopes[0]]);
+ setResult('monitoring','LULUS',`Scope akun: ${scopes.join(', ')}\nAPI monitoring untuk "${scopes[0]}" merespons sukses.\nBentuk data: ${Array.isArray(d)?'array':typeof d}`,'ok')
+ }catch(e){setResult('monitoring','GAGAL',e.message||String(e),'bad')}
+}
+async function testSchool(){
+ if(!sessionToken){setResult('school','TIDAK DIUJI','Login belum tersedia.','warn');return}
+ try{if(!user){const d=await api('apiLogin',[]);user=d.user||null}
+ if(!['ADMIN','KEPALA_SEKOLAH'].includes(user?.peran)){setResult('school','TIDAK BERLAKU',`Peran ${user?.peran||'tidak diketahui'} tidak seharusnya mengakses Dashboard Sekolah.`,'warn');return}
+ await api('apiDashboardSekolah',[]);
+ setResult('school','LULUS','API Dashboard Sekolah merespons sukses untuk peran '+user.peran+'.','ok')
+ }catch(e){setResult('school','GAGAL',e.message||String(e),'bad')}
+}
+function makeSummary(){
+ const vals=Object.values(results);const ok=vals.filter(x=>x.status==='LULUS').length;const bad=vals.filter(x=>x.status==='GAGAL'||x.status==='VERSI BELUM SESUAI').length;const not=vals.length-ok-bad;
+ const s=document.getElementById('summary');s.style.display='block';s.innerHTML='';
+ const h=document.createElement('h2');h.textContent='Ringkasan pemeriksaan';const p=document.createElement('p');p.textContent=`Lulus: ${ok} | Gagal/perlu perbaikan: ${bad} | Belum diuji/tidak berlaku: ${not}.`;
+ const note=document.createElement('p');note.className='muted';note.textContent='Status “Tidak berlaku” atau “Belum diuji” tidak otomatis berarti sistem rusak. Contohnya, akun Guru biasa memang tidak memiliki akses Dashboard Sekolah.';
+ s.append(h,p,note)
+}
+document.getElementById('btnSemua').addEventListener('click',async function(){
+ this.disabled=true;document.getElementById('summary').style.display='none';Object.keys(results).forEach(k=>delete results[k]);
+ const fill=document.getElementById('progressFill');let done=0;
+ for(const t of tests){try{await t.run()}catch(e){setResult(t.id,'GAGAL',e.message||String(e),'bad')}done++;fill.style.width=(done/tests.length*100)+'%'}
+ makeSummary();this.disabled=false;
+});
+document.getElementById('btnSalin').addEventListener('click',async function(){
+ const lines=['LAPORAN DIAGNOSTIK SIM GTK','Halaman: '+location.origin,'Waktu: '+new Date().toLocaleString('id-ID'),''];
+ tests.forEach(t=>{const r=results[t.id];lines.push('== '+t.title+' ==',r?`[${r.status}]\n${r.detail}`:'[BELUM DIUJI]','')});
+ try{await navigator.clipboard.writeText(lines.join('\n'));this.textContent='Laporan tersalin'}catch(e){this.textContent='Gagal menyalin'}
+ setTimeout(()=>this.textContent='Salin laporan',1800)
+});
+</script>
+</main>
+</body>
+</html>
