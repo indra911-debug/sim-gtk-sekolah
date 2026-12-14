@@ -267,10 +267,41 @@ function renderPercent(v){return v===null||v===undefined?'Belum dikonfigurasi':N
 function loadProfile(){
   if(!idToken)return;
   callApi('apiProfilSaya',[],r=>{
-    const p=r.profil||{}; const a=r.akun||{};
-    const fields=[['Nama Lengkap',p.nama||a.nama],['NIP',p.nip],['ID GTK',p.id||a.idGtk],['Email',p.email||a.email],['Kategori GTK',p.kategori],['Jenis PTK',p.jenisPtk],['Status Kepegawaian',p.statusKepegawaian],['Jabatan',p.jabatan],['Mata Pelajaran',p.mataPelajaran],['Tugas Tambahan',(p.tugasTambahan||[]).join(', ')||'-']];
+    const p=r.profil||{}; const a=r.akun||{}; const t=r.tambahan||{};
+    const labels={
+      NUPTK:'NUPTK',TEMPAT_LAHIR:'Tempat Lahir',TANGGAL_LAHIR:'Tanggal Lahir',
+      JENIS_KELAMIN:'Jenis Kelamin',AGAMA:'Agama',ALAMAT:'Alamat Jalan',
+      RT:'RT',RW:'RW',DUSUN:'Nama Dusun',DESA_KELURAHAN:'Desa/Kelurahan',
+      KECAMATAN:'Kecamatan',KODE_POS:'Kode Pos',NO_HP:'Nomor HP',
+      EMAIL_DATA:'Email pada Data GTK',TMT_PENGANGKATAN:'TMT Pengangkatan',
+      PANGKAT_GOLONGAN:'Pangkat/Golongan',PENDIDIKAN_TERAKHIR:'Pendidikan Terakhir',
+      JURUSAN_PENDIDIKAN:'Jurusan Pendidikan',STATUS_SERTIFIKASI:'Status Sertifikasi',
+      NOMOR_SERTIFIKAT_PENDIDIK:'Nomor Sertifikat Pendidik',TAHUN_AKTIF:'Tahun Aktif'
+    };
+    const fields=[
+      ['Nama Lengkap',p.nama||a.nama],['NIP',p.nip],['NUPTK',t.NUPTK],
+      ['ID GTK',p.id||a.idGtk],['Email Login',p.email||a.email],
+      ['Kategori GTK',p.kategori],['Jenis PTK',p.jenisPtk],
+      ['Status Kepegawaian',p.statusKepegawaian],['Jabatan',p.jabatan],
+      ['Mata Pelajaran',p.mataPelajaran],
+      ['Tugas Tambahan',(p.tugasTambahan||[]).join(', ')||'-']
+    ];
+    Object.keys(labels).forEach(k=>fields.push([labels[k],t[k]]));
     const foto=r.fotoDataUrl||'';
-    document.getElementById('profileBox').innerHTML='<div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:20px"><div style="width:112px;height:112px;border-radius:50%;overflow:hidden;background:#edf3ff;display:grid;place-items:center;border:2px solid #dce6f5">'+(foto?'<img src="'+foto+'" alt="Foto profil" style="width:100%;height:100%;object-fit:cover">':'<span style="font-size:42px">👤</span>')+'</div><div><h2 style="font-size:19px">'+esc(p.nama||a.nama||'Profil GTK')+'</h2><div class="muted">'+esc(p.mataPelajaran||'Mata pelajaran belum diisi pada DATA_GTK')+'</div><div class="field" style="margin:10px 0 0"><label>Unggah foto profil (JPG/PNG, maksimal 1 MB)</label><input id="fotoProfilFile" type="file" accept="image/jpeg,image/png"><button class="btn primary" onclick="simpanFotoProfil()">Simpan foto</button><span id="fotoMessage" class="muted"></span></div></div></div><div class="formgrid">'+fields.map(x=>'<div><div class="muted">'+esc(x[0])+'</div><b>'+esc(x[1]||'-')+'</b></div>').join('')+'</div>';
+    document.getElementById('profileBox').innerHTML=
+      '<div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:20px">'+
+        '<div style="width:112px;height:112px;border-radius:50%;overflow:hidden;background:#edf3ff;display:grid;place-items:center;border:2px solid #dce6f5">'+
+          (foto?'<img src="'+foto+'" alt="Foto profil" style="width:100%;height:100%;object-fit:cover">':'<span style="font-size:42px">👤</span>')+
+        '</div><div><h2 style="font-size:19px">'+esc(p.nama||a.nama||'Profil GTK')+'</h2>'+
+        '<div class="muted">'+esc(p.mataPelajaran||p.jabatan||'Data GTK Sekolah')+'</div>'+
+        '<div class="field" style="margin:10px 0 0"><label>Unggah foto profil (JPG/PNG, maksimal 1 MB)</label>'+
+        '<input id="fotoProfilFile" type="file" accept="image/jpeg,image/png">'+
+        '<button class="btn primary" onclick="simpanFotoProfil()">Simpan foto</button>'+
+        '<span id="fotoMessage" class="muted"></span></div></div></div>'+
+      '<h2 style="margin:8px 0 14px">Data Lengkap GTK</h2>'+
+      '<div class="gtk-detail-grid">'+fields.map(x=>
+        '<div class="gtk-detail-item"><small>'+esc(x[0])+'</small><b>'+esc(x[1]||'-')+'</b></div>'
+      ).join('')+'</div>';
   },e=>document.getElementById('profileBox').textContent=e.message||String(e));
 }
 function simpanFotoProfil(){
