@@ -180,11 +180,15 @@ function renderGtkCards(){
   const host=document.getElementById('gtkCards');if(!host)return;
   const q=(document.getElementById('gtkSearch')?.value||'').toLowerCase().trim();
   const f=(document.getElementById('gtkFilter')?.value||'').toUpperCase();
+  const norm=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  const isTendik=p=>{const k=norm(p.kategori),j=norm(p.jenisPtk);return k.includes('tendik')||k.includes('tenaga kependidikan')||/tenaga kependidikan|tenaga administrasi|tata usaha|operator sekolah|pustakawan|laboran|teknisi|penjaga sekolah|administrasi sekolah/.test(j);};
+  const isKepala=p=>norm(p.kategori).includes('kepala sekolah')||norm(p.jenisPtk).includes('kepala sekolah');
+  const isGuru=p=>!isTendik(p)&&(norm(p.kategori).includes('guru')||norm(p.jenisPtk).includes('guru'));
   const rows=gtkProfiles.filter(x=>{
     const p=x.profil||{},t=x.tambahan||{};
     const hay=[p.id,p.nama,p.nip,p.email,p.kategori,p.jenisPtk,p.mataPelajaran,(p.tugasTambahan||[]).join(' '),...Object.values(t)].join(' ').toLowerCase();
-    const category=(p.kategori+' '+p.jenisPtk).toUpperCase();
-    return (!q||hay.includes(q))&&(!f||(f==='KEPALA'?category.includes('KEPALA'):category.includes(f)));
+    const matchCategory=!f||(f==='KEPALA'?isKepala(p):f==='TENDIK'?isTendik(p):isGuru(p));
+    return (!q||hay.includes(q))&&matchCategory;
   });
   host.innerHTML=rows.map((x,i)=>{
     const p=x.profil||{};const foto=x.fotoDataUrl||'';const initials=(p.nama||'GTK').split(/\s+/).slice(0,2).map(z=>z[0]||'').join('').toUpperCase();
@@ -194,12 +198,26 @@ function renderGtkCards(){
 function lihatDetailGtk(id){
   const x=gtkProfiles.find(z=>String((z.profil||{}).id)===String(id));if(!x)return;
   const p=x.profil||{},t=x.tambahan||{},foto=x.fotoDataUrl||'';
-  const labels={NUPTK:'NUPTK',TEMPAT_LAHIR:'Tempat Lahir',TANGGAL_LAHIR:'Tanggal Lahir',JENIS_KELAMIN:'Jenis Kelamin',AGAMA:'Agama',ALAMAT:'Alamat',NO_HP:'Nomor HP',PANGKAT_GOLONGAN:'Pangkat/Golongan',PENDIDIKAN_TERAKHIR:'Pendidikan Terakhir',JURUSAN_PENDIDIKAN:'Jurusan Pendidikan',STATUS_SERTIFIKASI:'Status Sertifikasi',NOMOR_SERTIFIKAT_PENDIDIK:'Nomor Sertifikat Pendidik',TAHUN_AKTIF:'Tahun Aktif'};
-  const fields=[['ID GTK',p.id],['Nama Lengkap',p.nama],['NIP',p.nip],['NUPTK',t.NUPTK],['Email',p.email],['Kategori GTK',p.kategori],['Jenis PTK',p.jenisPtk],['Status Kepegawaian',p.statusKepegawaian],['Jabatan',p.jabatan],['Mata Pelajaran',p.mataPelajaran],['Tugas Tambahan',(p.tugasTambahan||[]).join(', ')],...Object.keys(labels).filter(k=>!['NUPTK','TAHUN_AKTIF'].includes(k)).map(k=>[labels[k],t[k]]),['Tahun Aktif',t.TAHUN_AKTIF]];
+  const labels={NUPTK:'NUPTK',TEMPAT_LAHIR:'Tempat Lahir',TANGGAL_LAHIR:'Tanggal Lahir',JENIS_KELAMIN:'Jenis Kelamin',AGAMA:'Agama',ALAMAT:'Alamat',DESA_KELURAHAN:'Desa/Kelurahan',KECAMATAN:'Kecamatan',NO_HP:'Nomor HP',EMAIL_DATA:'Email pada data GTK',TMT_PENGANGKATAN:'TMT Pengangkatan',PANGKAT_GOLONGAN:'Pangkat/Golongan',PENDIDIKAN_TERAKHIR:'Pendidikan Terakhir',JURUSAN_PENDIDIKAN:'Jurusan Pendidikan',STATUS_SERTIFIKASI:'Status Sertifikasi',NOMOR_SERTIFIKAT_PENDIDIK:'Nomor Sertifikat Pendidik',TAHUN_AKTIF:'Tahun Aktif'};
+  const fields=[['ID GTK',p.id],['Nama Lengkap',p.nama],['NIP',p.nip],['NUPTK',t.NUPTK],['Email Akun',p.email],['Email Data GTK',t.EMAIL_DATA],['Kategori GTK',p.kategori],['Jenis PTK',p.jenisPtk],['Status Kepegawaian',p.statusKepegawaian],['Jabatan',p.jabatan],['Mata Pelajaran',p.mataPelajaran],['Tugas Tambahan',(p.tugasTambahan||[]).join(', ')],...Object.keys(labels).filter(k=>!['NUPTK','TAHUN_AKTIF'].includes(k)).map(k=>[labels[k],t[k]]),['Tahun Aktif',t.TAHUN_AKTIF]];
   document.getElementById('gtkCards').style.display='none';
   const d=document.getElementById('gtkDetail');d.style.display='block';
-  d.innerHTML='<button class="btn light" onclick="tutupDetailGtk()">← Kembali ke daftar GTK</button><div class="card panel" style="margin-top:14px"><div class="gtk-detail-head">'+(foto?'<img class="gtk-detail-photo" src="'+foto+'" alt="Foto profil">':'<div class="gtk-detail-photo gtk-initial">'+esc((p.nama||'GTK').split(/\s+/).slice(0,2).map(z=>z[0]||'').join('').toUpperCase())+'</div>')+'<div><h2 style="font-size:22px">'+esc(p.nama||'-')+'</h2><div class="muted">'+esc(p.jabatan||p.jenisPtk||'')+'</div><div class="muted">'+esc(p.mataPelajaran||'Mata pelajaran belum diisi')+'</div></div></div><div class="gtk-detail-grid">'+fields.filter(a=>String(a[1]||'').trim()).map(a=>'<div class="gtk-detail-item"><small>'+esc(a[0])+'</small><b>'+esc(a[1])+'</b></div>').join('')+'</div></div>';
+  const editButton=currentUser&&currentUser.peran==='ADMIN'?'<button class="btn primary" style="margin-top:14px" onclick="formEditGtk(\''+esc(p.id)+'\')">Edit data GTK</button>':'';
+  d.innerHTML='<button class="btn light" onclick="tutupDetailGtk()">← Kembali ke daftar GTK</button><div class="card panel" style="margin-top:14px"><div class="gtk-detail-head">'+(foto?'<img class="gtk-detail-photo" src="'+foto+'" alt="Foto profil">':'<div class="gtk-detail-photo gtk-initial">'+esc((p.nama||'GTK').split(/\s+/).slice(0,2).map(z=>z[0]||'').join('').toUpperCase())+'</div>')+'<div><h2 style="font-size:22px">'+esc(p.nama||'-')+'</h2><div class="muted">'+esc(p.jabatan||p.jenisPtk||'')+'</div><div class="muted">'+esc(p.mataPelajaran||'Mata pelajaran belum diisi')+'</div></div></div><div class="gtk-detail-grid">'+fields.filter(a=>String(a[1]||'').trim()).map(a=>'<div class="gtk-detail-item"><small>'+esc(a[0])+'</small><b>'+esc(a[1])+'</b></div>').join('')+'</div>'+editButton+'</div>';
   d.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function formEditGtk(id){
+  if(!currentUser||currentUser.peran!=='ADMIN'){alert('Hanya ADMIN yang dapat mengedit data GTK.');return;}
+  const x=gtkProfiles.find(z=>String((z.profil||{}).id)===String(id));if(!x)return;
+  const p=x.profil||{},t=x.tambahan||{};
+  const defs=[['NAMA_LENGKAP','Nama Lengkap',p.nama],['NIP','NIP',p.nip],['NUPTK','NUPTK',t.NUPTK],['JENIS_KELAMIN','Jenis Kelamin (L/P)',t.JENIS_KELAMIN],['TEMPAT_LAHIR','Tempat Lahir',t.TEMPAT_LAHIR],['TANGGAL_LAHIR','Tanggal Lahir',t.TANGGAL_LAHIR],['AGAMA','Agama',t.AGAMA],['KATEGORI','Kategori GTK',p.kategori],['JENIS_PTK','Jenis PTK',p.jenisPtk],['STATUS_KEPEGAWAIAN','Status Kepegawaian',p.statusKepegawaian],['MATA_PELAJARAN','Mata Pelajaran',p.mataPelajaran],['JABATAN','Jabatan',p.jabatan],['TUGAS_TAMBAHAN','Tugas Tambahan (pisahkan dengan koma)',(p.tugasTambahan||[]).join(', ')],['PANGKAT_GOLONGAN','Pangkat/Golongan',t.PANGKAT_GOLONGAN],['PENDIDIKAN_TERAKHIR','Pendidikan Terakhir',t.PENDIDIKAN_TERAKHIR],['JURUSAN_PENDIDIKAN','Jurusan Pendidikan',t.JURUSAN_PENDIDIKAN],['NO_HP','Nomor HP',t.NO_HP],['EMAIL_DATA','Email pada data GTK',t.EMAIL_DATA],['ALAMAT','Alamat',t.ALAMAT],['DESA_KELURAHAN','Desa/Kelurahan',t.DESA_KELURAHAN],['KECAMATAN','Kecamatan',t.KECAMATAN],['TMT_PENGANGKATAN','TMT Pengangkatan',t.TMT_PENGANGKATAN]];
+  const d=document.getElementById('gtkDetail');
+  d.innerHTML='<button class="btn light" onclick="lihatDetailGtk(\''+esc(id)+'\')">← Batal / kembali</button><div class="card panel" style="margin-top:14px"><h2>Edit Data GTK</h2><p class="muted">ID GTK: '+esc(id)+' (tidak dapat diubah). Kolom yang tidak tersedia di DATA_GTK akan diabaikan.</p><div class="formgrid">'+defs.map((a,i)=>'<div class="field"><label>'+esc(a[1])+'</label><input id="gtkEdit'+i+'" data-key="'+a[0]+'" value="'+esc(a[2]||'')+'"></div>').join('')+'</div><button class="btn primary" style="margin-top:16px" onclick="simpanEditGtk(\''+esc(id)+'\')">Simpan perubahan</button><span id="gtkEditMsg" class="muted" style="margin-left:10px"></span></div>';
+}
+function simpanEditGtk(id){
+  const msg=document.getElementById('gtkEditMsg');msg.textContent='Menyimpan…';
+  const data={};document.querySelectorAll('[id^="gtkEdit"][data-key]').forEach(el=>data[el.dataset.key]=el.value);
+  callApi('apiAdminSimpanDataGtk',[{idGtk:id,data:data}],r=>{msg.textContent=r.message||'Tersimpan.';loadGtk();setTimeout(()=>lihatDetailGtk(id),500);},e=>msg.textContent=e.message||String(e));
 }
 function tutupDetailGtk(){document.getElementById('gtkDetail').style.display='none';document.getElementById('gtkCards').style.display='grid';}
 
