@@ -82,6 +82,44 @@ td{font-size:12px}
  .stat{min-height:100px;padding:14px}.panel{padding:16px}
 }
 
+
+/* SIM GTK v2: gaya dashboard sekolah (acuan Educanize), satu blok akhir yang menggantikan lapisan sebelumnya */
+:root{--navy:#0b1b3a;--blue:#2563eb;--bg:#f4f7fc;--line:#e6ebf4}
+body{background:#f4f7fc}
+.sidebar{width:256px;background:#0b1b3a;box-shadow:none}
+.main{margin-left:256px;width:calc(100% - 256px)}
+.brand{border-bottom:1px solid #ffffff1a}
+.label{color:#7f93b8;font-size:11px;letter-spacing:.8px}
+.nav button{border-radius:12px;color:#c5d2ea;font-weight:600;border:0;transform:none}
+.nav button:hover{background:#ffffff14;transform:none}
+.nav button.active{background:#2563eb;color:#fff;box-shadow:0 8px 18px #2563eb55}
+.sidefoot{background:#13284f;border-radius:14px;padding:14px;color:#a9bad8}
+.top{background:#fff;border-bottom:1px solid #e6ebf4;box-shadow:none}
+.card{border:1px solid #e6ebf4;border-radius:16px;box-shadow:0 2px 10px #0b1b3a0a}
+.welcome h1{font-size:26px;color:#0b1b3a}
+.stat{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.stat .value{font-size:32px;font-weight:800;color:#0b1b3a}
+.stat .note{color:#16a34a;font-weight:600;font-size:11px}
+.ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:20px;background:#e6eeff;color:#2563eb}
+.grid>.stat:nth-child(2) .ico{background:#dcf7e8;color:#16a34a}
+.grid>.stat:nth-child(3) .ico{background:#ece4ff;color:#7c3aed}
+.grid>.stat:nth-child(4) .ico{background:#ffeedd;color:#ea7a12}
+.quick{border-radius:16px;border:1px solid #e6ebf4;background:#fff}
+.quickgrid>.quick:nth-child(3n+1) .quickicon{background:#e6eeff;color:#2563eb}
+.quickgrid>.quick:nth-child(3n+2) .quickicon{background:#dcf7e8;color:#16a34a}
+.quickgrid>.quick:nth-child(3n) .quickicon{background:#ece4ff;color:#7c3aed}
+.primary{background:#2563eb;box-shadow:0 6px 14px #2563eb33}
+.tablewrap{border:1px solid #e6ebf4;border-radius:14px}
+th{background:#f6f8fd;color:#5b6d8a}
+.gtk-card{border-radius:16px;border:1px solid #e6ebf4;background:#fff;transition:box-shadow .18s}
+.gtk-card:hover{box-shadow:0 10px 24px #0b1b3a14}
+.prof-hero{display:flex;gap:22px;align-items:center;flex-wrap:wrap;padding:28px;margin:-22px -22px 24px;border-radius:16px 16px 0 0;background:linear-gradient(120deg,#0b1b3a 0%,#1d4ed8 100%);color:#fff}
+.prof-hero h2{font-size:22px;color:#fff}
+.prof-hero .muted,.prof-hero label{color:#d6e3ff}
+.prof-hero .field input{background:#ffffff1f;border-color:#ffffff40;color:#fff}
+.prof-av{width:116px;height:116px;border-radius:50%;overflow:hidden;background:#fff;display:grid;place-items:center;border:4px solid #ffffff66;flex:none}
+.gtk-detail-grid>*{background:#f7f9fd;border-radius:12px}
+@media(max-width:700px){.main{margin:0;width:100%}.sidebar{width:256px}.prof-hero{margin:-16px -16px 18px;padding:20px}}
 </style></head>
 <body>
 <div id="loginView" class="login"><div class="loginbox"><div class="logo">🎓</div><h1>SIM GTK SEKOLAH</h1><b>SMA Negeri 2 Karang Intan</b><p>Masuk menggunakan akun Google yang telah didaftarkan oleh administrator sekolah.</p><div id="googleButton" style="display:flex;justify-content:center;margin-top:22px"></div><div id="loginError" class="err"></div><div class="notice">Akun Gmail pribadi dan Google Workspace sekolah dapat digunakan setelah didaftarkan pada sistem.</div></div></div>
@@ -437,8 +475,8 @@ function loadProfile(){
     Object.keys(labels).forEach(k=>fields.push([labels[k],t[k]]));
     const foto=r.fotoDataUrl||'';
     document.getElementById('profileBox').innerHTML=
-      '<div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:20px">'+
-        '<div style="width:112px;height:112px;border-radius:50%;overflow:hidden;background:#edf3ff;display:grid;place-items:center;border:2px solid #dce6f5">'+
+      '<div class="prof-hero">'+
+        '<div class="prof-av">'+
           (foto?'<img src="'+foto+'" alt="Foto profil" style="width:100%;height:100%;object-fit:cover">':'<span style="font-size:42px">👤</span>')+
         '</div><div><h2 style="font-size:19px">'+esc(p.nama||a.nama||'Profil GTK')+'</h2>'+
         '<div class="muted">'+esc(p.mataPelajaran||p.jabatan||'Data GTK Sekolah')+'</div>'+
@@ -475,8 +513,8 @@ function loadAdministrasi(){
 }
 function toggleAdminItem(i){const upload=document.getElementById('admMethod'+i).value==='UPLOAD';document.getElementById('admLinkWrap'+i).style.display=upload?'none':'grid';document.getElementById('admFileWrap'+i).style.display=upload?'grid':'none';}
 function kirimAdministrasi(i){
-  const item=adminItems[i];if(!item)return;const msg=document.getElementById('admMsg'+i);msg.textContent='Menyimpan…';
-  const payload={idGtk:currentUser.idGtk,namaDokumen:item.namaDokumen,kategori:item.kategori,tahun:document.getElementById('admMonth'+i).value.split('-')[0],bulan:document.getElementById('admMonth'+i).value.split('-')[1]};
+  const item=adminItems[i];if(!item)return;const msg=document.getElementById('admMsg'+i);const tahunDokumen=String(document.getElementById('admYear'+i).value||'').trim();if(!/^\d{4}$/.test(tahunDokumen)){msg.textContent='Tahun dokumen harus 4 digit (contoh: 2026).';return;}msg.textContent='Menyimpan…';
+  const payload={idGtk:currentUser.idGtk,namaDokumen:item.namaDokumen,kategori:item.kategori,tahun:String(document.getElementById('admYear'+i).value||'').trim(),bulan:document.getElementById('admMonth'+i).value.split('-')[1]};
   const finish=r=>{msg.textContent=r.message||'Berhasil.';loadAdministrasi();loadDocs();};const fail=e=>msg.textContent=e.message||String(e);
   if(document.getElementById('admMethod'+i).value==='LINK'){payload.url=document.getElementById('admLink'+i).value.trim();if(!payload.url){msg.textContent='Masukkan link dokumen.';return;}callApi('apiSimpanLinkDokumen',[payload],finish,fail);}
   else{const file=document.getElementById('admFile'+i).files[0];if(!file){msg.textContent='Pilih file terlebih dahulu.';return;}if(file.size>10*1024*1024){msg.textContent='File maksimal 10 MB.';return;}const reader=new FileReader();reader.onload=()=>{payload.fileName=file.name;payload.mimeType=file.type;payload.base64=String(reader.result).split(',')[1]||'';callApi('apiUploadDokumen',[payload],finish,fail);};reader.onerror=()=>msg.textContent='File gagal dibaca.';reader.readAsDataURL(file);}
@@ -486,7 +524,7 @@ function loadMonitoring(){
   if(!idToken)return; const scope=document.getElementById('monitorScope').value; if(!scope)return; const pr=periodeDariInput('monitorPeriod');
   document.getElementById('monitorBox').textContent='Memuat…';
   callApi('apiMonitoringBidang',[scope,pr.bulan,pr.tahun],r=>{
-    let h='<p class="muted">Periode: '+esc(r.bulan)+'/'+esc(r.tahun)+'</p><div class="grid"><div class="card stat"><div><div class="statlabel">GTK terpantau</div><div class="value">'+r.totalGtk+'</div></div></div><div class="card stat"><div><div class="statlabel">GTK dengan template</div><div class="value">'+r.gtkDenganTemplate+'</div></div></div><div class="card stat"><div><div class="statlabel">Kewajiban terpenuhi</div><div class="value">'+r.terpenuhi+'/'+r.totalKewajiban+'</div></div></div><div class="card stat"><div><div class="statlabel">Persentase bidang</div><div class="value" style="font-size:21px">'+renderPercent(r.persentase)+'</div></div></div></div>';
+    let h='<p class="muted">Dihitung dari seluruh dokumen yang tercatat.</p><div class="grid"><div class="card stat"><div><div class="statlabel">GTK terpantau</div><div class="value">'+r.totalGtk+'</div></div></div><div class="card stat"><div><div class="statlabel">GTK dengan template</div><div class="value">'+r.gtkDenganTemplate+'</div></div></div><div class="card stat"><div><div class="statlabel">Kewajiban terpenuhi</div><div class="value">'+r.terpenuhi+'/'+r.totalKewajiban+'</div></div></div><div class="card stat"><div><div class="statlabel">Persentase bidang</div><div class="value" style="font-size:21px">'+renderPercent(r.persentase)+'</div></div></div></div>';
     if(r.statusTemplate!=='TERKONFIGURASI')h+='<div class="notice">Template bidang '+esc(scope)+' belum dikonfigurasi. Angka persentase tidak dibuat-buat.</div>';
     h+='<div class="tablewrap"><table><thead><tr><th>GTK</th><th>Kewajiban</th><th>Terpenuhi</th><th>Belum</th><th>Persentase</th></tr></thead><tbody>'+(r.daftarGtk||[]).map(x=>'<tr><td>'+esc(x.nama)+'</td><td>'+x.totalKewajiban+'</td><td>'+x.terpenuhi+'</td><td>'+x.belumTerpenuhi+'</td><td>'+renderPercent(x.persentase)+'</td></tr><tr><td colspan="5"><details><summary>Lihat rincian dokumen</summary><ul>'+((x.items||[]).map(d=>'<li>'+esc(d.namaDokumen)+' — '+(d.terpenuhi?'<a href="'+esc(d.url)+'" target="_blank" rel="noopener">Sudah masuk / buka dokumen</a>':'Belum dikumpulkan')+'</li>').join(''))+'</ul></details></td></tr>').join('')+'</tbody></table></div>';
     document.getElementById('monitorBox').innerHTML=h;
@@ -495,7 +533,7 @@ function loadMonitoring(){
 function loadSchoolDashboard(){
   if(!idToken)return; const pr=periodeDariInput('schoolPeriod');
   callApi('apiDashboardSekolah',[pr.bulan,pr.tahun],r=>{
-    let h='<p class="muted">Periode: '+esc(r.bulan)+'/'+esc(r.tahun)+'</p><div class="grid"><div class="card stat"><div><div class="statlabel">Total GTK</div><div class="value">'+r.totalGtk+'</div></div></div><div class="card stat"><div><div class="statlabel">Kewajiban</div><div class="value">'+r.totalKewajiban+'</div></div></div><div class="card stat"><div><div class="statlabel">Terpenuhi</div><div class="value">'+r.terpenuhi+'</div></div></div><div class="card stat"><div><div class="statlabel">Kelengkapan</div><div class="value" style="font-size:21px">'+renderPercent(r.persentase)+'</div></div></div></div>';
+    let h='<p class="muted">Dihitung dari seluruh dokumen yang tercatat.</p><div class="grid"><div class="card stat"><div><div class="statlabel">Total GTK</div><div class="value">'+r.totalGtk+'</div></div></div><div class="card stat"><div><div class="statlabel">Kewajiban</div><div class="value">'+r.totalKewajiban+'</div></div></div><div class="card stat"><div><div class="statlabel">Terpenuhi</div><div class="value">'+r.terpenuhi+'</div></div></div><div class="card stat"><div><div class="statlabel">Kelengkapan</div><div class="value" style="font-size:21px">'+renderPercent(r.persentase)+'</div></div></div></div>';
     if(!r.totalKewajiban)h+='<div class="notice">Template administrasi belum dikonfigurasi. Persentase sekolah belum tersedia.</div>';
     h+='<div class="section"><h2>Rekap bidang</h2></div><div class="tablewrap"><table><thead><tr><th>Bidang</th><th>GTK</th><th>Kewajiban</th><th>Terpenuhi</th><th>Persentase</th></tr></thead><tbody>'+Object.entries(r.bidang||{}).map(([k,v])=>'<tr><td>'+esc(k)+'</td><td>'+v.totalGtk+'</td><td>'+v.totalKewajiban+'</td><td>'+v.terpenuhi+'</td><td>'+renderPercent(v.persentase)+'</td></tr>').join('')+'</tbody></table></div>';
     h+='<div class="section"><h2>GTK yang perlu perhatian</h2></div><div class="tablewrap"><table><thead><tr><th>GTK</th><th>Kewajiban</th><th>Terpenuhi</th><th>Belum</th><th>Persentase</th></tr></thead><tbody>'+(r.perluPerhatian||[]).map(x=>'<tr><td>'+esc(x.nama)+'</td><td>'+x.totalKewajiban+'</td><td>'+x.terpenuhi+'</td><td>'+x.belumTerpenuhi+'</td><td>'+renderPercent(x.persentase)+'</td></tr>').join('')+'</tbody></table></div>';
