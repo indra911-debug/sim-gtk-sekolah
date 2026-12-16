@@ -46,6 +46,42 @@ td{vertical-align:middle}
   .panel{padding:15px}
 }
 
+
+/* SIM GTK 2026 — visual refresh */
+:root{--navy:#102746;--blue:#2459c7;--ink:#16243a;--muted:#68788f;--line:#e4eaf3;--bg:#f1f5fb;--green:#13845f}
+body{background:linear-gradient(135deg,#f4f7fc 0%,#edf3fb 100%)}
+.sidebar{background:linear-gradient(180deg,#102746 0%,#173b67 100%);box-shadow:8px 0 30px #10274618}
+.brand{padding:8px 9px 25px}
+.brand .logo{box-shadow:0 5px 16px #0002}
+.nav{gap:7px;margin-top:4px}
+.nav button{min-height:44px;padding:12px 13px;border:1px solid transparent;transition:all .18s ease}
+.nav button:hover{background:#ffffff16;transform:translateX(2px)}
+.nav button.active{background:linear-gradient(90deg,#ffffff24,#ffffff10);border-color:#ffffff20;box-shadow:inset 3px 0 #91b8ff;color:#fff}
+.main{min-width:0}
+.top{height:72px;padding:0 32px;box-shadow:0 4px 18px #10274608}
+.content{max-width:1500px;padding:32px}
+.welcome{margin-bottom:25px}
+.welcome h1{font-size:27px;letter-spacing:-.5px;color:#142b49}
+.card{border-color:#e3eaf4;box-shadow:0 10px 28px #1b35500b;border-radius:18px}
+.stat{padding:21px;min-height:122px}
+.value{font-size:30px;letter-spacing:-.8px;color:#172e4d}
+.ico,.quickicon{background:linear-gradient(145deg,#edf4ff,#e4edfc);color:#2459c7}
+.quick{border-radius:16px;box-shadow:0 7px 22px #17385b0a;transition:all .18s}
+.quick:hover{border-color:#b6c9ed;transform:translateY(-2px);box-shadow:0 12px 28px #17385b12}
+.panel{padding:24px}
+.btn{border-radius:11px;min-height:40px}
+.primary{background:linear-gradient(135deg,#2868df,#1d4fae);box-shadow:0 5px 12px #2459c72b}
+.field input,.field select,.gtk-tools input,.gtk-tools select{min-height:43px;border-color:#d8e1ef}
+.tablewrap{border:1px solid #e8edf5;border-radius:13px}
+table{min-width:680px}
+th{background:#f6f9fe;color:#60738e;font-size:10px}
+td{font-size:12px}
+.notice{border-radius:13px}
+@media(max-width:700px){
+ .top{padding:0 14px}.content{padding:20px 13px}.welcome h1{font-size:23px}
+ .stat{min-height:100px;padding:14px}.panel{padding:16px}
+}
+
 </style></head>
 <body>
 <div id="loginView" class="login"><div class="loginbox"><div class="logo">🎓</div><h1>SIM GTK SEKOLAH</h1><b>SMA Negeri 2 Karang Intan</b><p>Masuk menggunakan akun Google yang telah didaftarkan oleh administrator sekolah.</p><div id="googleButton" style="display:flex;justify-content:center;margin-top:22px"></div><div id="loginError" class="err"></div><div class="notice">Akun Gmail pribadi dan Google Workspace sekolah dapat digunakan setelah didaftarkan pada sistem.</div></div></div>
@@ -62,8 +98,8 @@ td{vertical-align:middle}
 <section class="page active" id="page-dashboard"><div class="welcome"><div><h1>Selamat datang 👋</h1><div class="muted">Pusat pengelolaan dokumen guru dan tenaga kependidikan.</div></div><div class="muted" id="whoEmail"></div></div><div class="grid"><div class="card stat"><div><div class="statlabel">Total GTK</div><div class="value" id="totalGtk">—</div><div class="note">Data GTK terdaftar</div></div><div class="ico">♙</div></div><div class="card stat"><div><div class="statlabel">Folder GTK</div><div class="value" id="totalFolder">—</div><div class="note">Folder individu</div></div><div class="ico">▣</div></div><div class="card stat"><div><div class="statlabel">Dokumen tercatat</div><div class="value" id="totalDokumen">—</div><div class="note">Sesuai hak akses</div></div><div class="ico">▤</div></div><div class="card stat"><div><div class="statlabel">Status</div><div class="value" id="statusDatabase" style="font-size:19px;color:#15966a">Siap</div><div class="note">Akun terverifikasi</div></div><div class="ico">✓</div></div></div><div class="section"><h2>Akses cepat</h2></div><div class="quickgrid"><button class="quick" data-go="arsip"><span class="quickicon">▤</span><span><b>Arsip digital</b><small>Lihat dokumen sesuai hak akses</small></span></button></div><div class="notice">Link Drive tetap berada di akun pemiliknya. File yang diunggah melalui portal disimpan pada Drive sekolah.</div></section>
 
 <section class="page" id="page-arsip"><div class="welcome"><div><h1>Arsip Digital</h1><div class="muted">Arsip terpusat untuk pencarian; file tetap tersimpan pada folder GTK pemiliknya sesuai hak akses.</div></div><button class="btn light" onclick="loadDocs()">↻ Muat ulang</button></div><div class="card panel"><div class="tablewrap"><table><thead><tr><th>Nama GTK</th><th>Kategori</th><th>Dokumen</th><th>Metode</th><th>Tanggal</th><th>Akses</th></tr></thead><tbody id="docRows"><tr><td colspan="6" class="empty">Memuat arsip…</td></tr></tbody></table></div></div></section>
-<section class="page" id="page-gtk"><div class="welcome"><div><h1>Data GTK</h1><div class="muted">Direktori profil guru dan tenaga kependidikan sekolah.</div></div><span class="pill" id="gtkCount">Memuat…</span></div><div class="gtk-tools"><input id="gtkSearch" type="search" placeholder="Cari nama, ID, NIP, atau mapel…" oninput="renderGtkCards()"><select id="gtkFilter" onchange="renderGtkCards()"><option value="">Semua kategori</option><option value="GURU">Guru</option><option value="TENDIK">Tendik</option><option value="KEPALA">Kepala Sekolah</option></select></div><div id="gtkCards" class="gtk-cards"><div class="card panel">Memuat data GTK…</div></div><div id="gtkDetail" style="display:none"></div></section>
-<section class="page" id="page-akun"><div class="welcome"><div><h1>Manajemen Akun</h1><div class="muted">Daftarkan email Google dan tetapkan peran.</div></div></div><div class="card panel"><div class="formgrid"><div class="field"><label>Email Google</label><input id="accountEmail" type="email" placeholder="guru@gmail.com"></div><div class="field"><label>Nama pengguna</label><input id="accountName" placeholder="Nama lengkap"></div><div class="field"><label>Peran</label><select id="accountRole"><option>GURU</option><option>TENDIK</option><option>KEPALA_SEKOLAH</option><option>ADMIN</option></select></div><div class="field"><label>ID GTK (wajib untuk Guru/Tendik)</label><input id="accountGtk" placeholder="ID GTK sesuai database"></div></div><button class="btn primary" onclick="saveAccount()">Simpan akun</button><span id="accountMessage" class="muted"></span></div></section>
+<section class="page" id="page-gtk"><div class="welcome"><div><h1>Data GTK</h1><div class="muted">Direktori profil guru dan tenaga kependidikan sekolah.</div></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="pill" id="gtkCount">Memuat…</span><button class="btn primary" id="addGtkBtn" style="display:none" onclick="formTambahGtk()">＋ Tambah GTK</button></div></div><div class="gtk-tools"><input id="gtkSearch" type="search" placeholder="Cari nama, ID, NIP, atau mapel…" oninput="renderGtkCards()"><select id="gtkFilter" onchange="renderGtkCards()"><option value="">Semua kategori</option><option value="GURU">Guru</option><option value="TENDIK">Tendik</option><option value="KEPALA">Kepala Sekolah</option></select></div><div id="gtkCards" class="gtk-cards"><div class="card panel">Memuat data GTK…</div></div><div id="gtkDetail" style="display:none"></div><div id="gtkAddPanel" class="card panel" style="display:none;margin-top:16px"></div></section>
+<section class="page" id="page-akun"><div class="welcome"><div><h1>Manajemen Akun</h1><div class="muted">Daftarkan email Google, hubungkan ke GTK, dan tetapkan hak akses.</div></div></div><div class="card panel"><div class="formgrid"><div class="field"><label>Email Google</label><input id="accountEmail" type="email" placeholder="guru@gmail.com"></div><div class="field"><label>Nama pengguna</label><input id="accountName" placeholder="Nama lengkap"></div><div class="field"><label>Peran</label><select id="accountRole"><option value="GURU">Guru</option><option value="TENDIK">Tendik</option><option value="KEPALA_SEKOLAH">Kepala Sekolah</option><option value="WAKAKURIKULUM">Wakakur</option><option value="WAKASIS">Wakasis</option><option value="WAKASARPRAS">Wakasarpras</option><option value="WAKAHUMAS">Wakahumas</option><option value="ADMIN">Admin</option></select></div><div class="field"><label>ID GTK (wajib untuk semua peran selain Admin)</label><input id="accountGtk" placeholder="ID GTK sesuai database"></div></div><button class="btn primary" onclick="saveAccount()">Simpan akun</button><span id="accountMessage" class="muted"></span></div></section>
 <section class="page" id="page-profil"><div class="welcome"><div><h1>Profil Saya</h1><div class="muted">Informasi GTK yang diambil dari database sekolah.</div></div></div><div class="card panel" id="profileBox">Memuat profil…</div></section>
 <section class="page" id="page-administrasi"><div class="welcome"><div><h1>Administrasi Saya</h1><div class="muted">Daftar kewajiban berdasarkan template aktif dan periode SKP bulanan.</div></div><button class="btn light" onclick="loadAdministrasi()">↻ Muat ulang</button></div><div class="card panel"><div class="formgrid"><div class="field"><label>Bulan dan tahun laporan</label><input id="admPeriod" type="month" onchange="loadAdministrasi()"></div></div></div><div class="card panel" id="adminBox">Memuat administrasi…</div></section>
 <section class="page" id="page-monitoring"><div class="welcome"><div><h1>Monitoring Bidang</h1><div class="muted">Hanya bidang yang sesuai tugas tambahan akun Anda.</div></div></div><div class="card panel"><div class="formgrid"><div class="field"><label>Pilih bidang</label><select id="monitorScope" onchange="loadMonitoring()"></select></div><div class="field"><label>Bulan dan tahun laporan</label><input id="monitorPeriod" type="month" onchange="loadMonitoring()"></div></div><div id="monitorBox">Pilih bidang untuk melihat monitoring.</div></div></section>
@@ -219,13 +255,15 @@ function showApp(stats){
   document.getElementById('loginView').style.display='none';
   document.getElementById('appView').style.display='flex';
   document.getElementById('whoEmail').textContent=currentUser.email;
-  document.getElementById('whoRole').textContent=currentUser.peran;
+  const roleLabels={ADMIN:'ADMIN',KEPALA_SEKOLAH:'KEPALA SEKOLAH',WAKAKURIKULUM:'WAKAKUR',WAKASIS:'WAKASIS',WAKASARPRAS:'WAKASARPRAS',WAKAHUMAS:'WAKAHUMAS',GURU:'GURU',TENDIK:'TENDIK'};
+  document.getElementById('whoRole').textContent=roleLabels[currentUser.peran]||currentUser.peran;
   document.getElementById('sideUser').textContent=currentUser.nama||currentUser.email;
   document.getElementById('totalGtk').textContent=stats.totalGtk??'—';
   document.getElementById('totalFolder').textContent=stats.totalFolder??'—';
   document.getElementById('totalDokumen').textContent=stats.totalDokumen??'—';
   document.getElementById('statusDatabase').textContent=stats.statusDatabase||'Siap';
   const privileged=['ADMIN','KEPALA_SEKOLAH'].includes(currentUser.peran);
+  document.getElementById('addGtkBtn').style.display=currentUser.peran==='ADMIN'?'':'none';
   document.getElementById('gtkNav').style.display=privileged?'':'none';
   document.getElementById('accountNav').style.display=currentUser.peran==='ADMIN'?'':'none';
   if(!privileged){
@@ -292,10 +330,35 @@ function lihatDetailGtk(id){
   const fields=[['ID GTK',p.id],['Nama Lengkap',p.nama],['NIP',p.nip],['NUPTK',t.NUPTK],['Email Akun',p.email],['Email Data GTK',t.EMAIL_DATA],['Kategori GTK',p.kategori],['Jenis PTK',p.jenisPtk],['Status Kepegawaian',p.statusKepegawaian],['Jabatan',p.jabatan],['Mata Pelajaran',p.mataPelajaran],['Tugas Tambahan',(p.tugasTambahan||[]).join(', ')],...Object.keys(labels).filter(k=>!['NUPTK','TAHUN_AKTIF'].includes(k)).map(k=>[labels[k],t[k]]),['Tahun Aktif',t.TAHUN_AKTIF]];
   document.getElementById('gtkCards').style.display='none';
   const d=document.getElementById('gtkDetail');d.style.display='block';
-  const editButton=currentUser&&currentUser.peran==='ADMIN'?'<button class="btn primary" style="margin-top:14px" onclick="formEditGtk(\''+esc(p.id)+'\')">Edit data GTK</button>':'';
+  const editButton=currentUser&&currentUser.peran==='ADMIN'?'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn primary" onclick="formEditGtk(\''+esc(p.id)+'\')">Edit data GTK</button><button class="btn danger" onclick="hapusDataGtk(\''+esc(p.id)+'\',\''+esc(p.nama)+'\')">Hapus data GTK</button></div>':'';
   d.innerHTML='<button class="btn light" onclick="tutupDetailGtk()">← Kembali ke daftar GTK</button><div class="card panel" style="margin-top:14px"><div class="gtk-detail-head">'+(foto?'<img class="gtk-detail-photo" src="'+foto+'" alt="Foto profil">':'<div class="gtk-detail-photo gtk-initial">'+esc((p.nama||'GTK').split(/\s+/).slice(0,2).map(z=>z[0]||'').join('').toUpperCase())+'</div>')+'<div><h2 style="font-size:22px">'+esc(p.nama||'-')+'</h2><div class="muted">'+esc(p.jabatan||p.jenisPtk||'')+'</div><div class="muted">'+esc(p.mataPelajaran||'Mata pelajaran belum diisi')+'</div></div></div><div class="gtk-detail-grid">'+fields.filter(a=>String(a[1]||'').trim()).map(a=>'<div class="gtk-detail-item"><small>'+esc(a[0])+'</small><b>'+esc(a[1])+'</b></div>').join('')+'</div>'+editButton+'</div>';
   d.scrollIntoView({behavior:'smooth',block:'start'});
 }
+
+function formTambahGtk(){
+  if(!currentUser||currentUser.peran!=='ADMIN')return;
+  const box=document.getElementById('gtkAddPanel');
+  box.style.display='block';
+  box.innerHTML='<h2>Tambah data GTK</h2><p class="muted">Isi ID GTK sesuai format sekolah. Folder Drive individu dan subfolder kategori akan dibuat otomatis.</p><div class="formgrid"><div class="field"><label>ID GTK</label><input id="newGtkId" maxlength="80" placeholder="Contoh: GTK-001"></div><div class="field"><label>Nama lengkap</label><input id="newGtkName" maxlength="150" placeholder="Nama lengkap GTK"></div><div class="field"><label>Kategori</label><select id="newGtkCategory"><option value="GURU">Guru</option><option value="TENAGA KEPENDIDIKAN">Tenaga Kependidikan</option><option value="KEPALA SEKOLAH">Kepala Sekolah</option></select></div><div class="field"><label>Jenis PTK</label><input id="newGtkJenis" placeholder="Guru Mapel / Tenaga Administrasi"></div><div class="field"><label>Tugas tambahan (opsional)</label><input id="newGtkTugas" placeholder="Wakil Kepala Sekolah Kurikulum"></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" onclick="simpanTambahGtk()">Simpan GTK</button><button class="btn light" onclick="document.getElementById(\'gtkAddPanel\').style.display=\'none\'">Batal</button></div><span id="newGtkMsg" class="muted"></span>';
+  box.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function simpanTambahGtk(){
+  const p={idGtk:document.getElementById('newGtkId').value.trim(),nama:document.getElementById('newGtkName').value.trim(),kategori:document.getElementById('newGtkCategory').value,jenisPtk:document.getElementById('newGtkJenis').value.trim(),tugasTambahan:document.getElementById('newGtkTugas').value.trim()};
+  const msg=document.getElementById('newGtkMsg');msg.textContent='Menyimpan dan menyiapkan folder Drive…';
+  callApi('apiAdminTambahDataGtk',[p],r=>{
+    msg.textContent=r.message||'GTK ditambahkan.';
+    callApi('apiAdminDaftarGtkLengkap',[],rows=>{gtkProfiles=rows||[];document.getElementById('gtkCount').textContent=gtkProfiles.length+' GTK';renderGtkCards();document.getElementById('gtkAddPanel').style.display='none';});
+  },e=>msg.textContent=e.message||String(e));
+}
+function hapusDataGtk(id,nama){
+  if(!currentUser||currentUser.peran!=='ADMIN')return;
+  if(!confirm('Hapus data GTK '+nama+'? Akun terkait akan dinonaktifkan. Folder Drive dan arsip historis tetap disimpan.'))return;
+  callApi('apiAdminHapusDataGtk',[id],r=>{
+    alert(r.message||'Data GTK dihapus.');
+    callApi('apiAdminDaftarGtkLengkap',[],rows=>{gtkProfiles=rows||[];document.getElementById('gtkCount').textContent=gtkProfiles.length+' GTK';renderGtkCards();document.getElementById('gtkDetail').style.display='none';document.getElementById('gtkCards').style.display='grid';});
+  },e=>alert(e.message||String(e)));
+}
+
 function formEditGtk(id){
   if(!currentUser||currentUser.peran!=='ADMIN'){alert('Hanya ADMIN yang dapat mengedit data GTK.');return;}
   const x=gtkProfiles.find(z=>String((z.profil||{}).id)===String(id));if(!x)return;
