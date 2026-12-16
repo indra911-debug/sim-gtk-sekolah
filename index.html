@@ -120,6 +120,37 @@ th{background:#f6f8fd;color:#5b6d8a}
 .prof-av{width:116px;height:116px;border-radius:50%;overflow:hidden;background:#fff;display:grid;place-items:center;border:4px solid #ffffff66;flex:none}
 .gtk-detail-grid>*{background:#f7f9fd;border-radius:12px}
 @media(max-width:700px){.main{margin:0;width:100%}.sidebar{width:256px}.prof-hero{margin:-16px -16px 18px;padding:20px}}
+
+/* beranda, arsip, profil: lingkaran progres */
+.ringp{--s:96px;width:var(--s);height:var(--s);border-radius:50%;background:conic-gradient(#2563eb calc(var(--p)*1%),#e6ebf4 0);display:grid;place-items:center;flex:none}
+.ringp b{width:calc(var(--s) - 16px);height:calc(var(--s) - 16px);border-radius:50%;background:#fff;display:grid;place-items:center;font-size:calc(var(--s)*.24);color:#0b1b3a}
+.ringp.cnt{background:#e6eeff}
+.home-grid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:16px;margin-top:20px}
+.home-grid h2{margin-bottom:12px}
+.home-ring{display:flex;gap:18px;align-items:center}
+.catrow{margin-bottom:12px}.top2{display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px}
+.bar{height:8px;border-radius:9px;background:#e6ebf4;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#16a34a);border-radius:9px}
+.kurang{display:flex;flex-direction:column;padding:9px 0;border-bottom:1px solid #eef2f8;font-size:13px}.kurang:last-child{border:0}
+.docgroups{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-bottom:16px}
+.docgroup{display:flex;gap:12px;align-items:center;padding:14px;text-align:left;cursor:pointer;color:inherit;font:inherit}
+.docgroup span{display:flex;flex-direction:column;min-width:0}
+.docgroup.on{border-color:#2563eb;box-shadow:0 0 0 2px #2563eb33}
+.prof-pct{margin-left:auto;text-align:center;display:grid;gap:6px;justify-items:center;color:#d6e3ff;font-size:11px}
+.prof-hero .ringp{background:conic-gradient(#fff calc(var(--p)*1%),#ffffff33 0)}
+.prof-hero .ringp b{background:#13307a;color:#fff}
+@media(max-width:1000px){.home-grid{grid-template-columns:1fr}.prof-pct{margin-left:0}}
+
+/* tenggat, tombol kecil, fokus, cetak */
+.kecil{padding:6px 12px;min-height:0;font-size:12px}
+.kurang{flex-direction:row;justify-content:space-between;align-items:center;gap:10px}.kurang>div{display:flex;flex-direction:column}
+.fokus{box-shadow:0 0 0 3px #2563eb66;animation:fk 1.6s ease 1}@keyframes fk{from{box-shadow:0 0 0 8px #2563eb55}}
+.tenggat{margin-top:20px}.tenggat h2{margin-bottom:10px}
+.tenggat-row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eef2f8}.tenggat-row>div{display:flex;flex-direction:column;flex:1;min-width:0}
+.tenggat-row.warn .pill{background:#fde8e8;color:#c0392b}
+.tenggat-form{display:grid;grid-template-columns:1fr 170px auto;gap:8px;margin-top:12px}.tenggat-form input{padding:10px;border:1px solid #d8e1ef;border-radius:10px}
+@media(max-width:700px){.tenggat-form{grid-template-columns:1fr}}
+.print-only{display:none}
+@media print{.sidebar,.top,.btn,.mobile,#homeProgress,#homeTenggat{display:none!important}.main{margin:0!important;width:100%!important}.content{padding:0}.card{box-shadow:none}body{background:#fff}.print-only{display:block}details{display:block}.tablewrap{overflow:visible;border:0}}
 </style></head>
 <body>
 <div id="loginView" class="login"><div class="loginbox"><div class="logo">🎓</div><h1>SIM GTK SEKOLAH</h1><b>SMA Negeri 2 Karang Intan</b><p>Masuk menggunakan akun Google yang telah didaftarkan oleh administrator sekolah.</p><div id="googleButton" style="display:flex;justify-content:center;margin-top:22px"></div><div id="loginError" class="err"></div><div class="notice">Akun Gmail pribadi dan Google Workspace sekolah dapat digunakan setelah didaftarkan pada sistem.</div></div></div>
@@ -133,9 +164,9 @@ th{background:#f6f8fd;color:#5b6d8a}
 <button id="accountNav" data-page="akun">♧ &nbsp; Manajemen Akun</button>
 <button id="schoolNav" data-page="sekolah" style="display:none">▤ &nbsp; Dashboard Sekolah</button><button data-page="kinerja">★ &nbsp; PKKS & Kinerja KS</button></nav><div class="sidefoot">SIM GTK • Akses berbasis peran<br><span id="sideUser"></span></div></aside>
 <main class="main"><header class="top"><div><button class="mobile" id="mobile">☰</button> <span class="muted">SIM GTK / <b id="crumb">Dashboard</b></span></div><div><span class="online" id="whoRole"></span><button class="btn light" onclick="logout()">Keluar</button></div></header><div class="content">
-<section class="page active" id="page-dashboard"><div class="welcome"><div><h1>Selamat datang 👋</h1><div class="muted">Pusat pengelolaan dokumen guru dan tenaga kependidikan.</div></div><div class="muted" id="whoEmail"></div></div><div class="grid"><div class="card stat"><div><div class="statlabel">Total GTK</div><div class="value" id="totalGtk">—</div><div class="note">Data GTK terdaftar</div></div><div class="ico">♙</div></div><div class="card stat"><div><div class="statlabel">Folder GTK</div><div class="value" id="totalFolder">—</div><div class="note">Folder individu</div></div><div class="ico">▣</div></div><div class="card stat"><div><div class="statlabel">Dokumen tercatat</div><div class="value" id="totalDokumen">—</div><div class="note">Sesuai hak akses</div></div><div class="ico">▤</div></div><div class="card stat"><div><div class="statlabel">Status</div><div class="value" id="statusDatabase" style="font-size:19px;color:#15966a">Siap</div><div class="note">Akun terverifikasi</div></div><div class="ico">✓</div></div></div><div class="section"><h2>Akses cepat</h2></div><div class="quickgrid"><button class="quick" data-go="arsip"><span class="quickicon">▤</span><span><b>Arsip digital</b><small>Lihat dokumen sesuai hak akses</small></span></button></div><div class="notice">Link Drive tetap berada di akun pemiliknya. File yang diunggah melalui portal disimpan pada Drive sekolah.</div></section>
+<section class="page active" id="page-dashboard"><div class="welcome"><div><h1>Selamat datang 👋</h1><div class="muted">Pusat pengelolaan dokumen guru dan tenaga kependidikan.</div></div><div class="muted" id="whoEmail"></div></div><div class="grid"><div class="card stat"><div><div class="statlabel">Total GTK</div><div class="value" id="totalGtk">—</div><div class="note">Data GTK terdaftar</div></div><div class="ico">♙</div></div><div class="card stat"><div><div class="statlabel">Folder GTK</div><div class="value" id="totalFolder">—</div><div class="note">Folder individu</div></div><div class="ico">▣</div></div><div class="card stat"><div><div class="statlabel">Dokumen tercatat</div><div class="value" id="totalDokumen">—</div><div class="note">Sesuai hak akses</div></div><div class="ico">▤</div></div><div class="card stat"><div><div class="statlabel">Status</div><div class="value" id="statusDatabase" style="font-size:19px;color:#15966a">Siap</div><div class="note">Akun terverifikasi</div></div><div class="ico">✓</div></div></div><div id="homeTenggat"></div><div id="homeProgress"></div><div class="section"><h2>Akses cepat</h2></div><div class="quickgrid"><button class="quick" data-go="arsip"><span class="quickicon">▤</span><span><b>Arsip digital</b><small>Lihat dokumen sesuai hak akses</small></span></button></div><div class="notice">Link Drive tetap berada di akun pemiliknya. File yang diunggah melalui portal disimpan pada Drive sekolah.</div></section>
 
-<section class="page" id="page-arsip"><div class="welcome"><div><h1>Arsip Digital</h1><div class="muted">Arsip terpusat untuk pencarian; file tetap tersimpan pada folder GTK pemiliknya sesuai hak akses.</div></div><button class="btn light" onclick="loadDocs()">↻ Muat ulang</button></div><div class="card panel"><div class="tablewrap"><table><thead><tr><th>Nama GTK</th><th>Kategori</th><th>Dokumen</th><th>Metode</th><th>Tanggal</th><th>Akses</th></tr></thead><tbody id="docRows"><tr><td colspan="6" class="empty">Memuat arsip…</td></tr></tbody></table></div></div></section>
+<section class="page" id="page-arsip"><div class="welcome"><div><h1>Arsip Digital</h1><div class="muted">Arsip terpusat untuk pencarian; file tetap tersimpan pada folder GTK pemiliknya sesuai hak akses.</div></div><button class="btn light" onclick="loadDocs()">↻ Muat ulang</button></div><div id="docGroups" class="docgroups"></div><div class="card panel"><div class="tablewrap"><table><thead><tr><th>Nama GTK</th><th>Kategori</th><th>Dokumen</th><th>Metode</th><th>Tanggal</th><th>Akses</th></tr></thead><tbody id="docRows"><tr><td colspan="6" class="empty">Memuat arsip…</td></tr></tbody></table></div></div></section>
 <section class="page" id="page-gtk"><div class="welcome"><div><h1>Data GTK</h1><div class="muted">Direktori profil guru dan tenaga kependidikan sekolah.</div></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="pill" id="gtkCount">Memuat…</span><button class="btn primary" id="addGtkBtn" style="display:none" onclick="formTambahGtk()">＋ Tambah GTK</button></div></div><div class="gtk-tools"><input id="gtkSearch" type="search" placeholder="Cari nama, ID, NIP, atau mapel…" oninput="renderGtkCards()"><select id="gtkFilter" onchange="renderGtkCards()"><option value="">Semua kategori</option><option value="GURU">Guru</option><option value="TENDIK">Tendik</option><option value="KEPALA">Kepala Sekolah</option></select></div><div id="gtkCards" class="gtk-cards"><div class="card panel">Memuat data GTK…</div></div><div id="gtkDetail" style="display:none"></div><div id="gtkAddPanel" class="card panel" style="display:none;margin-top:16px"></div></section>
 <section class="page" id="page-akun"><div class="welcome"><div><h1>Manajemen Akun</h1><div class="muted">Daftarkan email Google, hubungkan ke GTK, dan tetapkan hak akses.</div></div></div><div class="card panel"><div class="formgrid"><div class="field"><label>Email Google</label><input id="accountEmail" type="email" placeholder="guru@gmail.com"></div><div class="field"><label>Nama pengguna</label><input id="accountName" placeholder="Nama lengkap"></div><div class="field"><label>Peran</label><select id="accountRole"><option value="GURU">Guru</option><option value="TENDIK">Tendik</option><option value="KEPALA_SEKOLAH">Kepala Sekolah</option><option value="WAKAKURIKULUM">Wakakur</option><option value="WAKASIS">Wakasis</option><option value="WAKASARPRAS">Wakasarpras</option><option value="WAKAHUMAS">Wakahumas</option><option value="ADMIN">Admin</option></select></div><div class="field"><label>ID GTK (wajib untuk semua peran selain Admin)</label><input id="accountGtk" placeholder="ID GTK sesuai database"></div></div><button class="btn primary" onclick="saveAccount()">Simpan akun</button><span id="accountMessage" class="muted"></span></div></section>
 <section class="page" id="page-profil"><div class="welcome"><div><h1>Profil Saya</h1><div class="muted">Informasi GTK yang diambil dari database sekolah.</div></div></div><div class="card panel" id="profileBox">Memuat profil…</div></section>
@@ -186,27 +217,47 @@ let myScopes=[];
 let simGtkHistoryReady=false;
 let simGtkPopstateBusy=false;
 
-// Menjaga navigasi agar tombol Back tidak langsung meninggalkan aplikasi.
+// Menjaga navigasi agar tombol Back tidak meninggalkan aplikasi.
+// Browser (terutama Chrome Android) melewati entri riwayat yang dibuat tanpa sentuhan pengguna,
+// jadi "penjaga" dipasang saat sentuhan/tombol pertama, bukan otomatis saat login.
+let simGtkArmed=false;
 function siapkanRiwayatAplikasi(){
-  if(simGtkHistoryReady)return;
-  try{
-    history.pushState({simGtkGuard:true},'',location.href);
-    history.pushState({simGtk:true,page:'dashboard'},'',location.href);
-    simGtkHistoryReady=true;
-  }catch(e){console.warn('Navigasi riwayat tidak dapat diinisialisasi:',e);}
+  if(simGtkHistoryReady||simGtkArmed)return;
+  simGtkArmed=true;
+  const aktifkan=function(){
+    document.removeEventListener('pointerdown',aktifkan,true);
+    document.removeEventListener('keydown',aktifkan,true);
+    if(simGtkHistoryReady||!currentUser)return;
+    try{
+      const a=document.querySelector('.page.active');
+      const p=a?a.id.replace('page-',''):'dashboard';
+      history.replaceState({simGtkGuard:true},'',location.href);
+      history.pushState({simGtk:true,page:p},'',location.href);
+      simGtkHistoryReady=true;
+    }catch(e){console.warn('Navigasi riwayat tidak dapat diinisialisasi:',e);}
+  };
+  document.addEventListener('pointerdown',aktifkan,true);
+  document.addEventListener('keydown',aktifkan,true);
 }
 window.addEventListener('popstate',function(event){
   if(!currentUser || document.getElementById('appView').style.display==='none')return;
   if(simGtkPopstateBusy)return;
   simGtkPopstateBusy=true;
   try{
+    const active=document.querySelector('.page.active');
+    const pageName=active ? active.id.replace('page-','') : 'dashboard';
+    const sb=document.getElementById('sidebar');
+    if(sb && sb.classList.contains('open')){
+      // Menu samping terbuka: Back hanya menutupnya.
+      sb.classList.remove('open');
+      history.pushState({simGtk:true,page:pageName},'',location.href);
+      return;
+    }
     const st=event.state;
     if(st && st.simGtk && st.page){
       showPage(st.page,false);
     }else{
-      // Sentinel: jika sudah di halaman pertama aplikasi, tetap di SIM GTK.
-      const active=document.querySelector('.page.active');
-      const pageName=active ? active.id.replace('page-','') : 'dashboard';
+      // Sudah di halaman pertama: tetap di SIM GTK, jangan keluar.
       history.pushState({simGtk:true,page:pageName},'',location.href);
     }
   }finally{setTimeout(()=>{simGtkPopstateBusy=false;},0);}
@@ -252,7 +303,7 @@ function showPage(n, updateHistory=true){
   document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===n));
   document.getElementById('crumb').textContent=names[n]||n;
   document.getElementById('sidebar').classList.remove('open');
-  if(n==='arsip') loadDocs(); if(n==='gtk') loadGtk(); if(n==='profil') loadProfile(); if(n==='administrasi') loadAdministrasi(); if(n==='monitoring') loadMonitoring(); if(n==='sekolah') loadSchoolDashboard(); if(n==='kinerja') loadKinerja();
+  if(n==='dashboard') renderHome(); if(n==='arsip') loadDocs(); if(n==='gtk') loadGtk(); if(n==='profil') loadProfile(); if(n==='administrasi') loadAdministrasi(); if(n==='monitoring') loadMonitoring(); if(n==='sekolah') loadSchoolDashboard(); if(n==='kinerja') loadKinerja();
 }
 document.querySelectorAll('.nav button').forEach(x=>x.addEventListener('click',()=>showPage(x.dataset.page)));
 document.querySelectorAll('[data-go]').forEach(x=>x.addEventListener('click',()=>showPage(x.dataset.go)));
@@ -297,6 +348,7 @@ function showApp(stats){
   document.getElementById('whoRole').textContent=roleLabels[currentUser.peran]||currentUser.peran;
   document.getElementById('sideUser').textContent=currentUser.nama||currentUser.email;
   document.getElementById('totalGtk').textContent=stats.totalGtk??'—';
+  setTimeout(renderHome,0);
   document.getElementById('totalFolder').textContent=stats.totalFolder??'—';
   document.getElementById('totalDokumen').textContent=stats.totalDokumen??'—';
   document.getElementById('statusDatabase').textContent=stats.statusDatabase||'Siap';
@@ -321,7 +373,7 @@ async function logout(){
   if(!confirm('Apakah Anda yakin ingin keluar dari SIM GTK?'))return;
   try{if(idToken) await rpc('apiLogout',[]);}catch(e){}
   idToken='';currentUser=null;hapusSesi();
-  simGtkHistoryReady=false;
+  simGtkHistoryReady=false;simGtkArmed=false;
   try{history.replaceState({simGtkLoggedOut:true},'',location.href);}catch(e){}
   document.getElementById('googleButton').innerHTML='';
   tampilLogin('Anda telah keluar. Silakan masuk kembali.'); initGoogle();
@@ -426,12 +478,67 @@ function simpanEditGtk(id){
 }
 function tutupDetailGtk(){document.getElementById('gtkDetail').style.display='none';document.getElementById('gtkCards').style.display='grid';}
 
+
+function ringHtml(p,size){const v=Math.max(0,Math.min(100,Number(p)||0));return '<div class="ringp" style="--p:'+v+';--s:'+(size||96)+'px"><b>'+v+'%</b></div>';}
+let homeCache=null,katAktif='';
+
+let fokusIdx=-1;
+function fokusAdm(i){fokusIdx=i;showPage('administrasi');}
+function renderTenggat(){
+  const box=document.getElementById('homeTenggat'); if(!box||!idToken||!currentUser)return;
+  const admin=currentUser.peran==='ADMIN';
+  callApi('apiTenggatDaftar',[],list=>{
+    const now=new Date();
+    const baris=(list||[]).map(t=>{const d=Math.round((new Date(t.tanggal+'T23:59:59')-now)/86400000);
+      const lbl=d<0?'Terlambat '+(-d)+' hari':d===0?'Hari ini':'H-'+d;
+      return '<div class="tenggat-row'+(d<=3?' warn':'')+'"><div><b>'+esc(t.judul)+'</b><small class="muted">'+esc(t.tanggal)+(t.keterangan?' • '+esc(t.keterangan):'')+'</small></div><span class="pill">'+lbl+'</span>'+(admin?'<button class="btn light kecil" onclick="hapusTenggat(\''+esc(t.id)+'\')">Hapus</button>':'')+'</div>';}).join('');
+    if(!baris&&!admin){box.innerHTML='';return;}
+    box.innerHTML='<div class="card panel tenggat"><h2>Tenggat pengumpulan</h2>'+(baris||'<div class="muted">Belum ada tenggat.</div>')+(admin?'<div class="tenggat-form"><input id="tgJudul" placeholder="Judul, mis. Laporan bulan Desember" maxlength="120"><input id="tgTgl" type="date"><button class="btn primary" onclick="tambahTenggat()">Tambah tenggat</button></div>':'')+'</div>';
+  },()=>{box.innerHTML='';});
+}
+function tambahTenggat(){
+  const judul=document.getElementById('tgJudul').value.trim(),tanggal=document.getElementById('tgTgl').value;
+  if(!judul||!tanggal){alert('Isi judul dan tanggal tenggat.');return;}
+  callApi('apiTenggatSimpan',[{judul:judul,tanggal:tanggal}],()=>renderTenggat());
+}
+function hapusTenggat(id){if(confirm('Hapus tenggat ini?'))callApi('apiTenggatHapus',[id],()=>renderTenggat());}
+function renderHome(){
+  renderTenggat();
+  const box=document.getElementById('homeProgress'); if(!box||!idToken||!currentUser)return;
+  if(currentUser.peran==='ADMIN'){box.innerHTML='';return;}
+  callApi('apiAdministrasiSaya',[],r=>{
+    const a=r.administrasi||{}, items=a.items||[]; homeCache=items;
+    if(!items.length){box.innerHTML='';return;}
+    const wajib=items.filter(x=>x.wajib), grp={};
+    wajib.forEach(x=>{(grp[x.kategori]=grp[x.kategori]||[]).push(x);});
+    const kurang=items.map((x,i)=>Object.assign({},x,{i:i})).filter(x=>x.wajib&&!x.terpenuhi);
+    box.innerHTML='<div class="home-grid">'+
+      '<div class="card panel home-ring">'+ringHtml(a.persentase,120)+'<div><h2>Kelengkapan administrasi</h2><div class="muted">'+a.terpenuhi+' dari '+a.totalKewajiban+' berkas wajib terpenuhi</div><button class="btn primary" style="margin-top:12px" onclick="showPage(\'administrasi\')">Lengkapi berkas</button></div></div>'+
+      '<div class="card panel"><h2>Progres per kategori</h2>'+Object.keys(grp).map(k=>{const l=grp[k],d=l.filter(x=>x.terpenuhi).length,p=Math.round(d/l.length*100);return '<div class="catrow"><div class="top2"><span>'+esc(k)+'</span><b>'+d+'/'+l.length+'</b></div><div class="bar"><i style="width:'+p+'%"></i></div></div>';}).join('')+'</div>'+
+      '<div class="card panel"><h2>Yang masih kurang</h2>'+(kurang.length?kurang.slice(0,6).map(x=>'<div class="kurang"><div><span>'+esc(x.namaDokumen)+'</span><small class="muted">'+esc(x.kategori)+'</small></div><button class="btn primary kecil" onclick="fokusAdm('+x.i+')">Kirim</button></div>').join('')+(kurang.length>6?'<div class="muted" style="margin-top:8px">+'+(kurang.length-6)+' lainnya</div>':''):'<div class="muted">Semua berkas wajib sudah terpenuhi. 🎉</div>')+'</div></div>';
+  },()=>{box.innerHTML='';});
+}
+function renderGroups(a){
+  const box=document.getElementById('docGroups'); if(!box)return;
+  const g={},pk={};
+  (a||[]).forEach(d=>{g[d.kategori]=(g[d.kategori]||0)+1;});
+  (homeCache||[]).filter(x=>x.wajib).forEach(x=>{const o=pk[x.kategori]=pk[x.kategori]||{t:0,d:0};o.t++;if(x.terpenuhi)o.d++;});
+  const ks=Object.keys(Object.assign({},g,pk));
+  box.innerHTML=ks.length?ks.map(k=>{const o=pk[k];return '<button class="card docgroup'+(katAktif===k?' on':'')+'" data-k="'+esc(k)+'" onclick="filterArsip(this.dataset.k)">'+(o?ringHtml(Math.round(o.d/o.t*100),64):'<div class="ringp cnt" style="--p:0;--s:64px"><b>'+(g[k]||0)+'</b></div>')+'<span><b>'+esc(k)+'</b><small class="muted">'+(g[k]||0)+' dokumen'+(o?' • '+o.d+'/'+o.t+' wajib':'')+'</small></span></button>';}).join(''):'';
+}
+function filterArsip(k){
+  katAktif=katAktif===k?'':k;
+  document.querySelectorAll('#docRows tr[data-kat]').forEach(tr=>{tr.style.display=(!katAktif||tr.dataset.kat===katAktif)?'':'none';});
+  document.querySelectorAll('#docGroups .docgroup').forEach(b=>b.classList.toggle('on',b.dataset.k===katAktif));
+}
 function loadDocs(){
   if(!idToken)return;
   callApi('apiDaftarDokumen',[],a=>{
     const rows=document.getElementById('docRows');
     const isAdmin=currentUser&&currentUser.peran==='ADMIN';
-    rows.innerHTML=a&&a.length?a.map(d=>'<tr><td>'+esc(d.namaGtk)+'</td><td>'+esc(d.kategori)+'</td><td>'+esc(d.namaDokumen)+'</td><td>'+esc(d.metode)+'</td><td>'+esc(d.tanggal)+'</td><td><a href="'+esc(d.url)+'" target="_blank" rel="noopener noreferrer">Buka dokumen ↗</a>'+(isAdmin?'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:7px"><button class="btn light" onclick="gantiLinkDokumen(\''+esc(d.id)+'\',\''+esc(d.url)+'\')">Ganti link</button><button class="btn danger" onclick="hapusDokumen(\''+esc(d.id)+'\')">Hapus catatan</button></div>':'')+'</td></tr>').join(''):'<tr><td colspan="6" class="empty">Belum ada dokumen tercatat.</td></tr>';
+    rows.innerHTML=a&&a.length?a.map(d=>'<tr data-kat="'+esc(d.kategori)+'"><td>'+esc(d.namaGtk)+'</td><td>'+esc(d.kategori)+'</td><td>'+esc(d.namaDokumen)+'</td><td>'+esc(d.metode)+'</td><td>'+esc(d.tanggal)+'</td><td><a href="'+esc(d.url)+'" target="_blank" rel="noopener noreferrer">Buka dokumen ↗</a>'+(isAdmin?'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:7px"><button class="btn light" onclick="gantiLinkDokumen(\''+esc(d.id)+'\',\''+esc(d.url)+'\')">Ganti link</button><button class="btn danger" onclick="hapusDokumen(\''+esc(d.id)+'\')">Hapus catatan</button></div>':'')+'</td></tr>').join(''):'<tr><td colspan="6" class="empty">Belum ada dokumen tercatat.</td></tr>';
+    renderGroups(a);katAktif='';
+    if(!homeCache&&!isAdmin&&currentUser)rpc('apiAdministrasiSaya',[]).then(r=>{homeCache=((r||{}).administrasi||{}).items||[];renderGroups(a);}).catch(()=>{});
   },e=>{document.getElementById('docRows').innerHTML='<tr><td colspan="6" class="empty">'+esc(e.message||e)+'</td></tr>';});
 }
 function hapusDokumen(id){
@@ -473,6 +580,8 @@ function loadProfile(){
       ['Tugas Tambahan',(p.tugasTambahan||[]).join(', ')||'-']
     ];
     Object.keys(labels).forEach(k=>fields.push([labels[k],t[k]]));
+    const terisi=fields.filter(x=>x[1]&&String(x[1]).trim()&&String(x[1]).trim()!=='-').length;
+    const pctProfil=Math.round(terisi/fields.length*100);
     const foto=r.fotoDataUrl||'';
     document.getElementById('profileBox').innerHTML=
       '<div class="prof-hero">'+
@@ -483,7 +592,7 @@ function loadProfile(){
         '<div class="field" style="margin:10px 0 0"><label>Unggah foto profil (JPG/PNG, maksimal 1 MB)</label>'+
         '<input id="fotoProfilFile" type="file" accept="image/jpeg,image/png">'+
         '<button class="btn primary" onclick="simpanFotoProfil()">Simpan foto</button>'+
-        '<span id="fotoMessage" class="muted"></span></div></div></div>'+
+        '<span id="fotoMessage" class="muted"></span></div></div><div class="prof-pct">'+ringHtml(pctProfil,96)+'<small>Kelengkapan data</small></div></div>'+
       '<h2 style="margin:8px 0 14px">Data Lengkap GTK</h2>'+
       '<div class="gtk-detail-grid">'+fields.map(x=>
         '<div class="gtk-detail-item"><small>'+esc(x[0])+'</small><b>'+esc(x[1]||'-')+'</b></div>'
@@ -507,8 +616,9 @@ function loadAdministrasi(){
     const a=r.administrasi||{}; const items=a.items||[];adminItems=items;
     let h='<div class="grid"><div class="card stat"><div><div class="statlabel">Kewajiban wajib</div><div class="value">'+(a.totalKewajiban||0)+'</div></div></div><div class="card stat"><div><div class="statlabel">Terpenuhi</div><div class="value">'+(a.terpenuhi||0)+'</div></div></div><div class="card stat"><div><div class="statlabel">Belum terpenuhi</div><div class="value">'+(a.belumTerpenuhi||0)+'</div></div></div><div class="card stat"><div><div class="statlabel">Persentase</div><div class="value" style="font-size:21px">'+renderPercent(a.persentase)+'</div></div></div></div>';
     if(!items.length) h+='<div class="notice">Template administrasi belum diisi atau belum diaktifkan. Setelah ADMIN mengaktifkan template yang sudah divalidasi sekolah, daftar upload akan muncul di sini.</div>';
-    else h+='<div class="section"><h2>Daftar administrasi dan pengumpulan</h2></div>'+items.map((x,i)=>'<div class="card panel" style="margin:12px 0"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><b>'+esc(x.namaDokumen)+'</b><div class="muted">'+esc(x.administrasi)+' • '+esc(x.kategori)+'</div></div><span class="pill">'+(x.terpenuhi?'Terpenuhi':(x.wajib?'Wajib':'Opsional'))+'</span></div>'+(x.terpenuhi?'<p class="muted">Dokumen sudah tercatat. <a href="'+esc(x.url)+'" target="_blank" rel="noopener">Buka dokumen ↗</a></p>':'<div class="formgrid" style="margin-top:14px"><div class="field"><label>Metode</label><select id="admMethod'+i+'" onchange="toggleAdminItem('+i+')"><option value="LINK">Tautan Google Drive</option><option value="UPLOAD">Upload file</option></select></div><div class="field"><label>Bulan laporan</label><input id="admMonth'+i+'" type="month" value="'+(document.getElementById('admPeriod').value||new Date().getFullYear()+'-'+String(new Date().getMonth()+1).padStart(2,'0'))+'"></div><div class="field"><label>Tahun dokumen</label><input id="admYear'+i+'" type="number" value="'+new Date().getFullYear()+'"></div><div class="field" id="admLinkWrap'+i+'"><label>Link Drive/Docs</label><input id="admLink'+i+'" type="url" placeholder="https://drive.google.com/..."></div><div class="field" id="admFileWrap'+i+'" style="display:none"><label>File PDF/Word/Excel/Gambar (maks. 10 MB)</label><input id="admFile'+i+'" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png"></div></div><button class="btn primary" onclick="kirimAdministrasi('+i+')">Kirim administrasi</button><span class="muted" id="admMsg'+i+'" style="margin-left:8px"></span>')+'</div>').join('');
+    else h+='<div class="section"><h2>Daftar administrasi dan pengumpulan</h2></div>'+items.map((x,i)=>'<div class="card panel" id="adm-item-'+i+'" style="margin:12px 0"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><b>'+esc(x.namaDokumen)+'</b><div class="muted">'+esc(x.administrasi)+' • '+esc(x.kategori)+'</div></div><span class="pill">'+(x.terpenuhi?'Terpenuhi':(x.wajib?'Wajib':'Opsional'))+'</span></div>'+(x.terpenuhi?'<p class="muted">Dokumen sudah tercatat. <a href="'+esc(x.url)+'" target="_blank" rel="noopener">Buka dokumen ↗</a></p>':'<div class="formgrid" style="margin-top:14px"><div class="field"><label>Metode</label><select id="admMethod'+i+'" onchange="toggleAdminItem('+i+')"><option value="LINK">Tautan Google Drive</option><option value="UPLOAD">Upload file</option></select></div><div class="field"><label>Bulan laporan</label><input id="admMonth'+i+'" type="month" value="'+(document.getElementById('admPeriod').value||new Date().getFullYear()+'-'+String(new Date().getMonth()+1).padStart(2,'0'))+'"></div><div class="field"><label>Tahun dokumen</label><input id="admYear'+i+'" type="number" value="'+new Date().getFullYear()+'"></div><div class="field" id="admLinkWrap'+i+'"><label>Link Drive/Docs</label><input id="admLink'+i+'" type="url" placeholder="https://drive.google.com/..."></div><div class="field" id="admFileWrap'+i+'" style="display:none"><label>File PDF/Word/Excel/Gambar (maks. 10 MB)</label><input id="admFile'+i+'" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png"></div></div><button class="btn primary" onclick="kirimAdministrasi('+i+')">Kirim administrasi</button><span class="muted" id="admMsg'+i+'" style="margin-left:8px"></span>')+'</div>').join('');
     document.getElementById('adminBox').innerHTML=h;
+    if(fokusIdx>=0){const el=document.getElementById('adm-item-'+fokusIdx);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('fokus');}fokusIdx=-1;}
   },e=>document.getElementById('adminBox').textContent=e.message||String(e));
 }
 function toggleAdminItem(i){const upload=document.getElementById('admMethod'+i).value==='UPLOAD';document.getElementById('admLinkWrap'+i).style.display=upload?'none':'grid';document.getElementById('admFileWrap'+i).style.display=upload?'grid':'none';}
@@ -524,7 +634,7 @@ function loadMonitoring(){
   if(!idToken)return; const scope=document.getElementById('monitorScope').value; if(!scope)return; const pr=periodeDariInput('monitorPeriod');
   document.getElementById('monitorBox').textContent='Memuat…';
   callApi('apiMonitoringBidang',[scope,pr.bulan,pr.tahun],r=>{
-    let h='<p class="muted">Dihitung dari seluruh dokumen yang tercatat.</p><div class="grid"><div class="card stat"><div><div class="statlabel">GTK terpantau</div><div class="value">'+r.totalGtk+'</div></div></div><div class="card stat"><div><div class="statlabel">GTK dengan template</div><div class="value">'+r.gtkDenganTemplate+'</div></div></div><div class="card stat"><div><div class="statlabel">Kewajiban terpenuhi</div><div class="value">'+r.terpenuhi+'/'+r.totalKewajiban+'</div></div></div><div class="card stat"><div><div class="statlabel">Persentase bidang</div><div class="value" style="font-size:21px">'+renderPercent(r.persentase)+'</div></div></div></div>';
+    let h='<div class="print-only"><h2>Rekap Administrasi GTK, SMAN 2 Karang Intan</h2><p>Dicetak: '+new Date().toLocaleDateString('id-ID')+'</p></div><p class="muted">Dihitung dari seluruh dokumen yang tercatat. <button class="btn primary kecil" onclick="window.print()">🖨 Cetak rekap</button></p><div class="grid"><div class="card stat"><div><div class="statlabel">GTK terpantau</div><div class="value">'+r.totalGtk+'</div></div></div><div class="card stat"><div><div class="statlabel">GTK dengan template</div><div class="value">'+r.gtkDenganTemplate+'</div></div></div><div class="card stat"><div><div class="statlabel">Kewajiban terpenuhi</div><div class="value">'+r.terpenuhi+'/'+r.totalKewajiban+'</div></div></div><div class="card stat"><div><div class="statlabel">Persentase bidang</div><div class="value" style="font-size:21px">'+renderPercent(r.persentase)+'</div></div></div></div>';
     if(r.statusTemplate!=='TERKONFIGURASI')h+='<div class="notice">Template bidang '+esc(scope)+' belum dikonfigurasi. Angka persentase tidak dibuat-buat.</div>';
     h+='<div class="tablewrap"><table><thead><tr><th>GTK</th><th>Kewajiban</th><th>Terpenuhi</th><th>Belum</th><th>Persentase</th></tr></thead><tbody>'+(r.daftarGtk||[]).map(x=>'<tr><td>'+esc(x.nama)+'</td><td>'+x.totalKewajiban+'</td><td>'+x.terpenuhi+'</td><td>'+x.belumTerpenuhi+'</td><td>'+renderPercent(x.persentase)+'</td></tr><tr><td colspan="5"><details><summary>Lihat rincian dokumen</summary><ul>'+((x.items||[]).map(d=>'<li>'+esc(d.namaDokumen)+' — '+(d.terpenuhi?'<a href="'+esc(d.url)+'" target="_blank" rel="noopener">Sudah masuk / buka dokumen</a>':'Belum dikumpulkan')+'</li>').join(''))+'</ul></details></td></tr>').join('')+'</tbody></table></div>';
     document.getElementById('monitorBox').innerHTML=h;
@@ -533,9 +643,9 @@ function loadMonitoring(){
 function loadSchoolDashboard(){
   if(!idToken)return; const pr=periodeDariInput('schoolPeriod');
   callApi('apiDashboardSekolah',[pr.bulan,pr.tahun],r=>{
-    let h='<p class="muted">Dihitung dari seluruh dokumen yang tercatat.</p><div class="grid"><div class="card stat"><div><div class="statlabel">Total GTK</div><div class="value">'+r.totalGtk+'</div></div></div><div class="card stat"><div><div class="statlabel">Kewajiban</div><div class="value">'+r.totalKewajiban+'</div></div></div><div class="card stat"><div><div class="statlabel">Terpenuhi</div><div class="value">'+r.terpenuhi+'</div></div></div><div class="card stat"><div><div class="statlabel">Kelengkapan</div><div class="value" style="font-size:21px">'+renderPercent(r.persentase)+'</div></div></div></div>';
+    let h='<div class="print-only"><h2>Rekap Administrasi GTK, SMAN 2 Karang Intan</h2><p>Dicetak: '+new Date().toLocaleDateString('id-ID')+'</p></div><p class="muted">Dihitung dari seluruh dokumen yang tercatat. <button class="btn primary kecil" onclick="window.print()">🖨 Cetak rekap</button></p><div class="grid"><div class="card stat"><div><div class="statlabel">Total GTK</div><div class="value">'+r.totalGtk+'</div></div></div><div class="card stat"><div><div class="statlabel">Kewajiban</div><div class="value">'+r.totalKewajiban+'</div></div></div><div class="card stat"><div><div class="statlabel">Terpenuhi</div><div class="value">'+r.terpenuhi+'</div></div></div><div class="card stat"><div><div class="statlabel">Kelengkapan</div><div class="value" style="font-size:21px">'+renderPercent(r.persentase)+'</div></div></div></div>';
     if(!r.totalKewajiban)h+='<div class="notice">Template administrasi belum dikonfigurasi. Persentase sekolah belum tersedia.</div>';
-    h+='<div class="section"><h2>Rekap bidang</h2></div><div class="tablewrap"><table><thead><tr><th>Bidang</th><th>GTK</th><th>Kewajiban</th><th>Terpenuhi</th><th>Persentase</th></tr></thead><tbody>'+Object.entries(r.bidang||{}).map(([k,v])=>'<tr><td>'+esc(k)+'</td><td>'+v.totalGtk+'</td><td>'+v.totalKewajiban+'</td><td>'+v.terpenuhi+'</td><td>'+renderPercent(v.persentase)+'</td></tr>').join('')+'</tbody></table></div>';
+    h+='<div class="section"><h2>Rekap bidang</h2></div><div class="docgroups">'+Object.entries(r.bidang||{}).map(([k,v])=>'<div class="card docgroup">'+(v.persentase===null||v.persentase===undefined?'<div class="ringp cnt" style="--p:0;--s:64px"><b>–</b></div>':ringHtml(v.persentase,64))+'<span><b>'+esc(k)+'</b><small class="muted">'+(v.persentase===null||v.persentase===undefined?'Belum dikonfigurasi':v.terpenuhi+'/'+v.totalKewajiban+' terpenuhi')+'</small></span></div>').join('')+'</div><div class="tablewrap"><table><thead><tr><th>Bidang</th><th>GTK</th><th>Kewajiban</th><th>Terpenuhi</th><th>Persentase</th></tr></thead><tbody>'+Object.entries(r.bidang||{}).map(([k,v])=>'<tr><td>'+esc(k)+'</td><td>'+v.totalGtk+'</td><td>'+v.totalKewajiban+'</td><td>'+v.terpenuhi+'</td><td>'+renderPercent(v.persentase)+'</td></tr>').join('')+'</tbody></table></div>';
     h+='<div class="section"><h2>GTK yang perlu perhatian</h2></div><div class="tablewrap"><table><thead><tr><th>GTK</th><th>Kewajiban</th><th>Terpenuhi</th><th>Belum</th><th>Persentase</th></tr></thead><tbody>'+(r.perluPerhatian||[]).map(x=>'<tr><td>'+esc(x.nama)+'</td><td>'+x.totalKewajiban+'</td><td>'+x.terpenuhi+'</td><td>'+x.belumTerpenuhi+'</td><td>'+renderPercent(x.persentase)+'</td></tr>').join('')+'</tbody></table></div>';
     document.getElementById('schoolBox').innerHTML=h;
   },e=>document.getElementById('schoolBox').textContent=e.message||String(e));
@@ -590,4 +700,8 @@ function simpanBuktiPkks(){
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
 pulihkanSesi();
+
+// Filter bulan belum didukung backend: sembunyikan agar tidak menyesatkan
+['schoolPeriod','admPeriod'].forEach(id=>{const e=document.getElementById(id);const c=e&&e.closest('.card');if(c)c.style.display='none';});
+(function(){const e=document.getElementById('monitorPeriod');if(e&&e.parentElement)e.parentElement.style.display='none';})();
 </script></body></html>
