@@ -53,6 +53,34 @@ let gtkData = [];
 let adminItems = [];
 const names = {dashboard:'Dashboard',upload:'Pengumpulan Dokumen',arsip:'Arsip Digital',gtk:'Data GTK',akun:'Manajemen Akun',profil:'Profil Saya',administrasi:'Administrasi Saya',monitoring:'Monitoring Bidang',sekolah:'Dashboard Sekolah'};
 let myScopes=[];
+let simGtkHistoryReady=false;
+let simGtkPopstateBusy=false;
+
+// Menjaga navigasi agar tombol Back tidak langsung meninggalkan aplikasi.
+function siapkanRiwayatAplikasi(){
+  if(simGtkHistoryReady)return;
+  try{
+    history.pushState({simGtkGuard:true},'',location.href);
+    history.pushState({simGtk:true,page:'dashboard'},'',location.href);
+    simGtkHistoryReady=true;
+  }catch(e){console.warn('Navigasi riwayat tidak dapat diinisialisasi:',e);}
+}
+window.addEventListener('popstate',function(event){
+  if(!currentUser || document.getElementById('appView').style.display==='none')return;
+  if(simGtkPopstateBusy)return;
+  simGtkPopstateBusy=true;
+  try{
+    const st=event.state;
+    if(st && st.simGtk && st.page){
+      showPage(st.page,false);
+    }else{
+      // Sentinel: jika sudah di halaman pertama aplikasi, tetap di SIM GTK.
+      const active=document.querySelector('.page.active');
+      const pageName=active ? active.id.replace('page-','') : 'dashboard';
+      history.pushState({simGtk:true,page:pageName},'',location.href);
+    }
+  }finally{setTimeout(()=>{simGtkPopstateBusy=false;},0);}
+});
 
 async function rpc(action, args) {
   const res = await fetch(API_URL, {
@@ -85,7 +113,10 @@ function logoutLokal(){
   tampilLogin('Sesi berakhir, silakan masuk lagi.');
 }
 
-function showPage(n){
+function showPage(n, updateHistory=true){
+  if(updateHistory && simGtkHistoryReady && currentUser){
+    try{history.pushState({simGtk:true,page:n},'',location.href);}catch(e){}
+  }
   document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
   const page=document.getElementById('page-'+n); if(page) page.classList.add('active');
   document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===n));
@@ -127,6 +158,7 @@ function pulihkanSesi(){
 }
 
 function showApp(stats){
+  siapkanRiwayatAplikasi();
   const now=new Date();const period=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');['admPeriod','monitorPeriod','schoolPeriod','docMonth'].forEach(id=>{const el=document.getElementById(id);if(el&&!el.value)el.value=period;});
   document.getElementById('loginView').style.display='none';
   document.getElementById('appView').style.display='flex';
@@ -156,8 +188,11 @@ function showApp(stats){
 }
 
 async function logout(){
+  if(!confirm('Apakah Anda yakin ingin keluar dari SIM GTK?'))return;
   try{if(idToken) await rpc('apiLogout',[]);}catch(e){}
   idToken='';currentUser=null;hapusSesi();
+  simGtkHistoryReady=false;
+  try{history.replaceState({simGtkLoggedOut:true},'',location.href);}catch(e){}
   document.getElementById('googleButton').innerHTML='';
   tampilLogin('Anda telah keluar. Silakan masuk kembali.'); initGoogle();
 }
@@ -213,12 +248,26 @@ function formEditGtk(id){
   const p=x.profil||{},t=x.tambahan||{};
   const defs=[['NAMA_LENGKAP','Nama Lengkap',p.nama],['NIP','NIP',p.nip],['NUPTK','NUPTK',t.NUPTK],['JENIS_KELAMIN','Jenis Kelamin (L/P)',t.JENIS_KELAMIN],['TEMPAT_LAHIR','Tempat Lahir',t.TEMPAT_LAHIR],['TANGGAL_LAHIR','Tanggal Lahir',t.TANGGAL_LAHIR],['AGAMA','Agama',t.AGAMA],['KATEGORI','Kategori GTK',p.kategori],['JENIS_PTK','Jenis PTK',p.jenisPtk],['STATUS_KEPEGAWAIAN','Status Kepegawaian',p.statusKepegawaian],['MATA_PELAJARAN','Mata Pelajaran',p.mataPelajaran],['JABATAN','Jabatan',p.jabatan],['TUGAS_TAMBAHAN','Tugas Tambahan (pisahkan dengan koma)',(p.tugasTambahan||[]).join(', ')],['PANGKAT_GOLONGAN','Pangkat/Golongan',t.PANGKAT_GOLONGAN],['PENDIDIKAN_TERAKHIR','Pendidikan Terakhir',t.PENDIDIKAN_TERAKHIR],['JURUSAN_PENDIDIKAN','Jurusan Pendidikan',t.JURUSAN_PENDIDIKAN],['NO_HP','Nomor HP',t.NO_HP],['EMAIL_DATA','Email pada data GTK',t.EMAIL_DATA],['ALAMAT','Alamat Jalan',t.ALAMAT],['RT','RT',t.RT],['RW','RW',t.RW],['DUSUN','Nama Dusun',t.DUSUN],['DESA_KELURAHAN','Desa/Kelurahan',t.DESA_KELURAHAN],['KECAMATAN','Kecamatan',t.KECAMATAN],['KODE_POS','Kode Pos',t.KODE_POS],['TMT_PENGANGKATAN','TMT Pengangkatan',t.TMT_PENGANGKATAN]];
   const d=document.getElementById('gtkDetail');
-  d.innerHTML='<button class="btn light" onclick="lihatDetailGtk(\''+esc(id)+'\')">← Batal / kembali</button><div class="card panel" style="margin-top:14px"><h2>Edit Data GTK</h2><p class="muted">ID GTK: '+esc(id)+' (tidak dapat diubah). Kolom yang tidak tersedia di DATA_GTK akan diabaikan.</p><div class="formgrid">'+defs.map((a,i)=>'<div class="field"><label>'+esc(a[1])+'</label><input id="gtkEdit'+i+'" data-key="'+a[0]+'" value="'+esc(a[2]||'')+'"></div>').join('')+'</div><button class="btn primary" style="margin-top:16px" onclick="simpanEditGtk(\''+esc(id)+'\')">Simpan perubahan</button><span id="gtkEditMsg" class="muted" style="margin-left:10px"></span></div>';
+  d.innerHTML='<button class="btn light" onclick="lihatDetailGtk(\''+esc(id)+'\')">← Batal / kembali</button><div class="card panel" style="margin-top:14px"><h2>Edit Data GTK</h2><p class="muted">ID GTK: '+esc(id)+' (tidak dapat diubah). Jika ada header kolom yang belum tersedia, sistem akan memberi tahu setelah penyimpanan.</p><div class="formgrid">'+defs.map((a,i)=>'<div class="field"><label>'+esc(a[1])+'</label><input id="gtkEdit'+i+'" data-key="'+a[0]+'" value="'+esc(a[2]||'')+'"></div>').join('')+'</div><button class="btn primary" style="margin-top:16px" onclick="simpanEditGtk(\''+esc(id)+'\')">Simpan perubahan</button><span id="gtkEditMsg" class="muted" style="margin-left:10px"></span></div>';
 }
 function simpanEditGtk(id){
-  const msg=document.getElementById('gtkEditMsg');msg.textContent='Menyimpan…';
-  const data={};document.querySelectorAll('[id^="gtkEdit"][data-key]').forEach(el=>data[el.dataset.key]=el.value);
-  callApi('apiAdminSimpanDataGtk',[{idGtk:id,data:data}],r=>{msg.textContent=r.message||'Tersimpan.';loadGtk();setTimeout(()=>lihatDetailGtk(id),500);},e=>msg.textContent=e.message||String(e));
+  const msg=document.getElementById('gtkEditMsg');
+  const btn=document.querySelector('#gtkDetail button.btn.primary');
+  if(msg)msg.textContent='Menyimpan perubahan…';
+  if(btn){btn.disabled=true;btn.textContent='Menyimpan…';}
+  const data={};
+  document.querySelectorAll('[id^="gtkEdit"][data-key]').forEach(el=>data[el.dataset.key]=el.value);
+  callApi('apiAdminSimpanDataGtk',[{idGtk:id,data:data}],r=>{
+    if(msg)msg.textContent=r.message||'Data berhasil disimpan.';
+    // Muat ulang daftar dari server; jangan memakai jeda tetap yang bisa lebih cepat dari respons API.
+    callApi('apiAdminDaftarGtkLengkap',[],rows=>{
+      gtkProfiles=rows||[];document.getElementById('gtkCount').textContent=gtkProfiles.length+' GTK';
+      lihatDetailGtk(id);
+    },e=>{if(msg)msg.textContent='Data tersimpan, tetapi daftar gagal dimuat ulang: '+(e.message||e);});
+  },e=>{
+    if(msg)msg.textContent='Gagal menyimpan: '+(e.message||String(e));
+    if(btn){btn.disabled=false;btn.textContent='Simpan perubahan';}
+  });
 }
 function tutupDetailGtk(){document.getElementById('gtkDetail').style.display='none';document.getElementById('gtkCards').style.display='grid';}
 
