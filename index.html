@@ -18,6 +18,7 @@
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}.quickgrid{grid-template-columns:repeat(2,1fr)}}@media(max-width:700px){.sidebar{transform:translateX(-100%);transition:.2s}.sidebar.open{transform:translateX(0)}.main{margin:0;width:100%}.top{height:60px;padding:0 15px}.mobile{display:inline-block}.content{padding:22px 15px}.welcome{align-items:flex-start;flex-direction:column}h1{font-size:22px}.quickgrid,.formgrid{grid-template-columns:1fr}.drop{grid-column:auto}}
 
 .gtk-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.gtk-tools input,.gtk-tools select{padding:11px 12px;border:1px solid #dce3ed;border-radius:10px;background:#fff;min-width:190px}.gtk-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}.gtk-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;gap:13px;align-items:center;text-align:left;color:var(--ink);width:100%;box-shadow:0 6px 20px #16274408}.gtk-card:hover{border-color:#9bb8ee;transform:translateY(-1px)}.gtk-photo{width:76px;height:76px;flex:0 0 76px;border-radius:50%;object-fit:cover;background:#edf3ff;border:2px solid #e0e9f8}.gtk-initial{display:grid;place-items:center;font-size:25px;font-weight:800;color:var(--blue)}.gtk-detail-head{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:20px}.gtk-detail-photo{width:130px;height:130px;border-radius:18px;object-fit:cover;background:#edf3ff}.gtk-detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.gtk-detail-item{padding:13px;background:#f8faff;border:1px solid var(--line);border-radius:10px;min-width:0;overflow-wrap:anywhere}.gtk-detail-item small{display:block;color:var(--muted);margin-bottom:4px}@media(max-width:700px){.gtk-detail-grid{grid-template-columns:1fr 1fr}.gtk-tools input,.gtk-tools select{width:100%}}
+.pkks-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.pkks-tabs button{display:flex;gap:12px;align-items:center}.pkks-room-list{display:grid;gap:10px}.pkks-room{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:15px 17px;border:1px solid var(--line);border-radius:13px;background:#fff;text-align:left;width:100%;color:var(--ink)}.pkks-room:hover{border-color:#9bb8ee;background:#f8faff}.pkks-room small{display:block;color:var(--muted);margin-top:3px}.pkks-progress{height:6px;background:#edf1f7;border-radius:10px;overflow:hidden;margin-top:8px}.pkks-progress span{display:block;height:100%;background:var(--blue)}.pkks-count{font-weight:800;white-space:nowrap;color:var(--blue)}
 </style></head>
 <body>
 <div id="loginView" class="login"><div class="loginbox"><div class="logo">🎓</div><h1>SIM GTK SEKOLAH</h1><b>SMA Negeri 2 Karang Intan</b><p>Masuk menggunakan akun Google yang telah didaftarkan oleh administrator sekolah.</p><div id="googleButton" style="display:flex;justify-content:center;margin-top:22px"></div><div id="loginError" class="err"></div><div class="notice">Akun Gmail pribadi dan Google Workspace sekolah dapat digunakan setelah didaftarkan pada sistem.</div></div></div>
@@ -84,19 +85,18 @@
   <div class="tablewrap" style="margin-top:14px"><table><thead><tr><th>Nama tugas</th><th>Kategori</th><th>Scope</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="masterTugasRows"></tbody></table></div>
  </div>
 <div class="card panel">
-  <h2>PKKS – Bukti Dukung Bersama</h2>
-  <p class="muted">Daftar butir resmi harus dimasukkan/divalidasi sekolah terlebih dahulu. Sistem tidak membuat judul 103 butir secara otomatis.</p>
-  <div class="formgrid">
-   <div class="field"><label>Bidang</label><select id="pkksBidang"><option value="MANAJERIAL">Manajerial</option><option value="KEWIRAUSAHAAN">Kewirausahaan</option><option value="SUPERVISI">Supervisi</option></select></div>
-   <div class="field"><label>Kode butir</label><input id="pkksKode" placeholder="Contoh: M-01"></div>
-   <div class="field"><label>Judul butir</label><input id="pkksJudulButir" placeholder="Salin judul dari instrumen resmi"></div>
-   <div class="field"><label>Deskripsi / keterangan</label><input id="pkksDeskripsi" placeholder="Opsional"></div>
+  <h2>PKKS — Rumah Bersama</h2>
+  <p class="muted">Semua GTK dapat membuka ruang PKKS dan menambahkan bukti berupa file atau tautan. Judul bukti diisi sesuai dokumen yang dikumpulkan.</p>
+  <div class="pkks-tabs"><button class="btn light" onclick="pilihBidangPkks('MANAJERIAL')">Manajerial <b id="pkksTabM">0/70</b></button><button class="btn light" onclick="pilihBidangPkks('KEWIRAUSAHAAN')">Kewirausahaan <b id="pkksTabK">0/19</b></button><button class="btn light" onclick="pilihBidangPkks('SUPERVISI')">Supervisi <b id="pkksTabS">0/14</b></button></div>
+  <div id="pkksRoomList" class="pkks-room-list"><div class="empty">Memuat ruang PKKS…</div></div>
+  <div id="pkksLegacyAdmin" style="display:none">
+   <div class="formgrid"><div class="field"><label>Bidang</label><select id="pkksBidang"><option value="MANAJERIAL">Manajerial</option><option value="KEWIRAUSAHAAN">Kewirausahaan</option><option value="SUPERVISI">Supervisi</option></select></div><div class="field"><label>Kode butir</label><input id="pkksKode"></div><div class="field"><label>Judul butir</label><input id="pkksJudulButir"></div><div class="field"><label>Deskripsi</label><input id="pkksDeskripsi"></div></div><button class="btn primary" id="pkksAddButir" onclick="tambahButirPkks()">Tambah butir</button>
   </div>
-  <button class="btn primary" id="pkksAddButir" onclick="tambahButirPkks()" style="display:none">Tambah butir PKKS</button>
-  <div class="tablewrap" style="margin-top:16px"><table><thead><tr><th>Kode</th><th>Bidang</th><th>Butir</th><th>Bukti</th><th>Kontributor</th></tr></thead><tbody id="pkksRows"><tr><td colspan="5" class="empty">Memuat data…</td></tr></tbody></table></div>
+  <div class="tablewrap" style="display:none"><table><tbody id="pkksRows"></tbody></table></div>
  </div>
- <div class="card panel">
+ <div class="card panel" id="pkksUploadPanel" style="display:none">
   <h2>Tambahkan Bukti PKKS</h2>
+  <p class="muted" id="pkksSelectedRoom">Pilih ruang PKKS terlebih dahulu.</p>
   <div class="formgrid">
    <div class="field"><label>Pilih butir</label><select id="pkksButirPilih"></select></div>
    <div class="field"><label>Judul bukti</label><input id="pkksBuktiJudul" placeholder="Contoh: SK Tim Pengembang Sekolah"></div>
@@ -516,17 +516,31 @@ function loadKinerja(){
   document.getElementById('pkksAddButir').style.display=admin?'inline-flex':'none';
   document.getElementById('ksSimpan').style.display=admin?'inline-flex':'none';
   const s=r.ringkasan||{};
-  document.getElementById('pkksManajerial').textContent=(s.MANAJERIAL?.terisi||0)+'/'+(s.MANAJERIAL?.target||70);
-  document.getElementById('pkksWirausaha').textContent=(s.KEWIRAUSAHAAN?.terisi||0)+'/'+(s.KEWIRAUSAHAAN?.target||19);
-  document.getElementById('pkksSupervisi').textContent=(s.SUPERVISI?.terisi||0)+'/'+(s.SUPERVISI?.target||14);
+  const fmt=(k)=>((s[k]?.terisi||0)+'/'+(s[k]?.target||({'MANAJERIAL':70,'KEWIRAUSAHAAN':19,'SUPERVISI':14}[k])));
+  document.getElementById('pkksManajerial').textContent=fmt('MANAJERIAL');document.getElementById('pkksWirausaha').textContent=fmt('KEWIRAUSAHAAN');document.getElementById('pkksSupervisi').textContent=fmt('SUPERVISI');
+  document.getElementById('pkksTabM').textContent=fmt('MANAJERIAL');document.getElementById('pkksTabK').textContent=fmt('KEWIRAUSAHAAN');document.getElementById('pkksTabS').textContent=fmt('SUPERVISI');
   document.getElementById('pkksBukti').textContent=r.totalBukti||0;
-  const evidence={};(r.bukti||[]).forEach(b=>{evidence[b.ID_BUTIR]=(evidence[b.ID_BUTIR]||[]).concat([b]);});
-  document.getElementById('pkksRows').innerHTML=(r.butir||[]).map(b=>'<tr><td>'+esc(b.KODE_BUTIR)+'</td><td>'+esc(b.BIDANG)+'</td><td>'+esc(b.JUDUL_BUTIR)+'</td><td>'+(evidence[b.ID_BUTIR]||[]).length+'</td><td>'+esc((evidence[b.ID_BUTIR]||[]).map(x=>x.KONTRIBUTOR_NAMA).join(', '))+'</td></tr>').join('')||'<tr><td colspan="5" class="empty">Belum ada butir. ADMIN/Kepala Sekolah perlu memasukkan judul sesuai instrumen resmi.</td></tr>';
-  const sel=document.getElementById('pkksButirPilih');
-  sel.innerHTML=(r.butir||[]).map(b=>'<option value="'+esc(b.ID_BUTIR)+'">'+esc(b.KODE_BUTIR+' — '+b.JUDUL_BUTIR)+'</option>').join('')||'<option value="">Belum ada butir PKKS</option>';
+  renderRuangPkks();
+  if(pkksButirTerpilih) bukaRuangPkks(pkksButirTerpilih);
   document.getElementById('ksRows').innerHTML=(r.kinerja||[]).map(x=>'<tr><td>'+esc(x.TAHUN)+'</td><td>'+esc(x.TAHAP)+'</td><td>'+esc(x.JUDUL)+'</td><td>'+esc(x.STATUS)+'</td></tr>').join('')||'<tr><td colspan="4" class="empty">Belum ada catatan kinerja.</td></tr>';
   document.getElementById('inovRows').innerHTML=(r.inovasi||[]).map(x=>'<tr><td>'+esc(x.NAMA_INOVASI)+'</td><td>'+esc(x.PENANGGUNG_JAWAB)+'</td><td>'+esc(x.STATUS)+'</td><td>'+(x.URL_BUKTI?'<a href="'+esc(x.URL_BUKTI)+'" target="_blank" rel="noopener">Buka</a>':'—')+'</td></tr>').join('')||'<tr><td colspan="4" class="empty">Belum ada inovasi tercatat.</td></tr>';
  },e=>{rows.innerHTML='<tr><td colspan="5">'+esc(e.message||e)+'</td></tr>';});
+}
+let pkksBidangAktif='MANAJERIAL';let pkksButirTerpilih='';
+function renderRuangPkks(){
+ const host=document.getElementById('pkksRoomList');if(!host)return;
+ const list=(kinerjaCache.butir||[]).filter(b=>b.BIDANG===pkksBidangAktif);const bukti=kinerjaCache.bukti||[];
+ host.innerHTML=list.map(b=>{const n=bukti.filter(x=>x.ID_BUTIR===b.ID_BUTIR).length;const m=String(b.DESKRIPSI||'').match(/TARGET_BUKTI:(\d+)/);const target=m?Number(m[1]):1;const pct=Math.min(100,Math.round(n/target*100));return '<button class="pkks-room" onclick="bukaRuangPkks(\''+esc(b.ID_BUTIR)+'\')"><span><b>'+esc(b.KODE_BUTIR+'. '+b.JUDUL_BUTIR)+'</b><small>'+n+' dari '+target+' bukti terkumpul</small><span class="pkks-progress"><span style="width:'+pct+'%"></span></span></span><span class="pkks-count">'+n+'/'+target+'　›</span></button>';}).join('')||'<div class="empty">Ruang PKKS belum tersedia.</div>';
+}
+function pilihBidangPkks(k){pkksBidangAktif=k;renderRuangPkks();}
+function bukaRuangPkks(id){
+ const b=(kinerjaCache.butir||[]).find(x=>x.ID_BUTIR===id);if(!b)return;pkksButirTerpilih=id;
+ document.getElementById('pkksUploadPanel').style.display='block';document.getElementById('pkksSelectedRoom').textContent=b.KODE_BUTIR+' — '+b.JUDUL_BUTIR;
+ document.getElementById('pkksButirPilih').innerHTML='<option value="'+esc(id)+'">'+esc(b.KODE_BUTIR+' — '+b.JUDUL_BUTIR)+'</option>';
+ const bukti=(kinerjaCache.bukti||[]).filter(x=>x.ID_BUTIR===id);
+ let box=document.getElementById('pkksEvidenceList');if(!box){box=document.createElement('div');box.id='pkksEvidenceList';document.getElementById('pkksUploadPanel').appendChild(box);}
+ box.innerHTML='<h3>Bukti yang sudah dikumpulkan ('+bukti.length+')</h3>'+(bukti.map(x=>'<div class="notice"><b>'+esc(x.JUDUL_BUKTI)+'</b><br><small>'+esc(x.KONTRIBUTOR_NAMA)+' • '+esc(x.WAKTU_KIRIM)+' • '+esc(x.METODE)+'</small><br>'+(x.URL?'<a href="'+esc(x.URL)+'" target="_blank" rel="noopener">Buka bukti</a>':'')+'</div>').join('')||'<p class="muted">Belum ada bukti. Jadilah kontributor pertama.</p>');
+ document.getElementById('pkksUploadPanel').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function tambahButirPkks(){
  const p={bidang:document.getElementById('pkksBidang').value,kode:document.getElementById('pkksKode').value,judul:document.getElementById('pkksJudulButir').value,deskripsi:document.getElementById('pkksDeskripsi').value};
@@ -535,7 +549,7 @@ function tambahButirPkks(){
 function togglePkksMetode(){const up=document.getElementById('pkksBuktiMetode').value==='UPLOAD';document.getElementById('pkksUrlWrap').style.display=up?'none':'grid';document.getElementById('pkksFileWrap').style.display=up?'grid':'none';}
 function simpanBuktiPkks(){
  const msg=document.getElementById('pkksMsg');msg.textContent='Menyimpan…';
- const p={idButir:document.getElementById('pkksButirPilih').value,judul:document.getElementById('pkksBuktiJudul').value,keterangan:document.getElementById('pkksBuktiKet').value};
+ const p={idButir:pkksButirTerpilih||document.getElementById('pkksButirPilih').value,judul:document.getElementById('pkksBuktiJudul').value,keterangan:document.getElementById('pkksBuktiKet').value};
  const finish=r=>{msg.textContent=r.message||'Tersimpan';document.getElementById('pkksBuktiJudul').value='';document.getElementById('pkksBuktiUrl').value='';document.getElementById('pkksBuktiFile').value='';loadKinerja();};
  const fail=e=>msg.textContent=e.message||String(e);
  if(document.getElementById('pkksBuktiMetode').value==='LINK'){p.url=document.getElementById('pkksBuktiUrl').value.trim();callApi('apiKinerjaSimpanBukti',[p],finish,fail);}
