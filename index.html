@@ -25,7 +25,6 @@
 <div id="appView" class="app" style="display:none">
 <aside class="sidebar" id="sidebar"><div class="brand"><div class="logo">🎓</div><div><b>SIM GTK SEKOLAH</b><small>SMA Negeri 2 Karang Intan</small></div></div><div class="label">MENU UTAMA</div><nav class="nav" id="mainNav"><button class="active" data-page="dashboard">▦ &nbsp; Dashboard</button>
 <button id="profileNav" data-page="profil">◉ &nbsp; Profil Saya</button>
-<button data-page="upload">⇧ &nbsp; Pengumpulan Dokumen</button>
 <button id="administrationNav" data-page="administrasi">☑ &nbsp; Administrasi Saya</button>
 <button data-page="arsip">▤ &nbsp; Arsip Digital</button>
 <button id="monitorNav" data-page="monitoring" style="display:none">▥ &nbsp; Monitoring Bidang</button>
@@ -33,8 +32,8 @@
 <button id="accountNav" data-page="akun">♧ &nbsp; Manajemen Akun</button>
 <button id="schoolNav" data-page="sekolah" style="display:none">▤ &nbsp; Dashboard Sekolah</button><button data-page="kinerja">★ &nbsp; PKKS & Kinerja KS</button></nav><div class="sidefoot">SIM GTK • Akses berbasis peran<br><span id="sideUser"></span></div></aside>
 <main class="main"><header class="top"><div><button class="mobile" id="mobile">☰</button> <span class="muted">SIM GTK / <b id="crumb">Dashboard</b></span></div><div><span class="online" id="whoRole"></span><button class="btn light" onclick="logout()">Keluar</button></div></header><div class="content">
-<section class="page active" id="page-dashboard"><div class="welcome"><div><h1>Selamat datang 👋</h1><div class="muted">Pusat pengelolaan dokumen guru dan tenaga kependidikan.</div></div><div class="muted" id="whoEmail"></div></div><div class="grid"><div class="card stat"><div><div class="statlabel">Total GTK</div><div class="value" id="totalGtk">—</div><div class="note">Data GTK terdaftar</div></div><div class="ico">♙</div></div><div class="card stat"><div><div class="statlabel">Folder GTK</div><div class="value" id="totalFolder">—</div><div class="note">Folder individu</div></div><div class="ico">▣</div></div><div class="card stat"><div><div class="statlabel">Dokumen tercatat</div><div class="value" id="totalDokumen">—</div><div class="note">Sesuai hak akses</div></div><div class="ico">▤</div></div><div class="card stat"><div><div class="statlabel">Status</div><div class="value" id="statusDatabase" style="font-size:19px;color:#15966a">Siap</div><div class="note">Akun terverifikasi</div></div><div class="ico">✓</div></div></div><div class="section"><h2>Akses cepat</h2></div><div class="quickgrid"><button class="quick" data-go="upload"><span class="quickicon">⇧</span><span><b>Kumpulkan dokumen</b><small>Masukkan link atau upload file</small></span></button><button class="quick" data-go="arsip"><span class="quickicon">▤</span><span><b>Arsip digital</b><small>Lihat dokumen sesuai hak akses</small></span></button></div><div class="notice">Link Drive tetap berada di akun pemiliknya. File yang diunggah melalui portal disimpan pada Drive sekolah.</div></section>
-<section class="page" id="page-upload"><div class="welcome"><div><h1>Pengumpulan Dokumen</h1><div class="muted">Pilih salah satu metode pengumpulan.</div></div></div><div class="card panel"><div class="field"><label>GTK pemilik dokumen</label><select id="targetGtk"></select></div><div class="formgrid"><div class="field"><label>Kategori dokumen</label><select id="category"></select></div><div class="field"><label>Nama / keterangan dokumen</label><input id="docTitle" placeholder="Contoh: Administrasi PKKS 2026"></div><div class="field"><label>Bulan laporan</label><input id="docMonth" type="month"></div><div class="field"><label>Tahun dokumen</label><input id="docYear" type="number" min="2000" max="2100" value="2026"></div><div class="field"><label>Metode pengumpulan</label><select id="method" onchange="toggleMethod()"><option value="LINK">Masukkan link Google Drive</option><option value="UPLOAD">Upload file ke Drive sekolah</option></select></div><div class="field" id="linkField"><label>Link Google Drive / Google Docs</label><input id="docUrl" type="url" placeholder="https://drive.google.com/..."></div><div class="field" id="fileField" style="display:none"><label>Pilih file (maksimal 10 MB)</label><input id="docFile" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png"></div></div><button class="btn primary" onclick="submitDocument()">Simpan dokumen</button><span id="saveMessage" class="muted" style="margin-left:10px"></span></div></section>
+<section class="page active" id="page-dashboard"><div class="welcome"><div><h1>Selamat datang 👋</h1><div class="muted">Pusat pengelolaan dokumen guru dan tenaga kependidikan.</div></div><div class="muted" id="whoEmail"></div></div><div class="grid"><div class="card stat"><div><div class="statlabel">Total GTK</div><div class="value" id="totalGtk">—</div><div class="note">Data GTK terdaftar</div></div><div class="ico">♙</div></div><div class="card stat"><div><div class="statlabel">Folder GTK</div><div class="value" id="totalFolder">—</div><div class="note">Folder individu</div></div><div class="ico">▣</div></div><div class="card stat"><div><div class="statlabel">Dokumen tercatat</div><div class="value" id="totalDokumen">—</div><div class="note">Sesuai hak akses</div></div><div class="ico">▤</div></div><div class="card stat"><div><div class="statlabel">Status</div><div class="value" id="statusDatabase" style="font-size:19px;color:#15966a">Siap</div><div class="note">Akun terverifikasi</div></div><div class="ico">✓</div></div></div><div class="section"><h2>Akses cepat</h2></div><div class="quickgrid"><button class="quick" data-go="arsip"><span class="quickicon">▤</span><span><b>Arsip digital</b><small>Lihat dokumen sesuai hak akses</small></span></button></div><div class="notice">Link Drive tetap berada di akun pemiliknya. File yang diunggah melalui portal disimpan pada Drive sekolah.</div></section>
+
 <section class="page" id="page-arsip"><div class="welcome"><div><h1>Arsip Digital</h1><div class="muted">Dokumen yang dapat Anda akses.</div></div><button class="btn light" onclick="loadDocs()">↻ Muat ulang</button></div><div class="card panel"><div class="tablewrap"><table><thead><tr><th>Nama GTK</th><th>Kategori</th><th>Dokumen</th><th>Metode</th><th>Tanggal</th><th>Akses</th></tr></thead><tbody id="docRows"><tr><td colspan="6" class="empty">Memuat arsip…</td></tr></tbody></table></div></div></section>
 <section class="page" id="page-gtk"><div class="welcome"><div><h1>Data GTK</h1><div class="muted">Direktori profil guru dan tenaga kependidikan sekolah.</div></div><span class="pill" id="gtkCount">Memuat…</span></div><div class="gtk-tools"><input id="gtkSearch" type="search" placeholder="Cari nama, ID, NIP, atau mapel…" oninput="renderGtkCards()"><select id="gtkFilter" onchange="renderGtkCards()"><option value="">Semua kategori</option><option value="GURU">Guru</option><option value="TENDIK">Tendik</option><option value="KEPALA">Kepala Sekolah</option></select></div><div id="gtkCards" class="gtk-cards"><div class="card panel">Memuat data GTK…</div></div><div id="gtkDetail" style="display:none"></div></section>
 <section class="page" id="page-akun"><div class="welcome"><div><h1>Manajemen Akun</h1><div class="muted">Daftarkan email Google dan tetapkan peran.</div></div></div><div class="card panel"><div class="formgrid"><div class="field"><label>Email Google</label><input id="accountEmail" type="email" placeholder="guru@gmail.com"></div><div class="field"><label>Nama pengguna</label><input id="accountName" placeholder="Nama lengkap"></div><div class="field"><label>Peran</label><select id="accountRole"><option>GURU</option><option>TENDIK</option><option>KEPALA_SEKOLAH</option><option>ADMIN</option></select></div><div class="field"><label>ID GTK (wajib untuk Guru/Tendik)</label><input id="accountGtk" placeholder="ID GTK sesuai database"></div></div><button class="btn primary" onclick="saveAccount()">Simpan akun</button><span id="accountMessage" class="muted"></span></div></section>
@@ -44,55 +43,17 @@
 <section class="page" id="page-sekolah"><div class="welcome"><div><h1>Dashboard Sekolah</h1><div class="muted">Rekap kewajiban berdasarkan template yang telah dikonfigurasi.</div></div><button class="btn light" onclick="loadSchoolDashboard()">↻ Muat ulang</button></div><div class="card panel"><div class="field"><label>Bulan dan tahun laporan</label><input id="schoolPeriod" type="month" onchange="loadSchoolDashboard()"></div></div><div class="card panel" id="schoolBox">Memuat rekap sekolah…</div></section>
 
 <section class="page" id="page-kinerja">
- <div class="welcome"><div><h1>PKKS & Kinerja Kepala Sekolah</h1><div class="muted">Pusat bukti dukung, dokumentasi kinerja, dan inovasi sekolah. Bukan pengganti aplikasi resmi Dinas Pendidikan.</div></div><button class="btn light" onclick="loadKinerja()">↻ Muat ulang</button></div>
+ <div class="welcome"><div><h1>PKKS & Kinerja Kepala Sekolah</h1><div class="muted">Pusat pengumpulan bukti PKKS sekolah.</div></div><button class="btn light" onclick="loadKinerja()">↻ Muat ulang</button></div>
  <div class="grid" id="pkksStats">
   <div class="card stat"><div><div class="statlabel">Manajerial</div><div class="value" id="pkksManajerial">0/70</div></div></div>
   <div class="card stat"><div><div class="statlabel">Kewirausahaan</div><div class="value" id="pkksWirausaha">0/19</div></div></div>
   <div class="card stat"><div><div class="statlabel">Supervisi</div><div class="value" id="pkksSupervisi">0/14</div></div></div>
-  <div class="card stat"><div><div class="statlabel">Bukti tercatat</div><div class="value" id="pkksBukti">0</div></div></div>
  </div>
- 
- <div class="card panel" id="masterTugasPanel" style="display:none">
-  <h2>Master Tugas Tambahan GTK</h2>
-  <p class="muted">ADMIN dapat menambahkan jenis tugas baru tanpa mengubah kode. Tugas yang dinonaktifkan tetap tersimpan pada riwayat GTK, tetapi tidak tersedia untuk penugasan baru.</p>
-  <div class="formgrid">
-   <input id="masterTugasId" type="hidden" value=""><div class="field"><label>Nama tugas</label><input id="masterTugasNama" placeholder="Contoh: Ketua Koordinator PBP"></div>
-   <div class="field"><label>Kategori</label><select id="masterTugasKategori"><option>MANAJEMEN</option><option>PROGRAM</option><option>PEMBINAAN</option><option>EKSTRAKURIKULER</option><option>LAINNYA</option></select></div>
-   <div class="field"><label>Bidang monitoring (jika ada)</label><select id="masterTugasScope"><option value="">Tidak terkait bidang khusus</option><option value="KURIKULUM">Kurikulum</option><option value="KESISWAAN">Kesiswaan</option><option value="SARPRAS">Sarpras</option><option value="HUMAS">Humas</option></select></div>
-   <div class="field"><label>Keterangan</label><input id="masterTugasDeskripsi" placeholder="Keterangan tugas (opsional)"></div>
-  </div>
-  <button class="btn primary" id="masterTugasSaveBtn" onclick="simpanMasterTugas()">Tambah tugas ke master</button> <button class="btn light" onclick="resetMasterTugasForm()">Batal edit</button><span id="masterTugasMsg" class="muted"></span>
-  <h3 style="margin-top:20px">Hubungkan tugas dengan administrasi</h3>
-  <p class="muted">Template baru otomatis berstatus DRAFT. Periksa di sheet TEMPLATE_ADMINISTRASI sebelum mengaktifkannya.</p>
-  <div class="formgrid">
-   <div class="field"><label>Tugas</label><select id="templateTugas"></select></div>
-   <div class="field"><label>Nama administrasi</label><input id="templateNamaAdmin" placeholder="Contoh: Administrasi Koordinator PBP"></div>
-   <div class="field"><label>Kategori dokumen</label><input id="templateKategori" placeholder="Contoh: Program Sekolah"></div>
-   <div class="field"><label>Nama dokumen</label><input id="templateNamaDokumen" placeholder="Contoh: SK Koordinator PBP"></div>
-   <div class="field"><label>Status kewajiban</label><select id="templateWajib"><option value="1">Wajib</option><option value="0">Opsional</option></select></div>
-  </div>
-  <button class="btn light" onclick="tambahTemplateTugas()">Simpan template sebagai DRAFT</button>
-  <h3 style="margin-top:20px">Konfigurasi monitoring bidang</h3>
-  <p class="muted">Buat kewajiban monitoring untuk Waka/penanggung jawab bidang. Template disimpan sebagai DRAFT dan hanya diaktifkan satu per satu setelah diverifikasi.</p>
-  <div class="formgrid">
-   <div class="field"><label>Bidang</label><select id="scopeBidang" onchange="filterTugasScope()"><option value="KURIKULUM">Kurikulum</option><option value="KESISWAAN">Kesiswaan</option><option value="SARPRAS">Sarpras</option><option value="HUMAS">Humas</option></select></div>
-   <div class="field"><label>Tugas penanggung jawab bidang</label><select id="scopeSasaran"></select></div>
-   <div class="field"><label>Nama administrasi</label><input id="scopeNamaAdmin"></div>
-   <div class="field"><label>Kategori dokumen</label><input id="scopeKategori"></div>
-   <div class="field"><label>Nama dokumen wajib</label><input id="scopeNamaDokumen"></div>
-  </div>
-  <button class="btn light" onclick="tambahTemplateScope()">Simpan template bidang sebagai DRAFT</button>
-  <div class="tablewrap" style="margin-top:14px"><table><thead><tr><th>Nama tugas</th><th>Kategori</th><th>Scope</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="masterTugasRows"></tbody></table></div>
- </div>
-<div class="card panel">
+ <div class="card panel">
   <h2>PKKS — Rumah Bersama</h2>
   <p class="muted">Semua GTK dapat membuka ruang PKKS dan menambahkan bukti berupa file atau tautan. Judul bukti diisi sesuai dokumen yang dikumpulkan.</p>
   <div class="pkks-tabs"><button class="btn light" onclick="pilihBidangPkks('MANAJERIAL')">Manajerial <b id="pkksTabM">0/70</b></button><button class="btn light" onclick="pilihBidangPkks('KEWIRAUSAHAAN')">Kewirausahaan <b id="pkksTabK">0/19</b></button><button class="btn light" onclick="pilihBidangPkks('SUPERVISI')">Supervisi <b id="pkksTabS">0/14</b></button></div>
   <div id="pkksRoomList" class="pkks-room-list"><div class="empty">Memuat ruang PKKS…</div></div>
-  <div id="pkksLegacyAdmin" style="display:none">
-   <div class="formgrid"><div class="field"><label>Bidang</label><select id="pkksBidang"><option value="MANAJERIAL">Manajerial</option><option value="KEWIRAUSAHAAN">Kewirausahaan</option><option value="SUPERVISI">Supervisi</option></select></div><div class="field"><label>Kode butir</label><input id="pkksKode"></div><div class="field"><label>Judul butir</label><input id="pkksJudulButir"></div><div class="field"><label>Deskripsi</label><input id="pkksDeskripsi"></div></div><button class="btn primary" id="pkksAddButir" onclick="tambahButirPkks()">Tambah butir</button>
-  </div>
-  <div class="tablewrap" style="display:none"><table><tbody id="pkksRows"></tbody></table></div>
  </div>
  <div class="card panel" id="pkksUploadPanel" style="display:none">
   <h2>Tambahkan Bukti PKKS</h2>
@@ -107,34 +68,6 @@
   </div>
   <button class="btn primary" onclick="simpanBuktiPkks()">Simpan bukti PKKS</button><span id="pkksMsg" class="muted"></span>
  </div>
- <div class="card panel">
-  <h2>Pengelolaan Kinerja Kepala Sekolah</h2>
-  <p class="muted">Catat tahapan dan arsipkan hasil dari aplikasi resmi Dinas Pendidikan.</p>
-  <div class="formgrid">
-   <div class="field"><label>Tahun</label><input id="ksTahun" type="number" value="2026"></div>
-   <div class="field"><label>Tahap</label><select id="ksTahap"><option value="PERENCANAAN">Perencanaan Kinerja</option><option value="PENILAIAN">Penilaian Kinerja</option><option value="PELAKSANAAN">Pelaksanaan Kinerja</option><option value="PENETAPAN_PREDIKAT">Penetapan Predikat Kinerja</option><option value="TINDAK_LANJUT">Tindak Lanjut</option></select></div>
-   <div class="field"><label>Judul kegiatan / dokumen</label><input id="ksJudul" placeholder="Nama kegiatan atau dokumen"></div>
-   <div class="field"><label>Link bukti resmi (opsional)</label><input id="ksUrl" type="url" placeholder="Tautan dokumen"></div>
-   <div class="field" style="grid-column:1/-1"><label>Uraian</label><input id="ksUraian" placeholder="Ringkasan kegiatan, hasil, atau rekomendasi"></div>
-  </div>
-  <button class="btn primary" id="ksSimpan" onclick="simpanCatatanKinerja()" style="display:none">Simpan catatan kinerja</button>
-  <div class="tablewrap" style="margin-top:14px"><table><thead><tr><th>Tahun</th><th>Tahap</th><th>Judul</th><th>Status</th></tr></thead><tbody id="ksRows"><tr><td colspan="4" class="empty">Belum ada catatan.</td></tr></tbody></table></div>
- </div>
- <div class="card panel">
-  <h2>Arsip Inovasi dan Program Sekolah</h2>
-  <div class="formgrid">
-   <div class="field"><label>Nama inovasi/program</label><input id="inovNama" placeholder="Nama inovasi sekolah"></div>
-   <div class="field"><label>Penanggung jawab</label><input id="inovPic" placeholder="Nama penanggung jawab"></div>
-   <div class="field"><label>Latar belakang</label><input id="inovLatar"></div>
-   <div class="field"><label>Tujuan</label><input id="inovTujuan"></div>
-   <div class="field"><label>Pelaksanaan</label><input id="inovPelaksanaan"></div>
-   <div class="field"><label>Hasil dan dampak</label><input id="inovHasil"></div>
-   <div class="field"><label>Evaluasi / tindak lanjut</label><input id="inovEvaluasi"></div>
-   <div class="field"><label>Link bukti (opsional)</label><input id="inovUrl" type="url"></div>
-  </div>
-  <button class="btn primary" onclick="simpanInovasi()">Simpan inovasi</button><span id="inovMsg" class="muted"></span>
-  <div class="tablewrap" style="margin-top:14px"><table><thead><tr><th>Inovasi</th><th>Penanggung jawab</th><th>Status</th><th>Bukti</th></tr></thead><tbody id="inovRows"><tr><td colspan="4" class="empty">Belum ada inovasi.</td></tr></tbody></table></div>
- </div>
 </section>
 
 </div></main></div>
@@ -147,7 +80,7 @@ let idToken = ''; // Berisi SESSION TOKEN dari server, bukan ID token Google.
 let currentUser = null;
 let gtkData = [];
 let adminItems = [];
-const names = {dashboard:'Dashboard',upload:'Pengumpulan Dokumen',arsip:'Arsip Digital',gtk:'Data GTK',akun:'Manajemen Akun',profil:'Profil Saya',administrasi:'Administrasi Saya',monitoring:'Monitoring Bidang',sekolah:'Dashboard Sekolah',kinerja:'PKKS & Kinerja KS'};
+const names = {dashboard:'Dashboard',arsip:'Arsip Digital',gtk:'Data GTK',akun:'Manajemen Akun',profil:'Profil Saya',administrasi:'Administrasi Saya',monitoring:'Monitoring Bidang',sekolah:'Dashboard Sekolah',kinerja:'PKKS & Kinerja KS'};
 let myScopes=[];
 let simGtkHistoryReady=false;
 let simGtkPopstateBusy=false;
@@ -269,13 +202,11 @@ function showApp(stats){
   document.getElementById('gtkNav').style.display=privileged?'':'none';
   document.getElementById('accountNav').style.display=currentUser.peran==='ADMIN'?'':'none';
   if(!privileged){
-    document.getElementById('targetGtk').innerHTML='<option value="'+esc(currentUser.idGtk)+'">'+esc(currentUser.nama)+'</option>';
-    document.getElementById('targetGtk').disabled=true;
-  }else{document.getElementById('targetGtk').disabled=false;loadGtk(true);}
+  }else{loadGtk();}
   document.getElementById('schoolNav').style.display=privileged?'':'none';
   document.getElementById('profileNav').style.display=currentUser.peran==='ADMIN'?'none':'';
   document.getElementById('administrationNav').style.display=currentUser.peran==='ADMIN'?'none':'';
-  loadCategories(); loadDocs(); loadProfile();
+  loadDocs(); loadProfile();
   rpc('apiProfilSaya',[]).then(r=>{
     myScopes=(r.profil&&r.profil.scopeMonitoring)||[];
     document.getElementById('monitorNav').style.display=myScopes.length?'':'none';
@@ -292,7 +223,6 @@ async function logout(){
   document.getElementById('googleButton').innerHTML='';
   tampilLogin('Anda telah keluar. Silakan masuk kembali.'); initGoogle();
 }
-function loadCategories(){callApi('apiKategoriDokumen',[],a=>{document.getElementById('category').innerHTML=(a||[]).map(x=>'<option>'+esc(x)+'</option>').join('');},e=>{document.getElementById('saveMessage').textContent=e.message||String(e);});}
 function loadGtk(forSelect=false){
   // Dropdown target dokumen tetap memakai daftar ringkas agar ringan.
   callApi('apiDaftarGtk',[],a=>{
@@ -368,24 +298,6 @@ function simpanEditGtk(id){
 }
 function tutupDetailGtk(){document.getElementById('gtkDetail').style.display='none';document.getElementById('gtkCards').style.display='grid';}
 
-function toggleMethod(){const link=document.getElementById('method').value==='LINK';document.getElementById('linkField').style.display=link?'grid':'none';document.getElementById('fileField').style.display=link?'none':'grid';}
-function submitDocument(){
-  const msg=document.getElementById('saveMessage'); msg.textContent='Menyimpan…';
-  const payload={idGtk:document.getElementById('targetGtk').value,namaDokumen:document.getElementById('docTitle').value,kategori:document.getElementById('category').value,tahun:(document.getElementById('docMonth').value.split('-')[0]||document.getElementById('docYear').value),bulan:(document.getElementById('docMonth').value.split('-')[1]||'')};
-  if(!payload.namaDokumen.trim()){msg.textContent='Nama dokumen wajib diisi.';return;}
-  if(!payload.kategori){msg.textContent='Pilih kategori dokumen.';return;}
-  if(document.getElementById('method').value==='LINK'){
-    payload.url=document.getElementById('docUrl').value;
-    callApi('apiSimpanLinkDokumen',[payload],r=>{msg.textContent=r.message;document.getElementById('docUrl').value='';document.getElementById('docTitle').value='';loadDocs();},e=>msg.textContent=e.message||String(e));
-  }else{
-    const file=document.getElementById('docFile').files[0];
-    if(!file){msg.textContent='Pilih file terlebih dahulu.';return;}
-    if(file.size>10*1024*1024){msg.textContent='File maksimal 10 MB.';return;}
-    const reader=new FileReader();
-    reader.onload=()=>{payload.fileName=file.name;payload.mimeType=file.type;payload.base64=String(reader.result).split(',')[1]||'';callApi('apiUploadDokumen',[payload],r=>{msg.textContent=r.message;document.getElementById('docFile').value='';document.getElementById('docTitle').value='';loadDocs();},e=>msg.textContent=e.message||String(e));};
-    reader.onerror=()=>{msg.textContent='File gagal dibaca.';}; reader.readAsDataURL(file);
-  }
-}
 function loadDocs(){
   if(!idToken)return;
   callApi('apiDaftarDokumen',[],a=>{
@@ -502,29 +414,25 @@ function loadSchoolDashboard(){
 }
 
 
-let kinerjaCache={butir:[],bukti:[],kinerja:[],inovasi:[]};
-let masterTugasCache=[];
+let kinerjaCache={butir:[],bukti:[]};
+let masterTugasCache=[]; // Tetap dipakai oleh editor tugas tambahan pada Data GTK.
 function loadKinerja(){
  if(!idToken)return;
- const rows=document.getElementById('pkksRows');if(rows)rows.innerHTML='<tr><td colspan="5">Memuat…</td></tr>';
+ const host=document.getElementById('pkksRoomList');
+ if(host)host.innerHTML='<div class="empty">Memuat ruang PKKS…</div>';
  callApi('apiKinerjaInisialisasi',[],r=>{
-  kinerjaCache=r||{butir:[],bukti:[],kinerja:[],inovasi:[]};
-  const role=(currentUser&&currentUser.peran)||'';
-  const admin=['ADMIN','KEPALA_SEKOLAH'].includes(role);
-  document.getElementById('masterTugasPanel').style.display=role==='ADMIN'?'block':'none';
-  callApi('apiMasterTugasDaftar',[],list=>{masterTugasCache=list||[];renderMasterTugas();},e=>console.warn('Master tugas:',e.message||e));
-  document.getElementById('pkksAddButir').style.display=admin?'inline-flex':'none';
-  document.getElementById('ksSimpan').style.display=admin?'inline-flex':'none';
+  kinerjaCache=r||{butir:[],bukti:[]};
   const s=r.ringkasan||{};
   const fmt=(k)=>((s[k]?.terisi||0)+'/'+(s[k]?.target||({'MANAJERIAL':70,'KEWIRAUSAHAAN':19,'SUPERVISI':14}[k])));
-  document.getElementById('pkksManajerial').textContent=fmt('MANAJERIAL');document.getElementById('pkksWirausaha').textContent=fmt('KEWIRAUSAHAAN');document.getElementById('pkksSupervisi').textContent=fmt('SUPERVISI');
-  document.getElementById('pkksTabM').textContent=fmt('MANAJERIAL');document.getElementById('pkksTabK').textContent=fmt('KEWIRAUSAHAAN');document.getElementById('pkksTabS').textContent=fmt('SUPERVISI');
-  document.getElementById('pkksBukti').textContent=r.totalBukti||0;
+  document.getElementById('pkksManajerial').textContent=fmt('MANAJERIAL');
+  document.getElementById('pkksWirausaha').textContent=fmt('KEWIRAUSAHAAN');
+  document.getElementById('pkksSupervisi').textContent=fmt('SUPERVISI');
+  document.getElementById('pkksTabM').textContent=fmt('MANAJERIAL');
+  document.getElementById('pkksTabK').textContent=fmt('KEWIRAUSAHAAN');
+  document.getElementById('pkksTabS').textContent=fmt('SUPERVISI');
   renderRuangPkks();
-  if(pkksButirTerpilih) bukaRuangPkks(pkksButirTerpilih);
-  document.getElementById('ksRows').innerHTML=(r.kinerja||[]).map(x=>'<tr><td>'+esc(x.TAHUN)+'</td><td>'+esc(x.TAHAP)+'</td><td>'+esc(x.JUDUL)+'</td><td>'+esc(x.STATUS)+'</td></tr>').join('')||'<tr><td colspan="4" class="empty">Belum ada catatan kinerja.</td></tr>';
-  document.getElementById('inovRows').innerHTML=(r.inovasi||[]).map(x=>'<tr><td>'+esc(x.NAMA_INOVASI)+'</td><td>'+esc(x.PENANGGUNG_JAWAB)+'</td><td>'+esc(x.STATUS)+'</td><td>'+(x.URL_BUKTI?'<a href="'+esc(x.URL_BUKTI)+'" target="_blank" rel="noopener">Buka</a>':'—')+'</td></tr>').join('')||'<tr><td colspan="4" class="empty">Belum ada inovasi tercatat.</td></tr>';
- },e=>{rows.innerHTML='<tr><td colspan="5">'+esc(e.message||e)+'</td></tr>';});
+  if(pkksButirTerpilih)bukaRuangPkks(pkksButirTerpilih);
+ },e=>{if(host)host.innerHTML='<div class="empty">'+esc(e.message||e)+'</div>';});
 }
 let pkksBidangAktif='MANAJERIAL';let pkksButirTerpilih='';
 function renderRuangPkks(){
@@ -542,10 +450,6 @@ function bukaRuangPkks(id){
  box.innerHTML='<h3>Bukti yang sudah dikumpulkan ('+bukti.length+')</h3>'+(bukti.map(x=>'<div class="notice"><b>'+esc(x.JUDUL_BUKTI)+'</b><br><small>'+esc(x.KONTRIBUTOR_NAMA)+' • '+esc(x.WAKTU_KIRIM)+' • '+esc(x.METODE)+'</small><br>'+(x.URL?'<a href="'+esc(x.URL)+'" target="_blank" rel="noopener">Buka bukti</a>':'')+'</div>').join('')||'<p class="muted">Belum ada bukti. Jadilah kontributor pertama.</p>');
  document.getElementById('pkksUploadPanel').scrollIntoView({behavior:'smooth',block:'start'});
 }
-function tambahButirPkks(){
- const p={bidang:document.getElementById('pkksBidang').value,kode:document.getElementById('pkksKode').value,judul:document.getElementById('pkksJudulButir').value,deskripsi:document.getElementById('pkksDeskripsi').value};
- callApi('apiKinerjaTambahButir',[p],r=>{alert(r.message);['pkksKode','pkksJudulButir','pkksDeskripsi'].forEach(id=>document.getElementById(id).value='');loadKinerja();},e=>alert(e.message||String(e)));
-}
 function togglePkksMetode(){const up=document.getElementById('pkksBuktiMetode').value==='UPLOAD';document.getElementById('pkksUrlWrap').style.display=up?'none':'grid';document.getElementById('pkksFileWrap').style.display=up?'grid':'none';}
 function simpanBuktiPkks(){
  const msg=document.getElementById('pkksMsg');msg.textContent='Menyimpan…';
@@ -555,66 +459,6 @@ function simpanBuktiPkks(){
  if(document.getElementById('pkksBuktiMetode').value==='LINK'){p.url=document.getElementById('pkksBuktiUrl').value.trim();callApi('apiKinerjaSimpanBukti',[p],finish,fail);}
  else{const f=document.getElementById('pkksBuktiFile').files[0];if(!f){fail({message:'Pilih file terlebih dahulu.'});return;}if(f.size>10*1024*1024){fail({message:'File maksimal 10 MB.'});return;}const rd=new FileReader();rd.onload=()=>{p.fileName=f.name;p.mimeType=f.type;p.base64=String(rd.result).split(',')[1]||'';callApi('apiKinerjaSimpanBukti',[p],finish,fail);};rd.onerror=()=>fail({message:'File gagal dibaca.'});rd.readAsDataURL(f);}
 }
-function simpanCatatanKinerja(){
- const p={tahun:document.getElementById('ksTahun').value,tahap:document.getElementById('ksTahap').value,judul:document.getElementById('ksJudul').value,url:document.getElementById('ksUrl').value,uraian:document.getElementById('ksUraian').value};
- callApi('apiKinerjaSimpanCatatan',[p],r=>{alert(r.message);loadKinerja();},e=>alert(e.message||String(e)));
-}
-function simpanInovasi(){
- const p={nama:document.getElementById('inovNama').value,pic:document.getElementById('inovPic').value,latar:document.getElementById('inovLatar').value,tujuan:document.getElementById('inovTujuan').value,pelaksanaan:document.getElementById('inovPelaksanaan').value,hasil:document.getElementById('inovHasil').value,evaluasi:document.getElementById('inovEvaluasi').value,url:document.getElementById('inovUrl').value};
- const m=document.getElementById('inovMsg');m.textContent='Menyimpan…';
- callApi('apiKinerjaSimpanInovasi',[p],r=>{m.textContent=r.message;loadKinerja();},e=>m.textContent=e.message||String(e));
-}
-
-
-function renderMasterTugas(){
- const host=document.getElementById('masterTugasRows');if(!host)return;
- host.innerHTML=masterTugasCache.map(t=>'<tr><td>'+esc(t.NAMA_TUGAS)+'</td><td>'+esc(t.KATEGORI)+'</td><td>'+esc(t.SCOPE_MONITORING||'—')+'</td><td>'+esc(t.STATUS)+'</td><td><button class="btn light" data-master-edit="'+esc(t.ID_TUGAS)+'">Edit</button> <button class="btn light" data-master-id="'+esc(t.ID_TUGAS)+'" data-master-status="'+(t.STATUS==='AKTIF'?'NONAKTIF':'AKTIF')+'">'+(t.STATUS==='AKTIF'?'Nonaktifkan':'Aktifkan')+'</button></td></tr>').join('')||'<tr><td colspan="5" class="empty">Master tugas belum tersedia.</td></tr>';
- host.querySelectorAll('[data-master-id]').forEach(btn=>btn.addEventListener('click',()=>ubahStatusMasterTugas(btn.dataset.masterId,btn.dataset.masterStatus)));
- host.querySelectorAll('[data-master-edit]').forEach(btn=>btn.addEventListener('click',()=>editMasterTugas(btn.dataset.masterEdit)));
- const sel=document.getElementById('templateTugas');if(sel)sel.innerHTML=masterTugasCache.filter(t=>t.STATUS==='AKTIF').map(t=>'<option value="'+esc(t.NAMA_TUGAS)+'">'+esc(t.NAMA_TUGAS)+'</option>').join('')||'<option value="">Belum ada tugas aktif</option>';
- filterTugasScope();
-}
-function editMasterTugas(id){
- const t=masterTugasCache.find(x=>x.ID_TUGAS===id);if(!t)return;
- document.getElementById('masterTugasId').value=t.ID_TUGAS;
- document.getElementById('masterTugasNama').value=t.NAMA_TUGAS||'';
- document.getElementById('masterTugasKategori').value=t.KATEGORI||'LAINNYA';
- document.getElementById('masterTugasScope').value=t.SCOPE_MONITORING||'';
- document.getElementById('masterTugasDeskripsi').value=t.DESKRIPSI||'';
- document.getElementById('masterTugasSaveBtn').textContent='Simpan perubahan tugas';
- document.getElementById('masterTugasPanel').scrollIntoView({behavior:'smooth',block:'start'});
-}
-function resetMasterTugasForm(){
- ['masterTugasId','masterTugasNama','masterTugasDeskripsi'].forEach(id=>document.getElementById(id).value='');
- document.getElementById('masterTugasScope').value='';
- document.getElementById('masterTugasKategori').value='MANAJEMEN';
- document.getElementById('masterTugasSaveBtn').textContent='Tambah tugas ke master';
-}
-function simpanMasterTugas(){
- const p={id:document.getElementById('masterTugasId').value,nama:document.getElementById('masterTugasNama').value,kategori:document.getElementById('masterTugasKategori').value,scope:document.getElementById('masterTugasScope').value,deskripsi:document.getElementById('masterTugasDeskripsi').value};
- const msg=document.getElementById('masterTugasMsg');msg.textContent='Menyimpan…';
- callApi('apiMasterTugasSimpan',[p],r=>{msg.textContent=r.message;resetMasterTugasForm();callApi('apiMasterTugasDaftar',[],list=>{masterTugasCache=list||[];renderMasterTugas();},e=>msg.textContent=e.message||String(e));},e=>msg.textContent=e.message||String(e));
-}
-function filterTugasScope(){
- const scope=document.getElementById('scopeBidang')?.value||'';
- const sel=document.getElementById('scopeSasaran');if(!sel)return;
- const list=masterTugasCache.filter(t=>t.STATUS==='AKTIF'&&t.SCOPE_MONITORING===scope);
- sel.innerHTML=list.map(t=>'<option value="'+esc(t.NAMA_TUGAS)+'">'+esc(t.NAMA_TUGAS)+'</option>').join('')||'<option value="">Belum ada tugas yang dipetakan ke bidang ini</option>';
-}
-function tambahTemplateScope(){
- const p={scope:document.getElementById('scopeBidang').value,sasaran:document.getElementById('scopeSasaran').value,namaAdministrasi:document.getElementById('scopeNamaAdmin').value,kategori:document.getElementById('scopeKategori').value,namaDokumen:document.getElementById('scopeNamaDokumen').value,wajib:true};
- const msg=document.getElementById('masterTugasMsg');msg.textContent='Menyimpan template bidang…';
- callApi('apiMasterScopeTambahTemplate',[p],r=>{msg.textContent=r.message;['scopeNamaAdmin','scopeKategori','scopeNamaDokumen'].forEach(id=>document.getElementById(id).value='');},e=>msg.textContent=e.message||String(e));
-}
-function tambahTemplateTugas(){
- const p={tugas:document.getElementById('templateTugas').value,namaAdministrasi:document.getElementById('templateNamaAdmin').value,kategori:document.getElementById('templateKategori').value,namaDokumen:document.getElementById('templateNamaDokumen').value,wajib:document.getElementById('templateWajib').value==='1'};
- const msg=document.getElementById('masterTugasMsg');msg.textContent='Menyimpan template…';
- callApi('apiMasterTugasTambahTemplate',[p],r=>{msg.textContent=r.message;['templateNamaAdmin','templateKategori','templateNamaDokumen'].forEach(id=>document.getElementById(id).value='');},e=>msg.textContent=e.message||String(e));
-}
-function ubahStatusMasterTugas(id,status){
- callApi('apiMasterTugasStatus',[id,status],r=>{callApi('apiMasterTugasDaftar',[],list=>{masterTugasCache=list||[];renderMasterTugas();},e=>alert(e.message||String(e)));},e=>alert(e.message||String(e)));
-}
-
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
 pulihkanSesi();
