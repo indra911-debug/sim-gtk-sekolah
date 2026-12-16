@@ -19,6 +19,33 @@
 
 .gtk-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.gtk-tools input,.gtk-tools select{padding:11px 12px;border:1px solid #dce3ed;border-radius:10px;background:#fff;min-width:190px}.gtk-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}.gtk-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;gap:13px;align-items:center;text-align:left;color:var(--ink);width:100%;box-shadow:0 6px 20px #16274408}.gtk-card:hover{border-color:#9bb8ee;transform:translateY(-1px)}.gtk-photo{width:76px;height:76px;flex:0 0 76px;border-radius:50%;object-fit:cover;background:#edf3ff;border:2px solid #e0e9f8}.gtk-initial{display:grid;place-items:center;font-size:25px;font-weight:800;color:var(--blue)}.gtk-detail-head{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:20px}.gtk-detail-photo{width:130px;height:130px;border-radius:18px;object-fit:cover;background:#edf3ff}.gtk-detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.gtk-detail-item{padding:13px;background:#f8faff;border:1px solid var(--line);border-radius:10px;min-width:0;overflow-wrap:anywhere}.gtk-detail-item small{display:block;color:var(--muted);margin-bottom:4px}@media(max-width:700px){.gtk-detail-grid{grid-template-columns:1fr 1fr}.gtk-tools input,.gtk-tools select{width:100%}}
 .pkks-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.pkks-tabs button{display:flex;gap:12px;align-items:center}.pkks-room-list{display:grid;gap:10px}.pkks-room{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:15px 17px;border:1px solid var(--line);border-radius:13px;background:#fff;text-align:left;width:100%;color:var(--ink)}.pkks-room:hover{border-color:#9bb8ee;background:#f8faff}.pkks-room small{display:block;color:var(--muted);margin-top:3px}.pkks-progress{height:6px;background:#edf1f7;border-radius:10px;overflow:hidden;margin-top:8px}.pkks-progress span{display:block;height:100%;background:var(--blue)}.pkks-count{font-weight:800;white-space:nowrap;color:var(--blue)}
+
+/* Penyempurnaan tampilan SIM GTK: jarak, kontras, dan keterbacaan */
+:root{--navy:#102746;--blue:#2459c7;--bg:#f3f6fb}
+.sidebar{box-shadow:5px 0 24px #0b1e3514}
+.brand{padding-bottom:20px}
+.nav button{font-size:13px;min-height:42px}
+.nav button.active{box-shadow:inset 3px 0 #8fb4ff;background:#ffffff18}
+.top{box-shadow:0 2px 10px #142d4e08}
+.content{padding:28px;max-width:1480px}
+.welcome{align-items:center}
+.card{box-shadow:0 5px 18px #16274408}
+.stat{min-height:112px}
+.panel{padding:22px}
+th{background:#f8faff;position:sticky;top:0}
+td{vertical-align:middle}
+.btn{transition:filter .15s,transform .15s}
+.btn:hover{filter:brightness(.97);transform:translateY(-1px)}
+.notice{line-height:1.6}
+@media(max-width:700px){
+  .sidebar{box-shadow:12px 0 32px #07182d44}
+  .content{padding:18px 13px}
+  .grid{gap:10px}
+  .stat{padding:13px;min-height:96px}
+  .value{font-size:23px}
+  .panel{padding:15px}
+}
+
 </style></head>
 <body>
 <div id="loginView" class="login"><div class="loginbox"><div class="logo">🎓</div><h1>SIM GTK SEKOLAH</h1><b>SMA Negeri 2 Karang Intan</b><p>Masuk menggunakan akun Google yang telah didaftarkan oleh administrator sekolah.</p><div id="googleButton" style="display:flex;justify-content:center;margin-top:22px"></div><div id="loginError" class="err"></div><div class="notice">Akun Gmail pribadi dan Google Workspace sekolah dapat digunakan setelah didaftarkan pada sistem.</div></div></div>
@@ -34,7 +61,7 @@
 <main class="main"><header class="top"><div><button class="mobile" id="mobile">☰</button> <span class="muted">SIM GTK / <b id="crumb">Dashboard</b></span></div><div><span class="online" id="whoRole"></span><button class="btn light" onclick="logout()">Keluar</button></div></header><div class="content">
 <section class="page active" id="page-dashboard"><div class="welcome"><div><h1>Selamat datang 👋</h1><div class="muted">Pusat pengelolaan dokumen guru dan tenaga kependidikan.</div></div><div class="muted" id="whoEmail"></div></div><div class="grid"><div class="card stat"><div><div class="statlabel">Total GTK</div><div class="value" id="totalGtk">—</div><div class="note">Data GTK terdaftar</div></div><div class="ico">♙</div></div><div class="card stat"><div><div class="statlabel">Folder GTK</div><div class="value" id="totalFolder">—</div><div class="note">Folder individu</div></div><div class="ico">▣</div></div><div class="card stat"><div><div class="statlabel">Dokumen tercatat</div><div class="value" id="totalDokumen">—</div><div class="note">Sesuai hak akses</div></div><div class="ico">▤</div></div><div class="card stat"><div><div class="statlabel">Status</div><div class="value" id="statusDatabase" style="font-size:19px;color:#15966a">Siap</div><div class="note">Akun terverifikasi</div></div><div class="ico">✓</div></div></div><div class="section"><h2>Akses cepat</h2></div><div class="quickgrid"><button class="quick" data-go="arsip"><span class="quickicon">▤</span><span><b>Arsip digital</b><small>Lihat dokumen sesuai hak akses</small></span></button></div><div class="notice">Link Drive tetap berada di akun pemiliknya. File yang diunggah melalui portal disimpan pada Drive sekolah.</div></section>
 
-<section class="page" id="page-arsip"><div class="welcome"><div><h1>Arsip Digital</h1><div class="muted">Dokumen yang dapat Anda akses.</div></div><button class="btn light" onclick="loadDocs()">↻ Muat ulang</button></div><div class="card panel"><div class="tablewrap"><table><thead><tr><th>Nama GTK</th><th>Kategori</th><th>Dokumen</th><th>Metode</th><th>Tanggal</th><th>Akses</th></tr></thead><tbody id="docRows"><tr><td colspan="6" class="empty">Memuat arsip…</td></tr></tbody></table></div></div></section>
+<section class="page" id="page-arsip"><div class="welcome"><div><h1>Arsip Digital</h1><div class="muted">Arsip terpusat untuk pencarian; file tetap tersimpan pada folder GTK pemiliknya sesuai hak akses.</div></div><button class="btn light" onclick="loadDocs()">↻ Muat ulang</button></div><div class="card panel"><div class="tablewrap"><table><thead><tr><th>Nama GTK</th><th>Kategori</th><th>Dokumen</th><th>Metode</th><th>Tanggal</th><th>Akses</th></tr></thead><tbody id="docRows"><tr><td colspan="6" class="empty">Memuat arsip…</td></tr></tbody></table></div></div></section>
 <section class="page" id="page-gtk"><div class="welcome"><div><h1>Data GTK</h1><div class="muted">Direktori profil guru dan tenaga kependidikan sekolah.</div></div><span class="pill" id="gtkCount">Memuat…</span></div><div class="gtk-tools"><input id="gtkSearch" type="search" placeholder="Cari nama, ID, NIP, atau mapel…" oninput="renderGtkCards()"><select id="gtkFilter" onchange="renderGtkCards()"><option value="">Semua kategori</option><option value="GURU">Guru</option><option value="TENDIK">Tendik</option><option value="KEPALA">Kepala Sekolah</option></select></div><div id="gtkCards" class="gtk-cards"><div class="card panel">Memuat data GTK…</div></div><div id="gtkDetail" style="display:none"></div></section>
 <section class="page" id="page-akun"><div class="welcome"><div><h1>Manajemen Akun</h1><div class="muted">Daftarkan email Google dan tetapkan peran.</div></div></div><div class="card panel"><div class="formgrid"><div class="field"><label>Email Google</label><input id="accountEmail" type="email" placeholder="guru@gmail.com"></div><div class="field"><label>Nama pengguna</label><input id="accountName" placeholder="Nama lengkap"></div><div class="field"><label>Peran</label><select id="accountRole"><option>GURU</option><option>TENDIK</option><option>KEPALA_SEKOLAH</option><option>ADMIN</option></select></div><div class="field"><label>ID GTK (wajib untuk Guru/Tendik)</label><input id="accountGtk" placeholder="ID GTK sesuai database"></div></div><button class="btn primary" onclick="saveAccount()">Simpan akun</button><span id="accountMessage" class="muted"></span></div></section>
 <section class="page" id="page-profil"><div class="welcome"><div><h1>Profil Saya</h1><div class="muted">Informasi GTK yang diambil dari database sekolah.</div></div></div><div class="card panel" id="profileBox">Memuat profil…</div></section>
