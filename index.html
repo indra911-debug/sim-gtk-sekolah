@@ -425,6 +425,7 @@ body{background:#e9f0fc;color:var(--ink)}
 .gc{padding-bottom:48px}#gtkCount{white-space:nowrap;padding:6px 12px;border-radius:20px;flex:none;height:auto;width:auto}
 #gtkCount{aspect-ratio:auto;height:34px;min-width:76px;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
 .adm-per{margin-bottom:16px;padding:14px 18px}.adm-per-in{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.adm-per-in small{display:block;margin-top:2px}.adm-per-sel{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.adm-per-sel select{min-width:140px;padding:10px 12px;border:1px solid #cfd9ec;border-radius:12px;background:#fff;color:#12264f;font:inherit;font-weight:600}@media(max-width:600px){.adm-per-sel{width:100%}.adm-per-sel select{flex:1;min-width:0}}
+.as-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}.as-top>div:nth-child(2){flex:1;min-width:180px}.as-stat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.as-stat>div{background:#f3f7ff;border-radius:14px;padding:12px;text-align:center}.as-stat b{display:block;font-size:22px;color:#12264f}.as-stat small{color:#5a6a8a}.as-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #e8eef8}.as-row:first-of-type{border-top:0}.as-i{font-size:18px}.as-t{flex:1;min-width:0}.as-t b{display:block}.as-t small{display:block}@media(max-width:600px){.as-row{flex-wrap:wrap}.as-t{flex-basis:60%}}
 </style></head>
 <body>
 <div id="loginView" class="login"><div class="loginbox"><div class="logo">🎓</div><h1>SIM GTK SEKOLAH</h1><b>SMA Negeri 2 Karang Intan</b><p>Masuk menggunakan akun Google yang telah didaftarkan oleh administrator sekolah.</p><div id="googleButton" style="display:flex;justify-content:center;margin-top:22px"></div><div id="loginError" class="err"></div><div class="notice">Akun Gmail pribadi dan Google Workspace sekolah dapat digunakan setelah didaftarkan pada sistem.</div></div></div>
@@ -1022,8 +1023,43 @@ function loadProfile(){
   },e=>document.getElementById('profileBox').textContent=e.message||String(e));
 }
 
-let asesorData=null,asesorTab='ringkasan';
-function asesorGo(t){asesorTab=t;renderAsesor();}
+let asesorData=null,asesorTab='ringkasan',asesorDetail=null,asesorPeriode='';
+function asesorBuka(id,reset){
+  if(reset||!asesorPeriode)asesorPeriode=_bulanIni();
+  const a=asesorPeriode.split('-');
+  asesorDetail={loading:true,id:id};renderAsesor();
+  callApi('apiAsesorDetailGtk',[id,a[1],a[0]],r=>{asesorDetail=r;renderAsesor();},e=>{asesorDetail={error:e.message||String(e),id:id};renderAsesor();});
+}
+function asesorTutup(){asesorDetail=null;renderAsesor();}
+function asesorSetPeriode(){
+  asesorPeriode=document.getElementById('asesorTahun').value+'-'+document.getElementById('asesorBulan').value;
+  if(asesorDetail&&asesorDetail.id)asesorBuka(asesorDetail.id);
+}
+function asesorDetailHtml(){
+  const x=asesorDetail;const nul=v=>v===null||v===undefined;
+  if(x.loading)return '<div class="card panel">Memuat rincian…</div>';
+  if(x.error)return '<div class="card panel">'+esc(x.error)+'<div style="margin-top:10px"><button class="btn light" onclick="asesorTutup()">← Kembali</button></div></div>';
+  const BL=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  const a=(x.periodeAktif||_bulanIni()).split('-');const yNow=new Date().getFullYear();
+  const yrs=[yNow-1,yNow,yNow+1];if(!yrs.includes(Number(a[0])))yrs.push(Number(a[0]));
+  const ad=x.administrasi||{},items=ad.items||[];
+  const groups={};items.forEach(i=>{(groups[i.administrasi||'Lainnya']=groups[i.administrasi||'Lainnya']||[]).push(i);});
+  let h='<div class="card panel as-det"><div class="as-top"><button class="btn light kecil" onclick="asesorTutup()">← Daftar GTK</button><div><h2 style="margin:0">'+esc(x.nama)+'</h2><small class="muted">'+esc(x.kategori||'')+(((x.tugas||[]).length)?' · '+esc(x.tugas.join(', ')):'')+'</small></div>'+
+    '<div class="adm-per-sel"><select id="asesorBulan" onchange="asesorSetPeriode()">'+BL.map((n,i)=>'<option value="'+String(i+1).padStart(2,'0')+'"'+(a[1]===String(i+1).padStart(2,'0')?' selected':'')+'>'+n+'</option>').join('')+'</select><select id="asesorTahun" onchange="asesorSetPeriode()">'+yrs.sort().map(v=>'<option value="'+v+'"'+(String(v)===a[0]?' selected':'')+'>'+v+'</option>').join('')+'</select></div></div>'+
+    '<div class="as-stat"><div><b>'+(ad.totalKewajiban||0)+'</b><small>Kewajiban wajib</small></div><div><b>'+(ad.terpenuhi||0)+'</b><small>Terpenuhi</small></div><div><b>'+(nul(ad.persentase)?'–':ad.persentase+'%')+'</b><small>Kelengkapan</small></div></div>'+
+    '<p class="muted" style="margin:8px 0 0">Dokumen bulanan dinilai pada bulan yang dipilih; dokumen semester dinilai pada semester bulan tersebut.</p></div>';
+  if(!items.length)h+='<div class="card panel"><div class="notice">GTK ini belum memiliki template administrasi.</div></div>';
+  Object.keys(groups).forEach(gn=>{
+    h+='<div class="card panel" style="margin-top:14px"><h2 style="margin:0 0 8px;font-size:17px">'+esc(gn)+'</h2>'+groups[gn].map(i=>{
+      const bd=i.terpenuhi?'<span class="abd ok">Terpenuhi</span>':(i.wajib?'<span class="abd wj">Belum</span>':'<span class="abd op">Opsional</span>');
+      return '<div class="as-row"><span class="as-i">'+(i.terpenuhi?'✅':(i.wajib?'⬜':'➖'))+'</span><div class="as-t"><b>'+esc(i.namaDokumen)+'</b><small class="muted">'+esc(i.kategori||'')+(i.periodeLabel?' · '+esc(i.periodeLabel):'')+'</small></div>'+bd+(i.terpenuhi&&i.url?'<a class="btn light kecil" href="'+esc(i.url)+'" target="_blank" rel="noopener">Buka ↗</a>':'')+'</div>';
+    }).join('')+'</div>';
+  });
+  const dk=x.dokumen||[];
+  h+='<div class="card panel" style="margin-top:14px"><h2 style="margin:0 0 8px;font-size:17px">Riwayat dokumen terunggah ('+dk.length+')</h2>'+(dk.length?'<div class="tablewrap"><table class="mini"><thead><tr><th>Bulan</th><th>Dokumen</th><th>Kategori</th><th>Tautan</th></tr></thead><tbody>'+dk.map(d=>{const b=(d.bulan||'').split('-');return '<tr><td>'+(b[1]?esc(BL[Number(b[1])-1]+' '+b[0]):'-')+'</td><td>'+esc(d.namaDokumen)+'</td><td>'+esc(d.kategori)+'</td><td>'+(d.url?'<a href="'+esc(d.url)+'" target="_blank" rel="noopener">Buka ↗</a>':'-')+'</td></tr>';}).join('')+'</tbody></table></div>':'<div class="muted">Belum ada dokumen yang diunggah.</div>')+'</div>';
+  return h;
+}
+function asesorGo(t){asesorTab=t;asesorDetail=null;renderAsesor();}
 function loadAsesor(){
   if(!idToken)return;
   callApi('apiAsesorData',[],r=>{asesorData=r;renderAsesor();},e=>{document.getElementById('asesorBox').innerHTML='<div class="card panel">'+esc(e.message||String(e))+'</div>';});
@@ -1043,9 +1079,10 @@ function renderAsesor(){
     h+='<div class="sk-bid">'+bid.map(([key,v])=>{const c=col[key]||['#1f66f0',key];const n=nul(v.persentase);return '<div class="card sk-bc" style="--c:'+c[0]+'"><div class="sk-bh"><b>'+esc(c[1])+'</b></div><div class="sk-bm">'+(n?'<div class="ringp cnt" style="--p:0;--s:70px"><b>–</b></div>':ringHtml(v.persentase,70))+'<div><div class="sk-n">'+v.terpenuhi+' / '+v.totalKewajiban+'</div><small class="muted">'+(n?'Belum dikonfigurasi':'dokumen terpenuhi')+'</small></div></div></div>';}).join('')+'</div>';
     h+='<div class="card panel"><h2>Kelengkapan administrasi sekolah</h2><div class="muted">'+d.terpenuhi+' dari '+d.totalKewajiban+' kewajiban terpenuhi ('+renderPercent(d.persentase)+').</div></div>';
   }
+  if(asesorTab==='gtk'&&asesorDetail){box.innerHTML=h+asesorDetailHtml();return;}
   if(asesorTab==='gtk'){
     const rows=(d.daftarGtk||[]).slice().sort((a,b)=>String(a.nama).localeCompare(String(b.nama)));
-    h+='<div class="card panel"><h2>Kelengkapan administrasi per GTK</h2><div class="tablewrap"><table class="mini"><thead><tr><th>No</th><th>Nama</th><th>Tugas tambahan</th><th>Kewajiban</th><th>Terpenuhi</th><th>Kelengkapan</th></tr></thead><tbody>'+rows.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x.nama)+'</td><td>'+esc((x.tugas||[]).join(', ')||'-')+'</td><td>'+x.totalKewajiban+'</td><td>'+x.terpenuhi+'</td><td>'+(nul(x.persentase)?'<span class="muted">–</span>':'<div class="sk-pb"><span><i style="width:'+x.persentase+'%;background:#1f66f0"></i></span><em>'+x.persentase+'%</em></div>')+'</td></tr>').join('')+'</tbody></table></div></div>';
+    h+='<div class="card panel"><h2>Kelengkapan administrasi per GTK</h2><div class="tablewrap"><table class="mini"><thead><tr><th>No</th><th>Nama</th><th>Tugas tambahan</th><th>Kewajiban</th><th>Terpenuhi</th><th>Kelengkapan</th><th></th></tr></thead><tbody>'+rows.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x.nama)+'</td><td>'+esc((x.tugas||[]).join(', ')||'-')+'</td><td>'+x.totalKewajiban+'</td><td>'+x.terpenuhi+'</td><td>'+(nul(x.persentase)?'<span class="muted">–</span>':'<div class="sk-pb"><span><i style="width:'+x.persentase+'%;background:#1f66f0"></i></span><em>'+x.persentase+'%</em></div>')+'</td><td>'+(x.id?'<button class="btn light kecil" onclick="asesorBuka(\''+esc(x.id)+'\',true)">Lihat rincian →</button>':'')+'</td></tr>').join('')+'</tbody></table></div></div>';
   }
   if(asesorTab==='pkks'){
     const dims=[['MANAJERIAL','Manajerial'],['KEWIRAUSAHAAN','Kewirausahaan'],['SUPERVISI','Supervisi']];
