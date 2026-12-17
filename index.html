@@ -402,6 +402,28 @@ body{background:#e9f0fc;color:var(--ink)}
 @media(max-width:700px){.acc-h{flex-wrap:wrap}.abd.pl{display:none}}
 #gtkDetail .prof-hero,#gtkDetail .prof-body{margin-top:0}.btn.dgr{color:#dc2626}
 .sk-3{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:700px){.sk-3{grid-template-columns:minmax(0,1fr)}}
+
+/* v8: Data GTK admin */
+#gtkStats{margin-bottom:12px}
+.gt2{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr)) auto;gap:10px;margin-bottom:14px;align-items:center}.gt2 input,.gt2 select{height:46px;border-radius:14px;border:1px solid #d5e0f4;background:#fff;padding:0 14px;font:inherit;min-width:0}
+.vtog{display:flex;background:#fff;border:1px solid #d5e0f4;border-radius:14px;overflow:hidden;height:46px}.vtog button{border:0;background:transparent;width:46px;font-size:18px;cursor:pointer;color:#5b6d8a}.vtog button.on{background:#1f66f0;color:#fff}
+.gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.gc{position:relative;display:flex;gap:14px;align-items:flex-start;padding:14px;border-radius:18px;border:1px solid #dbe6f8;background:#fff;cursor:pointer;box-shadow:0 4px 14px rgba(20,60,140,.07);transition:transform .15s,box-shadow .15s;min-width:0;overflow:hidden}
+.gc:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(20,60,140,.14)}
+.gc.t0{background:linear-gradient(135deg,#fff 55%,#e8f0ff)}.gc.t1{background:linear-gradient(135deg,#fff 55%,#e6f8ee)}.gc.t2{background:linear-gradient(135deg,#fff 55%,#ece6ff)}.gc.t3{background:linear-gradient(135deg,#fff 55%,#fff1dc)}
+.gc-ph{width:68px;height:68px;border-radius:50%;object-fit:cover;flex:none;border:3px solid #fff;box-shadow:0 3px 10px rgba(20,60,140,.2)}.gc-in{display:grid;place-items:center;background:#dce9ff;color:#1550c9;font-weight:800;font-size:20px}
+.gc-m{flex:1;min-width:0;padding-right:48px}.gc-m b{display:block;font-size:15px;line-height:1.25}.gc-m small{display:block;color:#5b6d8a;font-size:12px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gc-ch{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.gc-ch .chip{font-size:11.5px;padding:3px 9px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gc-st{position:absolute;top:12px;right:12px;font-size:11px;font-weight:700;color:#0e7a45;background:#d9f6e6;border-radius:20px;padding:3px 10px}
+.gc-act{position:absolute;right:10px;bottom:10px;display:flex;gap:4px}td.gc-act{position:static}.gc-b{width:30px;height:30px;border-radius:9px;border:0;background:rgba(255,255,255,.85);box-shadow:0 1px 4px rgba(20,60,140,.2);cursor:pointer}.gc-b:hover{background:#e8f0ff}
+.gl-r{cursor:pointer}.gl-r:hover td{background:#f3f7ff}.gl-r .gc-ph{width:38px;height:38px;font-size:13px;border-width:2px}
+.gpager{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding:10px 14px;background:#fff;border-radius:16px;border:1px solid #dbe6f8}.gp-r{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.gpager select{height:38px;border-radius:10px;border:1px solid #d5e0f4;padding:0 10px;font:inherit;background:#fff}
+.gp-b{display:flex;gap:4px}.gp-b button{min-width:36px;height:36px;border-radius:10px;border:1px solid #d5e0f4;background:#fff;cursor:pointer;font:inherit}.gp-b button.on{background:#1f66f0;color:#fff;border-color:#1f66f0}.gp-b button:disabled{opacity:.4;cursor:default}
+@media(max-width:1180px){.gt2{grid-template-columns:repeat(2,minmax(0,1fr))}.gt2 input{grid-column:1/-1}.vtog{justify-self:start}}
+@media(max-width:700px){.gcards{grid-template-columns:minmax(0,1fr)}.gt2{grid-template-columns:minmax(0,1fr)}}
+@media print{.gt2,.gpager,.gc-act,.vtog{display:none!important}.gc{break-inside:avoid;box-shadow:none}}
+.gc{padding-bottom:48px}#gtkCount{white-space:nowrap;padding:6px 12px;border-radius:20px;flex:none;height:auto;width:auto}
+#gtkCount{aspect-ratio:auto;height:34px;min-width:76px;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
 </style></head>
 <body>
 <div id="loginView" class="login"><div class="loginbox"><div class="logo">🎓</div><h1>SIM GTK SEKOLAH</h1><b>SMA Negeri 2 Karang Intan</b><p>Masuk menggunakan akun Google yang telah didaftarkan oleh administrator sekolah.</p><div id="googleButton" style="display:flex;justify-content:center;margin-top:22px"></div><div id="loginError" class="err"></div><div class="notice">Akun Gmail pribadi dan Google Workspace sekolah dapat digunakan setelah didaftarkan pada sistem.</div></div></div>
@@ -418,7 +440,11 @@ body{background:#e9f0fc;color:var(--ink)}
 <section class="page active" id="page-dashboard"><div class="hero-banner hero-lg"><div><h1>SMA NEGERI 2<br>KARANG INTAN</h1><small>📍 Desa Kiram, Kab. Banjar</small><small>Kalimantan Selatan</small></div></div><div class="welcome-row"><div><h2>Selamat datang, <span id="wlcNama">Bapak/Ibu</span> 👋</h2><div class="muted">Pusat pengelolaan GTK, pembelajaran, dan administrasi sekolah. <span id="whoEmail"></span></div></div><div class="tp-chip"><b id="hdTgl">—</b><small id="hdJam">—</small></div></div><div id="homeTiles" class="tiles-big"></div><div class="grid"><div class="card stat"><div><div class="statlabel">Total GTK</div><div class="value" id="totalGtk">—</div></div><div class="ico">👥</div></div><div class="card stat"><div><div class="statlabel">Kewajiban</div><div class="value" id="statKewajiban">—</div></div><div class="ico">📋</div></div><div class="card stat"><div><div class="statlabel">Terpenuhi</div><div class="value" id="statTerpenuhi">—</div></div><div class="ico">✔</div></div><div class="card stat"><div><div class="statlabel">Kelengkapan</div><div class="value" id="statKelengkapan">—</div></div><div class="ico">📊</div></div><span id="totalFolder" style="display:none"></span><span id="totalDokumen" style="display:none"></span><span id="statusDatabase" style="display:none">Siap</span></div><div id="homeAdmin"></div><div id="homeTenggat"></div><div id="homeProgress"></div><div class="section"><h2>Akses cepat</h2></div><div class="quickgrid"><button class="quick" data-go="arsip"><span class="quickicon">▤</span><span><b>Arsip digital</b><small>Lihat dokumen sesuai hak akses</small></span></button></div><div class="notice">Link Drive tetap berada di akun pemiliknya. File yang diunggah melalui portal disimpan pada Drive sekolah.</div></section>
 
 <section class="page" id="page-arsip"><div class="welcome"><div><h1>Arsip Digital</h1><div class="muted">Arsip terpusat untuk pencarian; file tetap tersimpan pada folder GTK pemiliknya sesuai hak akses.</div></div><button class="btn light" onclick="loadDocs()">↻ Muat ulang</button></div><div id="arsipHero"></div><div id="docGroups" class="docgroups"></div><div class="card panel"><div class="tablewrap"><table><thead><tr><th>Nama GTK</th><th>Kategori</th><th>Dokumen</th><th>Metode</th><th>Tanggal</th><th>Akses</th></tr></thead><tbody id="docRows"><tr><td colspan="6" class="empty">Memuat arsip…</td></tr></tbody></table></div></div></section>
-<section class="page" id="page-gtk"><div class="welcome"><div><h1>Data GTK</h1><div class="muted">Direktori profil guru dan tenaga kependidikan sekolah.</div></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="pill" id="gtkCount">Memuat…</span><button class="btn primary" id="addGtkBtn" style="display:none" onclick="formTambahGtk()">＋ Tambah GTK</button></div></div><div class="gtk-tools"><input id="gtkSearch" type="search" placeholder="Cari nama, ID, NIP, atau mapel…" oninput="renderGtkCards()"><select id="gtkFilter" onchange="renderGtkCards()"><option value="">Semua kategori</option><option value="GURU">Guru</option><option value="TENDIK">Tendik</option><option value="KEPALA">Kepala Sekolah</option></select></div><div id="gtkCards" class="gtk-cards"><div class="card panel">Memuat data GTK…</div></div><div id="gtkDetail" style="display:none"></div><div id="gtkAddPanel" class="card panel" style="display:none;margin-top:16px"></div></section>
+<section class="page" id="page-gtk"><div class="welcome"><div><h1>Data GTK</h1><div class="muted">Direktori profil guru dan tenaga kependidikan sekolah.</div></div><div class="sk-act"><span class="pill" id="gtkCount">Memuat…</span><button class="btn light" id="gtkExportBtn" style="display:none" onclick="eksporGtk()">⬇ Ekspor Excel</button><button class="btn primary" id="addGtkBtn" style="display:none" onclick="formTambahGtk()">＋ Tambah GTK</button></div></div>
+<div id="gtkList"><div class="pk-stats" id="gtkStats"></div>
+<div class="gtk-tools gt2"><input id="gtkSearch" type="search" placeholder="Cari nama, ID, NIP, mapel atau jabatan…" oninput="gtkPage=1;renderGtkCards()"><select id="gtkFilter" onchange="gtkPage=1;renderGtkCards()"><option value="">Semua jenis</option><option value="GURU">Guru</option><option value="TENDIK">Tendik</option><option value="KEPALA">Kepala Sekolah</option></select><select id="gtkMapel" onchange="gtkPage=1;renderGtkCards()"><option value="">Semua mapel</option></select><select id="gtkStatus" onchange="gtkPage=1;renderGtkCards()"><option value="">Semua status</option></select><span class="vtog"><button id="vGrid" class="on" onclick="gtkView='grid';renderGtkCards()" title="Kartu">▦</button><button id="vList" onclick="gtkView='list';renderGtkCards()" title="Daftar">☰</button></span></div>
+<div id="gtkCards" class="gcards"><div class="card panel">Memuat data GTK…</div></div><div id="gtkPager" class="gpager"></div></div>
+<div id="gtkDetail" style="display:none"></div><div id="gtkAddPanel" class="card panel" style="display:none;margin-top:16px"></div></section>
 <section class="page" id="page-akun"><div class="welcome"><div><h1>Manajemen Akun</h1><div class="muted">Daftarkan email Google, hubungkan ke GTK, dan tetapkan hak akses.</div></div></div><div class="card panel"><div class="formgrid"><div class="field"><label>Email Google</label><input id="accountEmail" type="email" placeholder="guru@gmail.com"></div><div class="field"><label>Nama pengguna</label><input id="accountName" placeholder="Nama lengkap"></div><div class="field"><label>Peran</label><select id="accountRole"><option value="GURU">Guru</option><option value="TENDIK">Tendik</option><option value="KEPALA_SEKOLAH">Kepala Sekolah</option><option value="WAKAKURIKULUM">Wakakur</option><option value="WAKASIS">Wakasis</option><option value="WAKASARPRAS">Wakasarpras</option><option value="WAKAHUMAS">Wakahumas</option><option value="KTU">Kepala Tata Usaha (KTU)</option><option value="ASESOR">Asesor (tanpa ID GTK)</option><option value="ADMIN">Admin</option></select></div><div class="field"><label>ID GTK (wajib untuk semua peran selain Admin)</label><input id="accountGtk" placeholder="ID GTK sesuai database"></div></div><button class="btn primary" onclick="saveAccount()">Simpan akun</button><span id="accountMessage" class="muted"></span></div></section>
 <section class="page" id="page-profil"><div class="welcome"><div><h1>Profil Saya</h1><div class="muted">Informasi GTK yang diambil dari database sekolah.</div></div></div><div class="card panel" id="profileBox">Memuat profil…</div></section>
 <section class="page" id="page-administrasi"><div class="welcome"><div><h1>Administrasi Saya</h1><div class="muted">Daftar kewajiban berdasarkan template aktif dan periode SKP bulanan.</div></div><div class="sk-act"><button class="btn light" onclick="loadAdministrasi()">↻ Muat ulang</button></div></div><div class="card panel" style="display:none"><div class="formgrid"><div class="field"><label>Bulan dan tahun laporan</label><input id="admPeriod" type="month" onchange="loadAdministrasi()"></div></div></div><div id="adminBox"><div class="card panel">Memuat administrasi…</div></div></section>
@@ -605,7 +631,7 @@ function showApp(stats){
   document.getElementById('totalDokumen').textContent=stats.totalDokumen??'—';
   document.getElementById('statusDatabase').textContent=stats.statusDatabase||'Siap';
   const privileged=['ADMIN','KEPALA_SEKOLAH'].includes(currentUser.peran);
-  document.getElementById('addGtkBtn').style.display=currentUser.peran==='ADMIN'?'':'none';
+  document.getElementById('addGtkBtn').style.display=currentUser.peran==='ADMIN'?'':'none';{const eb=document.getElementById('gtkExportBtn');if(eb)eb.style.display=currentUser.peran==='ADMIN'?'':'none';}
   document.getElementById('gtkNav').style.display=privileged?'':'none';
   document.getElementById('accountNav').style.display=currentUser.peran==='ADMIN'?'':'none';
   if(!privileged){
@@ -652,24 +678,60 @@ function loadGtk(forSelect=false){
   },e=>{document.getElementById('gtkCards').innerHTML='<div class="card panel">'+esc(e.message||e)+'</div>';});
 }
 let gtkProfiles=[];
-function renderGtkCards(){
-  const host=document.getElementById('gtkCards');if(!host)return;
+let gtkPage=1,gtkPerPage=12,gtkView='grid';
+function _gtkNorm(v){return String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();}
+function _gtkIsTendik(p){const k=_gtkNorm(p.kategori),j=_gtkNorm(p.jenisPtk);return k.includes('tendik')||k.includes('tenaga kependidikan')||/tenaga kependidikan|tenaga administrasi|tata usaha|operator sekolah|pustakawan|laboran|teknisi|penjaga sekolah|administrasi sekolah/.test(j);}
+function _gtkIsKepala(p){return _gtkNorm(p.kategori).includes('kepala sekolah')||_gtkNorm(p.jenisPtk).includes('kepala sekolah');}
+function _gtkIsGuru(p){return !_gtkIsTendik(p)&&(_gtkNorm(p.kategori).includes('guru')||_gtkNorm(p.jenisPtk).includes('guru'));}
+function gtkFiltered(){
   const q=(document.getElementById('gtkSearch')?.value||'').toLowerCase().trim();
   const f=(document.getElementById('gtkFilter')?.value||'').toUpperCase();
-  const norm=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-  const isTendik=p=>{const k=norm(p.kategori),j=norm(p.jenisPtk);return k.includes('tendik')||k.includes('tenaga kependidikan')||/tenaga kependidikan|tenaga administrasi|tata usaha|operator sekolah|pustakawan|laboran|teknisi|penjaga sekolah|administrasi sekolah/.test(j);};
-  const isKepala=p=>norm(p.kategori).includes('kepala sekolah')||norm(p.jenisPtk).includes('kepala sekolah');
-  const isGuru=p=>!isTendik(p)&&(norm(p.kategori).includes('guru')||norm(p.jenisPtk).includes('guru'));
-  const rows=gtkProfiles.filter(x=>{
+  const mp=document.getElementById('gtkMapel')?.value||'',st=document.getElementById('gtkStatus')?.value||'';
+  return gtkProfiles.filter(x=>{
     const p=x.profil||{},t=x.tambahan||{};
-    const hay=[p.id,p.nama,p.nip,p.email,p.kategori,p.jenisPtk,p.mataPelajaran,(p.tugasTambahan||[]).join(' '),...Object.values(t)].join(' ').toLowerCase();
-    const matchCategory=!f||(f==='KEPALA'?isKepala(p):f==='TENDIK'?isTendik(p):isGuru(p));
-    return (!q||hay.includes(q))&&matchCategory;
+    const hay=[p.id,p.nama,p.nip,p.email,p.kategori,p.jenisPtk,p.mataPelajaran,p.jabatan,(p.tugasTambahan||[]).join(' '),...Object.values(t)].join(' ').toLowerCase();
+    const okK=!f||(f==='KEPALA'?_gtkIsKepala(p):f==='TENDIK'?_gtkIsTendik(p):_gtkIsGuru(p));
+    return (!q||hay.includes(q))&&okK&&(!mp||p.mataPelajaran===mp)&&(!st||p.statusKepegawaian===st);
   });
-  host.innerHTML=rows.map((x,i)=>{
-    const p=x.profil||{};const foto=x.fotoDataUrl||'';const initials=(p.nama||'GTK').split(/\s+/).slice(0,2).map(z=>z[0]||'').join('').toUpperCase();
-    return '<button class="gtk-card" onclick="lihatDetailGtk(\''+esc(p.id)+'\')">'+(foto?'<img class="gtk-photo" src="'+foto+'" alt="Foto '+esc(p.nama)+'">':'<span class="gtk-photo gtk-initial">'+esc(initials)+'</span>')+'<span style="min-width:0"><b style="display:block">'+esc(p.nama||'-')+'</b><span class="muted">'+esc(p.id)+' • '+esc(p.kategori||p.jenisPtk||'GTK')+'</span><span class="muted" style="display:block">'+esc(p.mataPelajaran||p.jabatan||'')+'</span></span></button>';
-  }).join('')||'<div class="card panel">Tidak ada GTK yang cocok dengan pencarian.</div>';
+}
+function gtkStatsHtml(){
+  const all=gtkProfiles.map(x=>x.profil||{});
+  const guru=all.filter(p=>_gtkIsGuru(p)||_gtkIsKepala(p)).length,tendik=all.filter(_gtkIsTendik).length,tugas=all.filter(p=>(p.tugasTambahan||[]).filter(Boolean).length).length;
+  const st=[['pb','👥','Total GTK',all.length],['pg','🎓','Guru',guru],['pp','🧑‍💼','Tenaga Kependidikan',tendik],['po','🏅','Punya Tugas Tambahan',tugas]];
+  return st.map(x=>'<div class="pk-stat '+x[0]+'"><div class="pk-ico">'+x[1]+'</div><div class="pk-st-t"><small>'+x[2]+'</small><b>'+x[3]+' <em class="pk-u">orang</em></b></div></div>').join('');
+}
+function renderGtkCards(){
+  const host=document.getElementById('gtkCards');if(!host)return;
+  const sel=(id,label,vals)=>{const e=document.getElementById(id);if(!e)return;const cur=e.value;const u=[...new Set(vals.filter(Boolean))].sort((a,b)=>String(a).localeCompare(String(b)));e.innerHTML='<option value="">'+label+'</option>'+u.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join('');e.value=u.includes(cur)?cur:'';};
+  sel('gtkMapel','Semua mapel',gtkProfiles.map(x=>(x.profil||{}).mataPelajaran));
+  sel('gtkStatus','Semua status',gtkProfiles.map(x=>(x.profil||{}).statusKepegawaian));
+  const stEl=document.getElementById('gtkStats');if(stEl)stEl.innerHTML=gtkStatsHtml();
+  const rows=gtkFiltered();
+  const pages=Math.max(1,Math.ceil(rows.length/gtkPerPage));if(gtkPage>pages)gtkPage=pages;
+  const from=(gtkPage-1)*gtkPerPage,slice=rows.slice(from,from+gtkPerPage);
+  const isAdm=currentUser&&currentUser.peran==='ADMIN';
+  document.getElementById('vGrid')?.classList.toggle('on',gtkView==='grid');document.getElementById('vList')?.classList.toggle('on',gtkView==='list');
+  const ini=n=>(n||'GTK').split(/\s+/).slice(0,2).map(z=>z[0]||'').join('').toUpperCase();
+  const photo=(x,p)=>x.fotoDataUrl?'<img class="gc-ph" src="'+x.fotoDataUrl+'" alt="Foto '+esc(p.nama)+'">':'<span class="gc-ph gc-in">'+esc(ini(p.nama))+'</span>';
+  const act=p=>'<button class="gc-b" title="Lihat profil" onclick="event.stopPropagation();lihatDetailGtk(\''+esc(p.id)+'\')">👁</button>'+(isAdm?'<button class="gc-b" title="Edit" onclick="event.stopPropagation();lihatDetailGtk(\''+esc(p.id)+'\');formEditGtk(\''+esc(p.id)+'\')">✏️</button>':'');
+  host.className=gtkView==='list'?'':'gcards';
+  if(!slice.length)host.innerHTML='<div class="card panel">Tidak ada GTK yang cocok dengan pencarian.</div>';
+  else if(gtkView==='list')host.innerHTML='<div class="card panel"><div class="tablewrap"><table class="mini"><thead><tr><th></th><th>Nama</th><th>NIP</th><th>Kategori</th><th>Mapel / Jabatan</th><th>Status</th><th>Tugas tambahan</th><th></th></tr></thead><tbody>'+slice.map(x=>{const p=x.profil||{};return '<tr class="gl-r" onclick="lihatDetailGtk(\''+esc(p.id)+'\')"><td>'+photo(x,p)+'</td><td><b>'+esc(p.nama||'-')+'</b><div class="muted" style="font-size:12px">'+esc(p.id)+'</div></td><td>'+esc(p.nip||'-')+'</td><td>'+esc(p.kategori||p.jenisPtk||'-')+'</td><td>'+esc(p.mataPelajaran||p.jabatan||'-')+'</td><td>'+esc(p.statusKepegawaian||'-')+'</td><td>'+esc((p.tugasTambahan||[]).join(', ')||'-')+'</td><td class="gc-act">'+act(p)+'</td></tr>';}).join('')+'</tbody></table></div></div>';
+  else host.innerHTML=slice.map((x,i)=>{const p=x.profil||{};const tg=(p.tugasTambahan||[]).filter(Boolean);
+    return '<div class="gc t'+(i%4)+'" onclick="lihatDetailGtk(\''+esc(p.id)+'\')">'+photo(x,p)+'<div class="gc-m"><b>'+esc(p.nama||'-')+'</b><small>NIP. '+esc(p.nip||'-')+'</small><small>'+esc(p.kategori||p.jenisPtk||'GTK')+' · '+esc(p.id)+'</small><div class="gc-ch">'+(p.mataPelajaran?'<span class="chip blue">'+esc(p.mataPelajaran)+'</span>':(p.jabatan?'<span class="chip blue">'+esc(p.jabatan)+'</span>':''))+(tg[0]?'<span class="chip gold">'+esc(tg[0])+(tg.length>1?' +'+(tg.length-1):'')+'</span>':'')+'</div></div>'+(p.statusKepegawaian?'<span class="gc-st">'+esc(p.statusKepegawaian)+'</span>':'')+'<div class="gc-act">'+act(p)+'</div></div>';}).join('');
+  const pg=document.getElementById('gtkPager');
+  if(pg){
+    const pb=[];for(let i=1;i<=pages;i++)pb.push('<button class="'+(i===gtkPage?'on':'')+'" onclick="gtkPage='+i+';renderGtkCards()">'+i+'</button>');
+    pg.innerHTML='<span class="muted">Menampilkan '+(rows.length?from+1:0)+'–'+Math.min(from+gtkPerPage,rows.length)+' dari '+rows.length+' data</span><span class="gp-r"><select onchange="gtkPerPage=Number(this.value);gtkPage=1;renderGtkCards()">'+[12,24,48].map(n=>'<option value="'+n+'"'+(n===gtkPerPage?' selected':'')+'>'+n+' per halaman</option>').join('')+'</select><span class="gp-b"><button '+(gtkPage<=1?'disabled':'')+' onclick="gtkPage--;renderGtkCards()">‹</button>'+pb.join('')+'<button '+(gtkPage>=pages?'disabled':'')+' onclick="gtkPage++;renderGtkCards()">›</button></span></span>';
+  }
+}
+function eksporGtk(){
+  if(!currentUser||currentUser.peran!=='ADMIN')return;
+  const rows=gtkFiltered();const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const head=['ID GTK','Nama','NIP','NUPTK','Kategori','Jenis PTK','Status kepegawaian','Jabatan','Mata pelajaran','Tugas tambahan','Email','No HP'];
+  const body=rows.map(x=>{const p=x.profil||{},t=x.tambahan||{};return [p.id,p.nama,"'"+(p.nip||''),"'"+(t.NUPTK||''),p.kategori,p.jenisPtk,p.statusKepegawaian,p.jabatan,p.mataPelajaran,(p.tugasTambahan||[]).join(', '),p.email||t.EMAIL_DATA,t.NO_HP].map(q).join(',');});
+  const blob=new Blob(['\ufeff'+[head.map(q).join(',')].concat(body).join('\r\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Data_GTK_'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
 }
 function lihatDetailGtk(id){
   const x=gtkProfiles.find(z=>String((z.profil||{}).id)===String(id));if(!x)return;
@@ -684,8 +746,7 @@ function lihatDetailGtk(id){
   const chip=(v,c)=>v?'<span class="chip '+c+'">'+esc(v)+'</span>':'';
   const isAdm=currentUser&&currentUser.peran==='ADMIN';
   const acts='<b>Aksi</b>'+(isAdm?'<button class="btn light" onclick="formEditGtk(\''+esc(idg)+'\')">✏️ Edit data GTK</button><button class="btn light" onclick="tampilKartu(\'kartuGtkAd\')">🪪 Kartu GTK digital</button><button class="btn light dgr" onclick="hapusDataGtk(\''+esc(idg)+'\',\''+esc(nama)+'\')">🗑 Hapus data GTK</button>':'<button class="btn light" onclick="tampilKartu(\'kartuGtkAd\')">🪪 Kartu GTK digital</button>');
-  document.getElementById('gtkCards').style.display='none';
-  document.querySelector('#page-gtk .gtk-tools').style.display='none';
+  document.getElementById('gtkList').style.display='none';
   const d=document.getElementById('gtkDetail');d.style.display='block';
   d.innerHTML='<button class="btn light" onclick="tutupDetailGtk()">← Kembali ke daftar GTK</button><div style="height:12px"></div>'+
   '<div class="prof-hero"><div class="prof-av">'+(foto?'<img src="'+foto+'" alt="Foto profil" style="width:100%;height:100%;object-fit:cover">':'<span style="font-size:46px">👤</span>')+'</div>'+
@@ -762,7 +823,7 @@ function simpanEditGtk(id){
     if(btn){btn.disabled=false;btn.textContent='Simpan perubahan';}
   });
 }
-function tutupDetailGtk(){document.getElementById('gtkDetail').style.display='none';document.getElementById('gtkCards').style.display='grid';const t=document.querySelector('#page-gtk .gtk-tools');if(t)t.style.display='';}
+function tutupDetailGtk(){document.getElementById('gtkDetail').style.display='none';document.getElementById('gtkList').style.display='';}
 
 
 function ringHtml(p,size){const v=Math.max(0,Math.min(100,Number(p)||0));return '<div class="ringp" style="--p:'+v+';--s:'+(size||96)+'px"><b>'+v+'%</b></div>';}
