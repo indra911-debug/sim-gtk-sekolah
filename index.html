@@ -562,7 +562,7 @@ function tampilLogin(pesan){
   document.getElementById('loginError').textContent=pesan||'';
 }
 function logoutLokal(){
-  idToken=''; currentUser=null; hapusSesi();
+  idToken=''; currentUser=null; hapusSesi(); gtkProfiles=[];gtkLoadedAt=0;gtkLoading=false;gtkData=[];masterTugasCache=[];
   tampilLogin('Sesi berakhir, silakan masuk lagi.');
 }
 
@@ -656,7 +656,7 @@ function showApp(stats){
 async function logout(){
   if(!confirm('Apakah Anda yakin ingin keluar dari SIM GTK?'))return;
   try{if(idToken) await rpc('apiLogout',[]);}catch(e){}
-  idToken='';currentUser=null;hapusSesi();
+  idToken='';currentUser=null;hapusSesi();gtkProfiles=[];gtkLoadedAt=0;gtkLoading=false;gtkData=[];masterTugasCache=[];
   simGtkHistoryReady=false;simGtkArmed=false;
   try{history.replaceState({simGtkLoggedOut:true},'',location.href);}catch(e){}
   document.getElementById('googleButton').innerHTML='';
@@ -664,20 +664,36 @@ async function logout(){
 }
 function loadGtk(forSelect=false){
   // Dropdown target dokumen tetap memakai daftar ringkas agar ringan.
-  callApi('apiDaftarGtk',[],a=>{
+  if(forSelect||!gtkData.length) callApi('apiDaftarGtk',[],a=>{
     gtkData=a||[];
     if(forSelect) document.getElementById('targetGtk').innerHTML='<option value="">Pilih GTK</option>'+gtkData.map(g=>'<option value="'+esc(g.id)+'">'+esc(g.id+' - '+g.nama)+'</option>').join('');
   });
   if(!currentUser || !['ADMIN','KEPALA_SEKOLAH'].includes(currentUser.peran))return;
-  if(currentUser.peran==='ADMIN')callApi('apiMasterTugasDaftar',[],list=>{masterTugasCache=list||[];},e=>console.warn(e.message||e));
-  document.getElementById('gtkCards').innerHTML='<div class="card panel">Memuat profil GTK…</div>';
-  callApi('apiAdminDaftarGtkLengkap',[],rows=>{
-    gtkProfiles=rows||[];
+  if(currentUser.peran==='ADMIN'&&!masterTugasCache.length)callApi('apiMasterTugasDaftar',[],list=>{masterTugasCache=list||[];},e=>console.warn(e.message||e));
+  const box=document.getElementById('gtkCards');
+  // v10: bila data sudah ada di memori, langsung tampilkan (tanpa layar "Memuat"), lalu segarkan diam-diam bila sudah lama.
+  if(gtkProfiles.length){
     document.getElementById('gtkCount').textContent=gtkProfiles.length+' GTK';
     renderGtkCards();
-  },e=>{document.getElementById('gtkCards').innerHTML='<div class="card panel">'+esc(e.message||e)+'</div>';});
+    if(Date.now()-gtkLoadedAt<GTK_FRESH_MS)return;
+  }else{
+    box.innerHTML='<div class="card panel">Memuat profil GTK…</div>';
+  }
+  if(gtkLoading)return;
+  gtkLoading=true;
+  callApi('apiAdminDaftarGtkLengkap',[],rows=>{
+    gtkLoading=false;
+    gtkProfiles=(rows||[]);
+    gtkLoadedAt=Date.now();
+    document.getElementById('gtkCount').textContent=gtkProfiles.length+' GTK';
+    renderGtkCards();
+  },e=>{
+    gtkLoading=false;
+    if(gtkProfiles.length){console.warn(e.message||e);return;}
+    box.innerHTML='<div class="card panel">'+esc(e.message||e)+'</div>';
+  });
 }
-let gtkProfiles=[];
+let gtkProfiles=[],gtkLoadedAt=0,gtkLoading=false;const GTK_FRESH_MS=120000;
 let gtkPage=1,gtkPerPage=12,gtkView='grid';
 function _gtkNorm(v){return String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();}
 function _gtkIsTendik(p){const k=_gtkNorm(p.kategori),j=_gtkNorm(p.jenisPtk);return k.includes('tendik')||k.includes('tenaga kependidikan')||/tenaga kependidikan|tenaga administrasi|tata usaha|operator sekolah|pustakawan|laboran|teknisi|penjaga sekolah|administrasi sekolah/.test(j);}
@@ -690,7 +706,7 @@ function gtkFiltered(){
   return gtkProfiles.filter(x=>{
     const p=x.profil||{},t=x.tambahan||{};
     const hay=[p.id,p.nama,p.nip,p.email,p.kategori,p.jenisPtk,p.mataPelajaran,p.jabatan,(p.tugasTambahan||[]).join(' '),...Object.values(t)].join(' ').toLowerCase();
-    const okK=!f||(f==='KEPALA'?_gtkIsKepala(p):f==='TENDIK'?_gtkIsTendik(p):_gtkIsGuru(p));
+    const okK=!f||(f==='KEPALA'?_gtkIsKepala(p):f==='TENDIK'?_gtkIsTendik(p):(_gtkIsGuru(p)||_gtkIsKepala(p)));
     return (!q||hay.includes(q))&&okK&&(!mp||p.mataPelajaran===mp)&&(!st||p.statusKepegawaian===st);
   });
 }
@@ -784,7 +800,7 @@ function simpanTambahGtk(){
   const msg=document.getElementById('newGtkMsg');msg.textContent='Menyimpan dan menyiapkan folder Drive…';
   callApi('apiAdminTambahDataGtk',[p],r=>{
     msg.textContent=r.message||'GTK ditambahkan.';
-    callApi('apiAdminDaftarGtkLengkap',[],rows=>{gtkProfiles=rows||[];document.getElementById('gtkCount').textContent=gtkProfiles.length+' GTK';renderGtkCards();document.getElementById('gtkAddPanel').style.display='none';});
+    callApi('apiAdminDaftarGtkLengkap',[],rows=>{gtkProfiles=rows||[];gtkLoadedAt=Date.now();document.getElementById('gtkCount').textContent=gtkProfiles.length+' GTK';renderGtkCards();document.getElementById('gtkAddPanel').style.display='none';});
   },e=>msg.textContent=e.message||String(e));
 }
 function hapusDataGtk(id,nama){
@@ -792,7 +808,7 @@ function hapusDataGtk(id,nama){
   if(!confirm('Hapus data GTK '+nama+'? Akun terkait akan dinonaktifkan. Folder Drive dan arsip historis tetap disimpan.'))return;
   callApi('apiAdminHapusDataGtk',[id],r=>{
     alert(r.message||'Data GTK dihapus.');
-    callApi('apiAdminDaftarGtkLengkap',[],rows=>{gtkProfiles=rows||[];document.getElementById('gtkCount').textContent=gtkProfiles.length+' GTK';renderGtkCards();tutupDetailGtk();});
+    callApi('apiAdminDaftarGtkLengkap',[],rows=>{gtkProfiles=rows||[];gtkLoadedAt=Date.now();document.getElementById('gtkCount').textContent=gtkProfiles.length+' GTK';renderGtkCards();tutupDetailGtk();});
   },e=>alert(e.message||String(e)));
 }
 
@@ -815,7 +831,7 @@ function simpanEditGtk(id){
     if(msg)msg.textContent=r.message||'Data berhasil disimpan.';
     // Muat ulang daftar dari server; jangan memakai jeda tetap yang bisa lebih cepat dari respons API.
     callApi('apiAdminDaftarGtkLengkap',[],rows=>{
-      gtkProfiles=rows||[];document.getElementById('gtkCount').textContent=gtkProfiles.length+' GTK';
+      gtkProfiles=rows||[];gtkLoadedAt=Date.now();document.getElementById('gtkCount').textContent=gtkProfiles.length+' GTK';
       lihatDetailGtk(id);
     },e=>{if(msg)msg.textContent='Data tersimpan, tetapi daftar gagal dimuat ulang: '+(e.message||e);});
   },e=>{
