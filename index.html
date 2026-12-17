@@ -598,7 +598,7 @@ function initGoogle(){
 async function handleCredential(response){
   const box=document.getElementById('loginError');
   if(!response || !response.credential){box.textContent='Token Google tidak diterima. Muat ulang halaman.';return;}
-  idToken=''; box.textContent='Memverifikasi akun Google…';
+  idToken=''; box.textContent='Memverifikasi akun Google… Mohon tunggu sampai selesai dan jangan tutup atau kunci layar HP (bisa 10–30 detik).';
   try{
     const result=await rpc('apiLoginGoogle',[response.credential]);
     idToken=result.sessionToken; currentUser=result.user; simpanSesi();
