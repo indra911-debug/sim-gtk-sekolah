@@ -424,6 +424,7 @@ body{background:#e9f0fc;color:var(--ink)}
 @media print{.gt2,.gpager,.gc-act,.vtog{display:none!important}.gc{break-inside:avoid;box-shadow:none}}
 .gc{padding-bottom:48px}#gtkCount{white-space:nowrap;padding:6px 12px;border-radius:20px;flex:none;height:auto;width:auto}
 #gtkCount{aspect-ratio:auto;height:34px;min-width:76px;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+.adm-per{margin-bottom:16px;padding:14px 18px}.adm-per-in{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.adm-per-in small{display:block;margin-top:2px}.adm-per-sel{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.adm-per-sel select{min-width:140px;padding:10px 12px;border:1px solid #cfd9ec;border-radius:12px;background:#fff;color:#12264f;font:inherit;font-weight:600}@media(max-width:600px){.adm-per-sel{width:100%}.adm-per-sel select{flex:1;min-width:0}}
 </style></head>
 <body>
 <div id="loginView" class="login"><div class="loginbox"><div class="logo">🎓</div><h1>SIM GTK SEKOLAH</h1><b>SMA Negeri 2 Karang Intan</b><p>Masuk menggunakan akun Google yang telah didaftarkan oleh administrator sekolah.</p><div id="googleButton" style="display:flex;justify-content:center;margin-top:22px"></div><div id="loginError" class="err"></div><div class="notice">Akun Gmail pribadi dan Google Workspace sekolah dapat digunakan setelah didaftarkan pada sistem.</div></div></div>
@@ -447,7 +448,7 @@ body{background:#e9f0fc;color:var(--ink)}
 <div id="gtkDetail" style="display:none"></div><div id="gtkAddPanel" class="card panel" style="display:none;margin-top:16px"></div></section>
 <section class="page" id="page-akun"><div class="welcome"><div><h1>Manajemen Akun</h1><div class="muted">Daftarkan email Google, hubungkan ke GTK, dan tetapkan hak akses.</div></div></div><div class="card panel"><div class="formgrid"><div class="field"><label>Email Google</label><input id="accountEmail" type="email" placeholder="guru@gmail.com"></div><div class="field"><label>Nama pengguna</label><input id="accountName" placeholder="Nama lengkap"></div><div class="field"><label>Peran</label><select id="accountRole"><option value="GURU">Guru</option><option value="TENDIK">Tendik</option><option value="KEPALA_SEKOLAH">Kepala Sekolah</option><option value="WAKAKURIKULUM">Wakakur</option><option value="WAKASIS">Wakasis</option><option value="WAKASARPRAS">Wakasarpras</option><option value="WAKAHUMAS">Wakahumas</option><option value="KTU">Kepala Tata Usaha (KTU)</option><option value="ASESOR">Asesor (tanpa ID GTK)</option><option value="ADMIN">Admin</option></select></div><div class="field"><label>ID GTK (wajib untuk semua peran selain Admin)</label><input id="accountGtk" placeholder="ID GTK sesuai database"></div></div><button class="btn primary" onclick="saveAccount()">Simpan akun</button><span id="accountMessage" class="muted"></span></div></section>
 <section class="page" id="page-profil"><div class="welcome"><div><h1>Profil Saya</h1><div class="muted">Informasi GTK yang diambil dari database sekolah.</div></div></div><div class="card panel" id="profileBox">Memuat profil…</div></section>
-<section class="page" id="page-administrasi"><div class="welcome"><div><h1>Administrasi Saya</h1><div class="muted">Daftar kewajiban berdasarkan template aktif dan periode SKP bulanan.</div></div><div class="sk-act"><button class="btn light" onclick="loadAdministrasi()">↻ Muat ulang</button></div></div><div class="card panel" style="display:none"><div class="formgrid"><div class="field"><label>Bulan dan tahun laporan</label><input id="admPeriod" type="month" onchange="loadAdministrasi()"></div></div></div><div id="adminBox"><div class="card panel">Memuat administrasi…</div></div></section>
+<section class="page" id="page-administrasi"><div class="welcome"><div><h1>Administrasi Saya</h1><div class="muted">Daftar kewajiban berdasarkan template aktif dan periode SKP bulanan.</div></div><div class="sk-act"><button class="btn light" onclick="loadAdministrasi()">↻ Muat ulang</button></div></div><div class="card panel adm-per"><div class="adm-per-in"><div><b>Periode laporan</b><small class="muted">Pilih bulan untuk melihat kelengkapan dan mengirim dokumen untuk bulan tersebut.</small></div><div class="adm-per-sel"><select id="admBulan" onchange="admSetPeriode()"></select><select id="admTahun" onchange="admSetPeriode()"></select><button class="btn light kecil" onclick="admSetPeriode(true)">Bulan ini</button></div></div><input id="admPeriod" type="hidden"></div><div id="adminBox"><div class="card panel">Memuat administrasi…</div></div></section>
 <section class="page" id="page-monitoring"><div class="welcome"><div><h1>Monitoring Bidang</h1><div class="muted">Hanya bidang yang sesuai tugas tambahan akun Anda.</div></div></div><div class="card panel"><div class="formgrid"><div class="field"><label>Pilih bidang</label><select id="monitorScope" onchange="loadMonitoring()"></select></div><div class="field"><label>Bulan dan tahun laporan</label><input id="monitorPeriod" type="month" onchange="loadMonitoring()"></div></div><div id="monitorBox">Pilih bidang untuk melihat monitoring.</div></div></section>
 <section class="page" id="page-sekolah"><div class="welcome"><div><h1>Dashboard Sekolah</h1><div class="muted">Rekap kewajiban berdasarkan template yang telah dikonfigurasi.</div></div><div class="sk-act"><button class="btn primary" onclick="window.print()">🖨 Cetak rekap</button><button class="btn light" onclick="loadSchoolDashboard()">↻ Muat ulang</button></div></div><div class="card panel" style="display:none"><div class="field"><label>Bulan dan tahun laporan</label><input id="schoolPeriod" type="month" onchange="loadSchoolDashboard()"></div></div><div id="schoolBox"><div class="card panel">Memuat rekap sekolah…</div></div></section>
 
@@ -580,7 +581,7 @@ function showPage(n, updateHistory=true){
   document.getElementById('crumb').textContent=names[n]||n;
   try{tutupRuangPkks();}catch(e){}const _c=document.querySelector('.content');if(_c)_c.scrollTop=0;
   document.getElementById('sidebar').classList.remove('open');
-  if(n==='dashboard') renderHome(); if(n==='arsip') loadDocs(); if(n==='gtk') loadGtk(); if(n==='profil') loadProfile(); if(n==='administrasi') loadAdministrasi(); if(n==='monitoring') loadMonitoring(); if(n==='sekolah') loadSchoolDashboard(); if(n==='kinerja') loadKinerja(); if(n==='asesor') loadAsesor();
+  if(n==='dashboard') renderHome(); if(n==='arsip') loadDocs(); if(n==='gtk') loadGtk(); if(n==='profil') loadProfile(); if(n==='administrasi'){const _h=document.getElementById('admPeriod');if(_h)_h.value=_bulanIni();loadAdministrasi();} if(n==='monitoring') loadMonitoring(); if(n==='sekolah') loadSchoolDashboard(); if(n==='kinerja') loadKinerja(); if(n==='asesor') loadAsesor();
 }
 document.querySelectorAll('.nav button').forEach(x=>x.addEventListener('click',()=>showPage(x.dataset.page)));
 document.querySelectorAll('[data-go]').forEach(x=>x.addEventListener('click',()=>showPage(x.dataset.go)));
@@ -1067,8 +1068,24 @@ function simpanFotoProfil(){
 }
 function periodeDariInput(id){const v=document.getElementById(id)?.value||'';const a=v.split('-');return {tahun:a[0]||String(new Date().getFullYear()),bulan:a[1]||String(new Date().getMonth()+1).padStart(2,'0')};}
 function admAcc(i){const e=document.getElementById('adm-item-'+i);if(e)e.classList.toggle('open');}
+function _bulanIni(){const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0');}
+function admInitPeriode(){
+  const b=document.getElementById('admBulan'),t=document.getElementById('admTahun'),h=document.getElementById('admPeriod');if(!b||!t||!h)return;
+  const BL=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  if(!b.options.length){b.innerHTML=BL.map((n,i)=>'<option value="'+String(i+1).padStart(2,'0')+'">'+n+'</option>').join('');const y=new Date().getFullYear();t.innerHTML=[y-1,y,y+1].map(v=>'<option value="'+v+'">'+v+'</option>').join('');}
+  if(!/^\d{4}-\d{2}$/.test(h.value))h.value=_bulanIni();
+  const a=h.value.split('-');
+  if(![...t.options].some(o=>o.value===a[0]))t.insertAdjacentHTML('beforeend','<option value="'+a[0]+'">'+a[0]+'</option>');
+  t.value=a[0];b.value=a[1];
+}
+function admSetPeriode(reset){
+  const h=document.getElementById('admPeriod');
+  h.value=reset?_bulanIni():(document.getElementById('admTahun').value+'-'+document.getElementById('admBulan').value);
+  loadAdministrasi();
+}
 function loadAdministrasi(){
   if(!idToken)return;
+  admInitPeriode();
   const pr=periodeDariInput('admPeriod');
   callApi('apiAdministrasiSaya',[pr.bulan,pr.tahun],r=>{
     const a=r.administrasi||{}; const items=a.items||[];adminItems=items;
@@ -1098,7 +1115,7 @@ function loadAdministrasi(){
     callApi('apiTenggatDaftar',[],l=>{const e=document.getElementById('admTenggat');if(e)e.innerHTML=infoHtml(l);},()=>{const e=document.getElementById('admTenggat');if(e)e.innerHTML=infoHtml([]);});
   },e=>{document.getElementById('adminBox').innerHTML='<div class="card panel">'+esc(e.message||String(e))+'</div>';});
 }
-function FORMFN(i,x){return '<div class="formgrid" style="margin-top:14px"><div class="field"><label>Metode</label><select id="admMethod'+i+'" onchange="toggleAdminItem('+i+')"><option value="LINK">Tautan Google Drive</option><option value="UPLOAD">Upload file</option></select></div><div class="field" style="'+(x.periode==='BULANAN'?'':'display:none')+'"><label>Bulan laporan</label><input id="admMonth'+i+'" type="month" value="'+(document.getElementById('admPeriod').value||new Date().getFullYear()+'-'+String(new Date().getMonth()+1).padStart(2,'0'))+'"></div><div class="field"><label>Tahun dokumen</label><input id="admYear'+i+'" type="number" value="'+new Date().getFullYear()+'"></div><div class="field" id="admLinkWrap'+i+'"><label>Link Drive/Docs</label><input id="admLink'+i+'" type="url" placeholder="https://drive.google.com/..."></div><div class="field" id="admFileWrap'+i+'" style="display:none"><label>File PDF/Word/Excel/Gambar (maks. 10 MB)</label><input id="admFile'+i+'" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png"></div></div><button class="btn primary" onclick="kirimAdministrasi('+i+')">Kirim administrasi</button><span class="muted" id="admMsg'+i+'" style="margin-left:8px"></span>';}
+function FORMFN(i,x){return '<div class="formgrid" style="margin-top:14px"><div class="field"><label>Metode</label><select id="admMethod'+i+'" onchange="toggleAdminItem('+i+')"><option value="LINK">Tautan Google Drive</option><option value="UPLOAD">Upload file</option></select></div><div class="field" style="'+(x.periode==='BULANAN'?'':'display:none')+'"><label>Bulan laporan</label><input id="admMonth'+i+'" type="month" value="'+(document.getElementById('admPeriod').value||new Date().getFullYear()+'-'+String(new Date().getMonth()+1).padStart(2,'0'))+'"></div><div class="field"><label>Tahun dokumen</label><input id="admYear'+i+'" type="number" value="'+((document.getElementById('admPeriod').value||'').slice(0,4)||new Date().getFullYear())+'"></div><div class="field" id="admLinkWrap'+i+'"><label>Link Drive/Docs</label><input id="admLink'+i+'" type="url" placeholder="https://drive.google.com/..."></div><div class="field" id="admFileWrap'+i+'" style="display:none"><label>File PDF/Word/Excel/Gambar (maks. 10 MB)</label><input id="admFile'+i+'" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png"></div></div><button class="btn primary" onclick="kirimAdministrasi('+i+')">Kirim administrasi</button><span class="muted" id="admMsg'+i+'" style="margin-left:8px"></span>';}
 function toggleAdminItem(i){const upload=document.getElementById('admMethod'+i).value==='UPLOAD';document.getElementById('admLinkWrap'+i).style.display=upload?'none':'grid';document.getElementById('admFileWrap'+i).style.display=upload?'grid':'none';}
 function kirimAdministrasi(i){
   const item=adminItems[i];if(!item)return;const msg=document.getElementById('admMsg'+i);const tahunDokumen=String(document.getElementById('admYear'+i).value||'').trim();if(!/^\d{4}$/.test(tahunDokumen)){msg.textContent='Tahun dokumen harus 4 digit (contoh: 2026).';return;}msg.textContent='Menyimpan…';
@@ -1243,7 +1260,7 @@ function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 pulihkanSesi();
 
 // Filter bulan belum didukung backend: sembunyikan agar tidak menyesatkan
-['schoolPeriod','admPeriod'].forEach(id=>{const e=document.getElementById(id);const c=e&&e.closest('.card');if(c)c.style.display='none';});
+['schoolPeriod'].forEach(id=>{const e=document.getElementById(id);const c=e&&e.closest('.card');if(c)c.style.display='none';});
 (function(){const e=document.getElementById('monitorPeriod');if(e&&e.parentElement)e.parentElement.style.display='none';})();
 
 tickJam();setInterval(tickJam,30000);
