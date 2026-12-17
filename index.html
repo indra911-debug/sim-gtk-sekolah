@@ -151,6 +151,60 @@ th{background:#f6f8fd;color:#5b6d8a}
 @media(max-width:700px){.tenggat-form{grid-template-columns:1fr}}
 .print-only{display:none}
 @media print{.sidebar,.top,.btn,.mobile,#homeProgress,#homeTenggat{display:none!important}.main{margin:0!important;width:100%!important}.content{padding:0}.card{box-shadow:none}body{background:#fff}.print-only{display:block}details{display:block}.tablewrap{overflow:visible;border:0}}
+
+/* ===== v3: gaya mockup (banner, kartu gradasi, dashboard admin, arsip, PKKS) ===== */
+.hero-banner{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:24px 28px;border-radius:18px;color:#fff;background:linear-gradient(110deg,#0b1b3a 0%,#1546a8 60%,#2a7de1 100%);position:relative;overflow:hidden;margin-bottom:16px}
+.hero-banner:after{content:"🏫";position:absolute;right:230px;bottom:-26px;font-size:130px;opacity:.14;pointer-events:none}
+.pkks-hero:after{content:"🏅"}.hero-banner h1{margin:0 0 4px;font-size:26px;color:#fff}.hero-banner small{display:block;color:#cfe0ff}
+.hero-clock{background:#ffffff1f;border:1px solid #ffffff40;border-radius:14px;padding:12px 18px;text-align:center;position:relative}.hero-clock b{font-size:20px}
+.hero-banner .ringp{background:conic-gradient(#fff calc(var(--p)*1%),#ffffff33 0)}.hero-banner .ringp b{background:#13307a;color:#fff}
+.hero-stats{display:flex;gap:22px;flex-wrap:wrap;position:relative}.hero-stats>div{text-align:center}.hero-stats b{display:block;font-size:26px}
+#page-dashboard>.welcome{display:none}
+#page-dashboard .grid>.stat,#page-kinerja .grid>.stat{color:#fff;border:0}
+#page-dashboard .grid>.stat .value,#page-kinerja .grid>.stat .value,#page-dashboard .grid>.stat .statlabel,#page-kinerja .grid>.stat .statlabel,#page-dashboard .grid>.stat .note{color:#fff}
+#page-dashboard .grid>.stat .ico,#page-kinerja .grid>.stat .ico{background:#ffffff33;color:#fff}
+#page-dashboard .grid>.stat:nth-child(1),#page-kinerja .grid>.stat:nth-child(1){background:linear-gradient(135deg,#2563eb,#1e40af)}
+#page-dashboard .grid>.stat:nth-child(2),#page-kinerja .grid>.stat:nth-child(2){background:linear-gradient(135deg,#10b981,#047857)}
+#page-dashboard .grid>.stat:nth-child(3),#page-kinerja .grid>.stat:nth-child(3){background:linear-gradient(135deg,#8b5cf6,#6d28d9)}
+#page-dashboard .grid>.stat:nth-child(4),#page-kinerja .grid>.stat:nth-child(4){background:linear-gradient(135deg,#f59e0b,#ea580c)}
+.adm-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px;margin-top:16px}.adm-grid h2{margin-bottom:12px}
+.donutwrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.donut{width:140px;height:140px;border-radius:50%;display:grid;place-items:center;flex:none;position:relative}
+.donut b{width:96px;height:96px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:26px;text-align:center;line-height:1}.donut small{display:block;font-size:11px;color:#5b6d8a}
+.legend>div{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:13px}.legend i{width:10px;height:10px;border-radius:50%}.legend b{margin-left:auto}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tile{border:0;border-radius:14px;padding:14px 6px;display:flex;flex-direction:column;gap:6px;align-items:center;font:600 12px/1.2 inherit;cursor:pointer;background:#eaf1ff;color:#0b1b3a}
+.tile span{font-size:22px}.tile:nth-child(2){background:#efe8ff}.tile:nth-child(3){background:#e1f7ec}.tile:nth-child(4){background:#fff1dc}.tile:nth-child(5){background:#e3efff}.tile:nth-child(6){background:#ffe6e6}
+.aktv{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid #eef2f8}.aktv>div{flex:1;display:flex;flex-direction:column;min-width:0}.aktv .ikon{width:38px;height:38px;border-radius:10px;background:#eaf1ff;display:grid;place-items:center;font-size:18px}
+.pill.ok{background:#dcf7e8;color:#16a34a}
+#page-arsip.active{display:grid;grid-template-columns:290px 1fr;gap:16px;align-items:start}
+#page-arsip>.welcome,#page-arsip>#arsipHero{grid-column:1/-1}
+.doclist{padding:14px!important;display:block!important}.doclist h2{margin:0 0 10px}
+.docitem{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;margin-bottom:4px;border:0;border-radius:12px;background:transparent;cursor:pointer;text-align:left;color:inherit;font:inherit}
+.docitem:hover{background:#f1f5fc}.docitem.on{background:#2563eb;color:#fff}
+.docitem .dnm{flex:1;min-width:0;font-size:13px}.docitem b{font-size:12px;background:#eaf1ff;color:#1d4ed8;border-radius:20px;padding:2px 9px}.docitem.on b{background:#ffffff33;color:#fff}
+.dik{width:32px;height:32px;border-radius:9px;background:#eef3ff;display:grid;place-items:center;font-size:17px}.docitem.on .dik{background:#ffffff2e}
+.docitem:nth-child(3n+2) .dik{background:#e1f7ec}.docitem:nth-child(3n+3) .dik{background:#fff1dc}
+.pkks-tabs .btn{border-radius:999px}.pkks-room-list>*{border-radius:14px}
+@media(max-width:1000px){.adm-grid{grid-template-columns:1fr}.adm-grid>.card[style]{grid-column:auto!important}#page-arsip.active{display:block}.hero-banner:after{right:20px}}
+#page-kinerja .grid{margin-bottom:16px}
+
+/* ===== profil v3 ===== */
+#profileBox{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+.prof-hero{margin:0 0 16px!important;border-radius:18px!important;padding:24px 26px!important;gap:22px;align-items:center}
+.prof-main{flex:1;min-width:230px}.prof-main h2{margin:0;font-size:26px;color:#fff}.vbadge{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#22c55e;font-size:14px;vertical-align:middle}
+.prof-sub{color:#dbe7ff;margin:2px 0 10px}.prof-loc{color:#cfe0ff;font-size:13px;margin-top:10px;line-height:1.6}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;background:#e6eeff;color:#1d4ed8}
+.chip.purple{background:#ece4ff;color:#6d28d9}.chip.gold{background:#fff1c9;color:#a16207}.chip.green{background:#dcf7e8;color:#15803d}.chip.blue{background:#dbe8ff;color:#1d4ed8}
+.prof-actions{display:grid;gap:8px;min-width:210px}.prof-actions>b{color:#fff}.prof-actions .btn{width:100%;justify-content:center;text-align:center;margin:0}.foto-btn{cursor:pointer;display:block}
+.prof-hero .prof-av{border-color:#ffffff88}
+.ptabs{display:flex;gap:4px;flex-wrap:wrap;background:#fff;border:1px solid #e6ebf4;border-radius:14px;padding:6px;margin-bottom:16px}
+.ptab{flex:1;border:0;background:transparent;padding:10px 8px;border-radius:10px;font:600 14px inherit;cursor:pointer;color:#5b6d8a;white-space:nowrap}.ptab.on{background:#2563eb;color:#fff}
+.prof-body{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:start}.prof-side{display:grid;gap:16px}.prof-body h2{margin:0 0 12px}
+.kvrow{display:grid;grid-template-columns:170px 14px 1fr;gap:6px;padding:10px 0;border-bottom:1px solid #eef2f8;font-size:14px;align-items:center}.kvrow>span{color:#5b6d8a}.kvrow:last-child{border:0}.kvrow b{font-weight:600;word-break:break-word}
+.cek{padding:6px 0;color:#15803d;font-weight:600}.mk b{display:block;font-size:20px}
+.idcard{display:flex;gap:16px;align-items:center;margin-bottom:16px;border:2px dashed #2563eb55}.idc-av{width:84px;height:84px;border-radius:50%;overflow:hidden;background:#eaf1ff;display:grid;place-items:center;font-size:36px}.idc-av img{width:100%;height:100%;object-fit:cover}
+@media(max-width:1000px){.prof-body{grid-template-columns:1fr}.kvrow{grid-template-columns:120px 10px 1fr}.prof-actions{min-width:0;width:100%}}
+@media print{.prof-actions,.ptabs,.prof-side{display:none!important}.prof-body{display:block}.ppane{display:block!important;margin-bottom:12px}.hero-banner,.prof-hero{background:#fff!important;color:#000!important;border:1px solid #ccc}.prof-main h2,.prof-sub,.prof-loc{color:#000!important}}
+.prof-hero .foto-btn,.prof-hero .foto-btn *{color:#0b1b3a!important}
 </style></head>
 <body>
 <div id="loginView" class="login"><div class="loginbox"><div class="logo">🎓</div><h1>SIM GTK SEKOLAH</h1><b>SMA Negeri 2 Karang Intan</b><p>Masuk menggunakan akun Google yang telah didaftarkan oleh administrator sekolah.</p><div id="googleButton" style="display:flex;justify-content:center;margin-top:22px"></div><div id="loginError" class="err"></div><div class="notice">Akun Gmail pribadi dan Google Workspace sekolah dapat digunakan setelah didaftarkan pada sistem.</div></div></div>
@@ -164,9 +218,9 @@ th{background:#f6f8fd;color:#5b6d8a}
 <button id="accountNav" data-page="akun">♧ &nbsp; Manajemen Akun</button>
 <button id="schoolNav" data-page="sekolah" style="display:none">▤ &nbsp; Dashboard Sekolah</button><button data-page="kinerja">★ &nbsp; PKKS & Kinerja KS</button></nav><div class="sidefoot">SIM GTK • Akses berbasis peran<br><span id="sideUser"></span></div></aside>
 <main class="main"><header class="top"><div><button class="mobile" id="mobile">☰</button> <span class="muted">SIM GTK / <b id="crumb">Dashboard</b></span></div><div><span class="online" id="whoRole"></span><button class="btn light" onclick="logout()">Keluar</button></div></header><div class="content">
-<section class="page active" id="page-dashboard"><div class="welcome"><div><h1>Selamat datang 👋</h1><div class="muted">Pusat pengelolaan dokumen guru dan tenaga kependidikan.</div></div><div class="muted" id="whoEmail"></div></div><div class="grid"><div class="card stat"><div><div class="statlabel">Total GTK</div><div class="value" id="totalGtk">—</div><div class="note">Data GTK terdaftar</div></div><div class="ico">♙</div></div><div class="card stat"><div><div class="statlabel">Folder GTK</div><div class="value" id="totalFolder">—</div><div class="note">Folder individu</div></div><div class="ico">▣</div></div><div class="card stat"><div><div class="statlabel">Dokumen tercatat</div><div class="value" id="totalDokumen">—</div><div class="note">Sesuai hak akses</div></div><div class="ico">▤</div></div><div class="card stat"><div><div class="statlabel">Status</div><div class="value" id="statusDatabase" style="font-size:19px;color:#15966a">Siap</div><div class="note">Akun terverifikasi</div></div><div class="ico">✓</div></div></div><div id="homeTenggat"></div><div id="homeProgress"></div><div class="section"><h2>Akses cepat</h2></div><div class="quickgrid"><button class="quick" data-go="arsip"><span class="quickicon">▤</span><span><b>Arsip digital</b><small>Lihat dokumen sesuai hak akses</small></span></button></div><div class="notice">Link Drive tetap berada di akun pemiliknya. File yang diunggah melalui portal disimpan pada Drive sekolah.</div></section>
+<section class="page active" id="page-dashboard"><div class="hero-banner"><div><h1>SMA Negeri 2 Karang Intan</h1><small>📍 Kab. Banjar, Kalimantan Selatan</small><small>🎓 SIM GTK – Sistem Informasi Manajemen GTK</small></div><div class="hero-clock"><div id="hdTgl">—</div><b id="hdJam">—</b></div></div><div class="welcome"><div><h1>Selamat datang 👋</h1><div class="muted">Pusat pengelolaan dokumen guru dan tenaga kependidikan.</div></div><div class="muted" id="whoEmail"></div></div><div class="grid"><div class="card stat"><div><div class="statlabel">Total GTK</div><div class="value" id="totalGtk">—</div><div class="note">Data GTK terdaftar</div></div><div class="ico">♙</div></div><div class="card stat"><div><div class="statlabel">Folder GTK</div><div class="value" id="totalFolder">—</div><div class="note">Folder individu</div></div><div class="ico">▣</div></div><div class="card stat"><div><div class="statlabel">Dokumen tercatat</div><div class="value" id="totalDokumen">—</div><div class="note">Sesuai hak akses</div></div><div class="ico">▤</div></div><div class="card stat"><div><div class="statlabel">Kelengkapan administrasi</div><div class="value" id="statKelengkapan">—</div><div class="note">Berkas wajib terpenuhi</div></div><div class="ico">✓</div><span id="statusDatabase" style="display:none">Siap</span></div></div><div id="homeAdmin"></div><div id="homeTenggat"></div><div id="homeProgress"></div><div class="section"><h2>Akses cepat</h2></div><div class="quickgrid"><button class="quick" data-go="arsip"><span class="quickicon">▤</span><span><b>Arsip digital</b><small>Lihat dokumen sesuai hak akses</small></span></button></div><div class="notice">Link Drive tetap berada di akun pemiliknya. File yang diunggah melalui portal disimpan pada Drive sekolah.</div></section>
 
-<section class="page" id="page-arsip"><div class="welcome"><div><h1>Arsip Digital</h1><div class="muted">Arsip terpusat untuk pencarian; file tetap tersimpan pada folder GTK pemiliknya sesuai hak akses.</div></div><button class="btn light" onclick="loadDocs()">↻ Muat ulang</button></div><div id="docGroups" class="docgroups"></div><div class="card panel"><div class="tablewrap"><table><thead><tr><th>Nama GTK</th><th>Kategori</th><th>Dokumen</th><th>Metode</th><th>Tanggal</th><th>Akses</th></tr></thead><tbody id="docRows"><tr><td colspan="6" class="empty">Memuat arsip…</td></tr></tbody></table></div></div></section>
+<section class="page" id="page-arsip"><div class="welcome"><div><h1>Arsip Digital</h1><div class="muted">Arsip terpusat untuk pencarian; file tetap tersimpan pada folder GTK pemiliknya sesuai hak akses.</div></div><button class="btn light" onclick="loadDocs()">↻ Muat ulang</button></div><div id="arsipHero"></div><div id="docGroups" class="docgroups"></div><div class="card panel"><div class="tablewrap"><table><thead><tr><th>Nama GTK</th><th>Kategori</th><th>Dokumen</th><th>Metode</th><th>Tanggal</th><th>Akses</th></tr></thead><tbody id="docRows"><tr><td colspan="6" class="empty">Memuat arsip…</td></tr></tbody></table></div></div></section>
 <section class="page" id="page-gtk"><div class="welcome"><div><h1>Data GTK</h1><div class="muted">Direktori profil guru dan tenaga kependidikan sekolah.</div></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="pill" id="gtkCount">Memuat…</span><button class="btn primary" id="addGtkBtn" style="display:none" onclick="formTambahGtk()">＋ Tambah GTK</button></div></div><div class="gtk-tools"><input id="gtkSearch" type="search" placeholder="Cari nama, ID, NIP, atau mapel…" oninput="renderGtkCards()"><select id="gtkFilter" onchange="renderGtkCards()"><option value="">Semua kategori</option><option value="GURU">Guru</option><option value="TENDIK">Tendik</option><option value="KEPALA">Kepala Sekolah</option></select></div><div id="gtkCards" class="gtk-cards"><div class="card panel">Memuat data GTK…</div></div><div id="gtkDetail" style="display:none"></div><div id="gtkAddPanel" class="card panel" style="display:none;margin-top:16px"></div></section>
 <section class="page" id="page-akun"><div class="welcome"><div><h1>Manajemen Akun</h1><div class="muted">Daftarkan email Google, hubungkan ke GTK, dan tetapkan hak akses.</div></div></div><div class="card panel"><div class="formgrid"><div class="field"><label>Email Google</label><input id="accountEmail" type="email" placeholder="guru@gmail.com"></div><div class="field"><label>Nama pengguna</label><input id="accountName" placeholder="Nama lengkap"></div><div class="field"><label>Peran</label><select id="accountRole"><option value="GURU">Guru</option><option value="TENDIK">Tendik</option><option value="KEPALA_SEKOLAH">Kepala Sekolah</option><option value="WAKAKURIKULUM">Wakakur</option><option value="WAKASIS">Wakasis</option><option value="WAKASARPRAS">Wakasarpras</option><option value="WAKAHUMAS">Wakahumas</option><option value="ADMIN">Admin</option></select></div><div class="field"><label>ID GTK (wajib untuk semua peran selain Admin)</label><input id="accountGtk" placeholder="ID GTK sesuai database"></div></div><button class="btn primary" onclick="saveAccount()">Simpan akun</button><span id="accountMessage" class="muted"></span></div></section>
 <section class="page" id="page-profil"><div class="welcome"><div><h1>Profil Saya</h1><div class="muted">Informasi GTK yang diambil dari database sekolah.</div></div></div><div class="card panel" id="profileBox">Memuat profil…</div></section>
@@ -176,10 +230,10 @@ th{background:#f6f8fd;color:#5b6d8a}
 
 <section class="page" id="page-kinerja">
  <div class="welcome"><div><h1>PKKS & Kinerja Kepala Sekolah</h1><div class="muted">Pusat pengumpulan bukti PKKS sekolah.</div></div><button class="btn light" onclick="loadKinerja()">↻ Muat ulang</button></div>
- <div class="grid" id="pkksStats">
+ <div class="hero-banner pkks-hero"><div><h1>Penilaian Kinerja Kepala Sekolah</h1><small>PKKS: evaluasi kepemimpinan, manajerial, kewirausahaan, dan supervisi untuk peningkatan mutu sekolah.</small></div><div id="pkksRing"></div></div><div class="grid" id="pkksStats">
   <div class="card stat"><div><div class="statlabel">Manajerial</div><div class="value" id="pkksManajerial">0/70</div></div></div>
   <div class="card stat"><div><div class="statlabel">Kewirausahaan</div><div class="value" id="pkksWirausaha">0/19</div></div></div>
-  <div class="card stat"><div><div class="statlabel">Supervisi</div><div class="value" id="pkksSupervisi">0/14</div></div></div>
+  <div class="card stat"><div><div class="statlabel">Supervisi</div><div class="value" id="pkksSupervisi">0/14</div></div></div><div class="card stat"><div><div class="statlabel">Total bukti</div><div class="value" id="pkksTotal">0 / 103</div></div></div>
  </div>
  <div class="card panel">
   <h2>PKKS — Rumah Bersama</h2>
@@ -503,11 +557,11 @@ function tambahTenggat(){
 }
 function hapusTenggat(id){if(confirm('Hapus tenggat ini?'))callApi('apiTenggatHapus',[id],()=>renderTenggat());}
 function renderHome(){
-  renderTenggat();
+  renderTenggat();renderAdminHome();
   const box=document.getElementById('homeProgress'); if(!box||!idToken||!currentUser)return;
   if(currentUser.peran==='ADMIN'){box.innerHTML='';return;}
   callApi('apiAdministrasiSaya',[],r=>{
-    const a=r.administrasi||{}, items=a.items||[]; homeCache=items;
+    const a=r.administrasi||{}, items=a.items||[]; homeCache=items;setKelengkapan(a.persentase);
     if(!items.length){box.innerHTML='';return;}
     const wajib=items.filter(x=>x.wajib), grp={};
     wajib.forEach(x=>{(grp[x.kategori]=grp[x.kategori]||[]).push(x);});
@@ -518,25 +572,50 @@ function renderHome(){
       '<div class="card panel"><h2>Yang masih kurang</h2>'+(kurang.length?kurang.slice(0,6).map(x=>'<div class="kurang"><div><span>'+esc(x.namaDokumen)+'</span><small class="muted">'+esc(x.kategori)+'</small></div><button class="btn primary kecil" onclick="fokusAdm('+x.i+')">Kirim</button></div>').join('')+(kurang.length>6?'<div class="muted" style="margin-top:8px">+'+(kurang.length-6)+' lainnya</div>':''):'<div class="muted">Semua berkas wajib sudah terpenuhi. 🎉</div>')+'</div></div>';
   },()=>{box.innerHTML='';});
 }
+function ikonDokumen(n){n=String(n||'').toLowerCase();const m=[['capaian','📖'],['alur','🧭'],['tujuan','🎯'],['alokasi','⏱️'],['tahunan','🗓️'],['semester','📅'],['modul','📘'],['jurnal','📓'],['kktp','✅'],['nilai','📊'],['penilaian','📊'],['kalender','🗓️'],['jadwal','🕒'],['pkks','⭐'],['laporan','📈'],['sk','📜']];for(const x of m)if(n.indexOf(x[0])>=0)return x[1];return '📁';}
 function renderGroups(a){
-  const box=document.getElementById('docGroups'); if(!box)return;
-  const g={},pk={};
-  (a||[]).forEach(d=>{g[d.kategori]=(g[d.kategori]||0)+1;});
-  (homeCache||[]).filter(x=>x.wajib).forEach(x=>{const o=pk[x.kategori]=pk[x.kategori]||{t:0,d:0};o.t++;if(x.terpenuhi)o.d++;});
-  const ks=Object.keys(Object.assign({},g,pk));
-  box.innerHTML=ks.length?ks.map(k=>{const o=pk[k];return '<button class="card docgroup'+(katAktif===k?' on':'')+'" data-k="'+esc(k)+'" onclick="filterArsip(this.dataset.k)">'+(o?ringHtml(Math.round(o.d/o.t*100),64):'<div class="ringp cnt" style="--p:0;--s:64px"><b>'+(g[k]||0)+'</b></div>')+'<span><b>'+esc(k)+'</b><small class="muted">'+(g[k]||0)+' dokumen'+(o?' • '+o.d+'/'+o.t+' wajib':'')+'</small></span></button>';}).join(''):'';
+  const box=document.getElementById('docGroups'),hero=document.getElementById('arsipHero'); if(!box)return;
+  a=a||[]; const g={},gt={};
+  a.forEach(d=>{g[d.namaDokumen]=(g[d.namaDokumen]||0)+1;gt[d.namaGtk]=1;});
+  const ks=Object.keys(g).sort();
+  let persen='';
+  if(homeCache&&homeCache.length){const w=homeCache.filter(x=>x.wajib);if(w.length)persen=ringHtml(Math.round(w.filter(x=>x.terpenuhi).length/w.length*100),84);}
+  if(hero)hero.innerHTML='<div class="hero-banner"><div><h1>Arsip Digital GTK</h1><small>Kelola, cari, dan akses seluruh dokumen administrasi GTK secara aman, rapi, dan terstruktur.</small></div><div class="hero-stats"><div><b>'+a.length+'</b><small>Total dokumen</small></div><div><b>'+ks.length+'</b><small>Jenis dokumen</small></div><div><b>'+Object.keys(gt).length+'</b><small>GTK</small></div>'+(persen?'<div>'+persen+'<small>Kelengkapan</small></div>':'')+'</div></div>';
+  box.className='card panel doclist';
+  box.innerHTML='<h2>Kategori dokumen</h2><button class="docitem'+(katAktif===''?' on':'')+'" data-k="" onclick="filterArsip(\'\')"><span class="dik">🗂️</span><span class="dnm">Semua dokumen</span><b>'+a.length+'</b></button>'+ks.map(k=>'<button class="docitem'+(katAktif===k?' on':'')+'" data-k="'+esc(k)+'" onclick="filterArsip(this.dataset.k)"><span class="dik">'+ikonDokumen(k)+'</span><span class="dnm">'+esc(k)+'</span><b>'+g[k]+'</b></button>').join('');
 }
 function filterArsip(k){
-  katAktif=katAktif===k?'':k;
-  document.querySelectorAll('#docRows tr[data-kat]').forEach(tr=>{tr.style.display=(!katAktif||tr.dataset.kat===katAktif)?'':'none';});
-  document.querySelectorAll('#docGroups .docgroup').forEach(b=>b.classList.toggle('on',b.dataset.k===katAktif));
+  katAktif=(k===''||katAktif===k)?'':k;
+  document.querySelectorAll('#docRows tr[data-nama]').forEach(tr=>{tr.style.display=(!katAktif||tr.dataset.nama===katAktif)?'':'none';});
+  document.querySelectorAll('#docGroups .docitem').forEach(b=>b.classList.toggle('on',b.dataset.k===katAktif));
+}
+function setKelengkapan(p){const e=document.getElementById('statKelengkapan');if(e)e.textContent=(p===null||p===undefined)?'—':p+'%';}
+function tickJam(){const n=new Date(),o={timeZone:'Asia/Makassar'};const t=document.getElementById('hdTgl'),j=document.getElementById('hdJam');if(t)t.textContent=n.toLocaleDateString('id-ID',Object.assign({weekday:'long',day:'numeric',month:'long',year:'numeric'},o));if(j)j.textContent=n.toLocaleTimeString('id-ID',Object.assign({hour:'2-digit',minute:'2-digit'},o)).replace('.',':')+' WITA';}
+function renderAdminHome(){
+  const box=document.getElementById('homeAdmin'); if(!box||!idToken||!currentUser)return;
+  if(['ADMIN','KEPALA_SEKOLAH'].indexOf(currentUser.peran)<0){box.innerHTML='';return;}
+  callApi('apiDashboardSekolah',[],r=>{
+    setKelengkapan(r.persentase);
+    const gl=r.daftarGtk||[];let L=0,S=0,B=0;
+    gl.forEach(x=>{const p=x.persentase;if(p!==null&&p!==undefined&&p>=100)L++;else if(p!==null&&p!==undefined&&p>=50)S++;else B++;});
+    const tot=gl.length||1,pl=L/tot*100,ps=S/tot*100;
+    const donut='conic-gradient(#16a34a 0 '+pl+'%,#2563eb '+pl+'% '+(pl+ps)+'%,#f59e0b '+(pl+ps)+'% 100%)';
+    const bidang=Object.entries(r.bidang||{}).map(([k,v])=>{const p=v.persentase;return '<div class="catrow"><div class="top2"><span>'+esc(k)+'</span><b>'+((p===null||p===undefined)?'Belum dikonfigurasi':p+'%')+'</b></div><div class="bar"><i style="width:'+(p||0)+'%"></i></div></div>';}).join('');
+    const tiles=[['gtk','👥','Data GTK'],['akun','🛡️','Kelola Akun'],['sekolah','📊','Dashboard Sekolah'],['arsip','📁','Arsip Digital'],['kinerja','⭐','PKKS'],['sekolah','🖨️','Cetak Rekap']].map(t=>'<button class="tile" onclick="showPage(\''+t[0]+'\')"><span>'+t[1]+'</span>'+t[2]+'</button>').join('');
+    box.innerHTML='<div class="adm-grid"><div class="card panel"><h2>Progress administrasi per bidang</h2>'+(bidang||'<div class="muted">Belum ada data.</div>')+'</div>'+
+      '<div class="card panel"><h2>Status kelengkapan GTK</h2><div class="donutwrap"><div class="donut" style="background:'+donut+'"><b>'+gl.length+'<small>GTK</small></b></div><div class="legend"><div><i style="background:#16a34a"></i>Lengkap <b>'+L+'</b></div><div><i style="background:#2563eb"></i>Sebagian <b>'+S+'</b></div><div><i style="background:#f59e0b"></i>Belum lengkap <b>'+B+'</b></div></div></div></div>'+
+      '<div class="card panel"><h2>Aksi cepat</h2><div class="tiles">'+tiles+'</div></div></div>'+
+      '<div class="adm-grid"><div class="card panel" style="grid-column:span 2"><h2>Aktivitas terbaru</h2><div id="admAktivitas" class="muted">Memuat…</div></div>'+
+      '<div class="card panel"><h2>Informasi sistem</h2><div class="kurang"><div><span>Server &amp; integrasi</span></div><span class="pill ok">Normal</span></div><div class="kurang"><div><span>GTK terdaftar</span></div><b>'+r.totalGtk+'</b></div><div class="kurang"><div><span>Pembaruan terakhir</span></div><small class="muted">'+new Date().toLocaleString("id-ID",{timeZone:"Asia/Makassar",dateStyle:"medium",timeStyle:"short"})+'</small></div></div></div>';
+    callApi('apiDaftarDokumen',[],a=>{const el=document.getElementById('admAktivitas');if(!el)return;const l=(a||[]).slice(-4).reverse();el.innerHTML=l.length?l.map(d=>'<div class="aktv"><span class="ikon">'+ikonDokumen(d.namaDokumen)+'</span><div><b>'+esc(d.namaDokumen)+' diunggah</b><small class="muted">oleh '+esc(d.namaGtk)+'</small></div><span class="pill">'+esc(String(d.tanggal||'').slice(0,10))+'</span></div>').join(''):'Belum ada aktivitas.';},()=>{});
+  },()=>{box.innerHTML='';});
 }
 function loadDocs(){
   if(!idToken)return;
   callApi('apiDaftarDokumen',[],a=>{
     const rows=document.getElementById('docRows');
     const isAdmin=currentUser&&currentUser.peran==='ADMIN';
-    rows.innerHTML=a&&a.length?a.map(d=>'<tr data-kat="'+esc(d.kategori)+'"><td>'+esc(d.namaGtk)+'</td><td>'+esc(d.kategori)+'</td><td>'+esc(d.namaDokumen)+'</td><td>'+esc(d.metode)+'</td><td>'+esc(d.tanggal)+'</td><td><a href="'+esc(d.url)+'" target="_blank" rel="noopener noreferrer">Buka dokumen ↗</a>'+(isAdmin?'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:7px"><button class="btn light" onclick="gantiLinkDokumen(\''+esc(d.id)+'\',\''+esc(d.url)+'\')">Ganti link</button><button class="btn danger" onclick="hapusDokumen(\''+esc(d.id)+'\')">Hapus catatan</button></div>':'')+'</td></tr>').join(''):'<tr><td colspan="6" class="empty">Belum ada dokumen tercatat.</td></tr>';
+    rows.innerHTML=a&&a.length?a.map(d=>'<tr data-kat="'+esc(d.kategori)+'" data-nama="'+esc(d.namaDokumen)+'"><td>'+esc(d.namaGtk)+'</td><td>'+esc(d.kategori)+'</td><td>'+esc(d.namaDokumen)+'</td><td>'+esc(d.metode)+'</td><td>'+esc(d.tanggal)+'</td><td><a href="'+esc(d.url)+'" target="_blank" rel="noopener noreferrer">Buka dokumen ↗</a>'+(isAdmin?'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:7px"><button class="btn light" onclick="gantiLinkDokumen(\''+esc(d.id)+'\',\''+esc(d.url)+'\')">Ganti link</button><button class="btn danger" onclick="hapusDokumen(\''+esc(d.id)+'\')">Hapus catatan</button></div>':'')+'</td></tr>').join(''):'<tr><td colspan="6" class="empty">Belum ada dokumen tercatat.</td></tr>';
     renderGroups(a);katAktif='';
     if(!homeCache&&!isAdmin&&currentUser)rpc('apiAdministrasiSaya',[]).then(r=>{homeCache=((r||{}).administrasi||{}).items||[];renderGroups(a);}).catch(()=>{});
   },e=>{document.getElementById('docRows').innerHTML='<tr><td colspan="6" class="empty">'+esc(e.message||e)+'</td></tr>';});
@@ -557,46 +636,56 @@ function saveAccount(){
   callApi('apiAdminSimpanAkun',[p],r=>m.textContent=r.message,e=>m.textContent=e.message||String(e));
 }
 function renderPercent(v){return v===null||v===undefined?'Belum dikonfigurasi':Number(v)+'%';}
+function parseTgl(s){s=String(s||'');let m=s.match(/(\d{4})-(\d{2})-(\d{2})/);if(m)return new Date(+m[1],m[2]-1,+m[3]);m=s.match(/(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/);return m?new Date(+m[3],m[2]-1,+m[1]):null;}
+function masaKerja(s){const d=parseTgl(s);if(!d)return null;const n=new Date();let m=(n.getFullYear()-d.getFullYear())*12+n.getMonth()-d.getMonth();if(n.getDate()<d.getDate())m--;return m<0?null:{y:Math.floor(m/12),m:m%12,d:d};}
+function profTab(k){document.querySelectorAll('#profileBox .ptab').forEach(b=>b.classList.toggle('on',b.dataset.t===k));document.querySelectorAll('#profileBox .ppane').forEach(x=>{x.style.display=x.dataset.t===k?'':'none';});}
+function salinId(v,b){try{navigator.clipboard.writeText(v);if(b){b.textContent='✓';setTimeout(()=>{b.textContent='📋';},1200);}}catch(e){}}
+function tampilKartu(){const k=document.getElementById('kartuGtk');if(k)k.style.display=k.style.display==='none'?'':'none';}
+function isiProfAdm(items){const el=document.getElementById('profAdm');if(!el)return;const w=(items||[]).filter(x=>x.wajib),g={};w.forEach(x=>{(g[x.kategori]=g[x.kategori]||[]).push(x);});const ks=Object.keys(g);el.innerHTML=ks.length?ks.map(k=>{const l=g[k],d=l.filter(x=>x.terpenuhi).length,p=Math.round(d/l.length*100);return '<div class="catrow"><div class="top2"><span>'+esc(k)+'</span><b>'+p+'%</b></div><div class="bar"><i style="width:'+p+'%"></i></div></div>';}).join(''):'<div class="muted">Belum ada kewajiban administrasi.</div>';}
 function loadProfile(){
   if(!idToken)return;
   callApi('apiProfilSaya',[],r=>{
-    const p=r.profil||{}; const a=r.akun||{}; const t=r.tambahan||{};
-    const labels={
-      NUPTK:'NUPTK',TEMPAT_LAHIR:'Tempat Lahir',TANGGAL_LAHIR:'Tanggal Lahir',
-      JENIS_KELAMIN:'Jenis Kelamin',AGAMA:'Agama',ALAMAT:'Alamat Jalan',
-      RT:'RT',RW:'RW',DUSUN:'Nama Dusun',DESA_KELURAHAN:'Desa/Kelurahan',
-      KECAMATAN:'Kecamatan',KODE_POS:'Kode Pos',NO_HP:'Nomor HP',
-      EMAIL_DATA:'Email pada Data GTK',TMT_PENGANGKATAN:'TMT Pengangkatan',
-      PANGKAT_GOLONGAN:'Pangkat/Golongan',PENDIDIKAN_TERAKHIR:'Pendidikan Terakhir',
-      JURUSAN_PENDIDIKAN:'Jurusan Pendidikan',STATUS_SERTIFIKASI:'Status Sertifikasi',
-      NOMOR_SERTIFIKAT_PENDIDIK:'Nomor Sertifikat Pendidik',TAHUN_AKTIF:'Tahun Aktif'
-    };
-    const fields=[
-      ['Nama Lengkap',p.nama||a.nama],['NIP',p.nip],['NUPTK',t.NUPTK],
-      ['ID GTK',p.id||a.idGtk],['Email Login',p.email||a.email],
-      ['Kategori GTK',p.kategori],['Jenis PTK',p.jenisPtk],
-      ['Status Kepegawaian',p.statusKepegawaian],['Jabatan',p.jabatan],
-      ['Mata Pelajaran',p.mataPelajaran],
-      ['Tugas Tambahan',(p.tugasTambahan||[]).join(', ')||'-']
-    ];
-    Object.keys(labels).forEach(k=>fields.push([labels[k],t[k]]));
-    const terisi=fields.filter(x=>x[1]&&String(x[1]).trim()&&String(x[1]).trim()!=='-').length;
-    const pctProfil=Math.round(terisi/fields.length*100);
+    const p=r.profil||{}, a=r.akun||{}, t=r.tambahan||{};
+    const nama=p.nama||a.nama||'Profil GTK', idg=p.id||a.idGtk||'';
+    const tugas=(p.tugasTambahan||[]).filter(Boolean);
+    const kv=(l,v)=>'<div class="kvrow"><span>'+esc(l)+'</span><i>:</i><b>'+esc(v||'-')+'</b></div>';
+    const lahir=[t.TEMPAT_LAHIR,t.TANGGAL_LAHIR].filter(Boolean).join(', ');
+    const alamat=[t.ALAMAT,(t.RT||t.RW)?'RT '+(t.RT||'-')+'/RW '+(t.RW||'-'):'',t.DUSUN,t.DESA_KELURAHAN,t.KECAMATAN,t.KODE_POS].filter(Boolean).join(', ');
+    const semua=[nama,p.nip,t.NUPTK,idg,p.email||a.email,p.kategori,p.jenisPtk,p.statusKepegawaian,p.jabatan,p.mataPelajaran,tugas.join(', '),t.TEMPAT_LAHIR,t.TANGGAL_LAHIR,t.JENIS_KELAMIN,t.AGAMA,t.ALAMAT,t.NO_HP,t.TMT_PENGANGKATAN,t.PANGKAT_GOLONGAN,t.PENDIDIKAN_TERAKHIR,t.STATUS_SERTIFIKASI];
+    const pct=Math.round(semua.filter(x=>x&&String(x).trim()&&String(x).trim()!=='-').length/semua.length*100);
     const foto=r.fotoDataUrl||'';
+    const mk=masaKerja(t.TMT_PENGANGKATAN);
+    const chip=(x,c)=>x?'<span class="chip '+c+'">'+esc(x)+'</span>':'';
+    const idRow='<div class="kvrow"><span>ID GTK</span><i>:</i><b><span class="chip blue">'+esc(idg||'-')+'</span> <button class="btn light kecil" onclick="salinId(\''+esc(idg)+'\',this)">📋</button></b></div>';
+    const tiles=[['administrasi','📝','Administrasi Saya'],['arsip','📁','Arsip Digital'],['kinerja','📊','PKKS & Kinerja']].map(x=>'<button class="tile" onclick="showPage(\''+x[0]+'\')"><span>'+x[1]+'</span>'+x[2]+'</button>').join('');
     document.getElementById('profileBox').innerHTML=
-      '<div class="prof-hero">'+
-        '<div class="prof-av">'+
-          (foto?'<img src="'+foto+'" alt="Foto profil" style="width:100%;height:100%;object-fit:cover">':'<span style="font-size:42px">👤</span>')+
-        '</div><div><h2 style="font-size:19px">'+esc(p.nama||a.nama||'Profil GTK')+'</h2>'+
-        '<div class="muted">'+esc(p.mataPelajaran||p.jabatan||'Data GTK Sekolah')+'</div>'+
-        '<div class="field" style="margin:10px 0 0"><label>Unggah foto profil (JPG/PNG, maksimal 1 MB)</label>'+
-        '<input id="fotoProfilFile" type="file" accept="image/jpeg,image/png">'+
-        '<button class="btn primary" onclick="simpanFotoProfil()">Simpan foto</button>'+
-        '<span id="fotoMessage" class="muted"></span></div></div><div class="prof-pct">'+ringHtml(pctProfil,96)+'<small>Kelengkapan data</small></div></div>'+
-      '<h2 style="margin:8px 0 14px">Data Lengkap GTK</h2>'+
-      '<div class="gtk-detail-grid">'+fields.map(x=>
-        '<div class="gtk-detail-item"><small>'+esc(x[0])+'</small><b>'+esc(x[1]||'-')+'</b></div>'
-      ).join('')+'</div>';
+    '<div class="prof-hero"><div class="prof-av">'+(foto?'<img src="'+foto+'" alt="Foto profil" style="width:100%;height:100%;object-fit:cover">':'<span style="font-size:46px">👤</span>')+'</div>'+
+      '<div class="prof-main"><h2>'+esc(nama)+' <span class="vbadge">✓</span></h2><div class="prof-sub">'+esc((p.jabatan||p.jenisPtk||'GTK')+(p.mataPelajaran?' – '+p.mataPelajaran:''))+'</div>'+
+      '<div class="chips">'+chip(p.statusKepegawaian,'blue')+chip(p.kategori||p.jenisPtk,'purple')+chip(tugas[0],'gold')+'</div>'+
+      '<div class="prof-loc">🏫 SMA Negeri 2 Karang Intan<br>📍 Kab. Banjar, Kalimantan Selatan</div></div>'+
+      '<div class="prof-pct">'+ringHtml(pct,104)+'<small>Kelengkapan profil</small></div>'+
+      '<div class="prof-actions"><b>Aksi cepat</b><label class="btn light foto-btn">📷 Ganti foto<input id="fotoProfilFile" type="file" accept="image/jpeg,image/png" onchange="document.getElementById(\'fotoSimpan\').style.display=\'\'" hidden></label>'+
+      '<button id="fotoSimpan" class="btn primary" style="display:none" onclick="simpanFotoProfil()">Simpan foto</button><span id="fotoMessage" class="muted"></span>'+
+      '<button class="btn light" onclick="window.print()">⬇ Unduh biodata (PDF)</button><button class="btn light" onclick="tampilKartu()">🪪 Kartu GTK digital</button></div></div>'+
+    '<div id="kartuGtk" class="card panel idcard" style="display:none"><div class="idc-av">'+(foto?'<img src="'+foto+'" alt="">':'👤')+'</div><div><b>'+esc(nama)+'</b><div class="muted">'+esc(p.jabatan||p.jenisPtk||'GTK')+'</div><div class="muted">NIP: '+esc(p.nip||'-')+'</div><div class="muted">ID GTK: '+esc(idg||'-')+'</div><small class="muted">SMA Negeri 2 Karang Intan</small></div></div>'+
+    '<div class="ptabs"><button class="ptab on" data-t="id" onclick="profTab(\'id\')">🪪 Identitas</button><button class="ptab" data-t="kep" onclick="profTab(\'kep\')">💼 Kepegawaian</button><button class="ptab" data-t="tug" onclick="profTab(\'tug\')">🧭 Penugasan</button><button class="ptab" data-t="dok" onclick="profTab(\'dok\')">📁 Dokumen</button><button class="ptab" data-t="riw" onclick="profTab(\'riw\')">🕘 Riwayat</button></div>'+
+    '<div class="prof-body"><div class="card panel"><div class="ppane" data-t="id"><h2>Data identitas diri</h2>'+kv('Nama lengkap',nama)+kv('NIP',p.nip)+kv('NUPTK',t.NUPTK)+idRow+kv('Email login',p.email||a.email)+kv('Jenis PTK',p.jenisPtk)+kv('Mata pelajaran',p.mataPelajaran)+kv('Tempat, tgl lahir',lahir)+kv('Jenis kelamin',t.JENIS_KELAMIN)+kv('Agama',t.AGAMA)+kv('Nomor HP',t.NO_HP)+kv('Alamat',alamat)+'</div>'+
+      '<div class="ppane" data-t="kep" style="display:none"><h2>Data kepegawaian</h2>'+kv('Kategori GTK',p.kategori)+kv('Status kepegawaian',p.statusKepegawaian)+kv('Jabatan',p.jabatan)+kv('TMT pengangkatan',t.TMT_PENGANGKATAN)+kv('Pangkat/golongan',t.PANGKAT_GOLONGAN)+kv('Pendidikan terakhir',t.PENDIDIKAN_TERAKHIR)+kv('Jurusan',t.JURUSAN_PENDIDIKAN)+kv('Status sertifikasi',t.STATUS_SERTIFIKASI)+kv('No. sertifikat pendidik',t.NOMOR_SERTIFIKAT_PENDIDIK)+kv('Tahun aktif',t.TAHUN_AKTIF)+'</div>'+
+      '<div class="ppane" data-t="tug" style="display:none"><h2>Penugasan</h2>'+kv('Jabatan',p.jabatan)+kv('Mata pelajaran',p.mataPelajaran)+kv('Tugas tambahan',tugas.join(', '))+'</div>'+
+      '<div class="ppane" data-t="dok" style="display:none"><h2>Dokumen saya</h2><div id="profDok" class="muted">Memuat…</div></div>'+
+      '<div class="ppane" data-t="riw" style="display:none"><h2>Riwayat unggahan</h2><div id="profRiw" class="muted">Memuat…</div></div></div>'+
+    '<div class="prof-side"><div class="card panel"><h2>Status kepegawaian</h2><div class="chips">'+(chip(p.statusKepegawaian,'green')||'<span class="muted">-</span>')+'</div><small class="muted">'+(t.TMT_PENGANGKATAN?'TMT: '+esc(t.TMT_PENGANGKATAN):'')+'</small></div>'+
+      '<div class="card panel"><h2>Jabatan &amp; tugas tambahan</h2>'+[p.jabatan].concat(tugas).filter(Boolean).map(x=>'<div class="cek">✔ '+esc(x)+'</div>').join('')+'</div>'+
+      (mk?'<div class="card panel"><h2>Masa kerja</h2><div class="mk"><b>'+mk.y+' tahun '+mk.m+' bulan</b><small class="muted">Sejak '+mk.d.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})+'</small></div></div>':'')+
+      '<div class="card panel"><h2>Kelengkapan administrasi</h2><div id="profAdm" class="muted">Memuat…</div></div>'+
+      '<div class="card panel"><h2>Menu terkait</h2><div class="tiles">'+tiles+'</div></div></div></div>';
+    if(homeCache)isiProfAdm(homeCache);else callApi('apiAdministrasiSaya',[],x=>{homeCache=((x||{}).administrasi||{}).items||[];isiProfAdm(homeCache);},()=>{const e=document.getElementById('profAdm');if(e)e.textContent='Tidak tersedia untuk akun ini.';});
+    callApi('apiDaftarDokumen',[],d=>{
+      const mine=(d||[]).filter(x=>x.namaGtk===nama).slice().reverse();
+      const dk=document.getElementById('profDok'),rw=document.getElementById('profRiw');
+      if(dk)dk.innerHTML=mine.length?mine.map(x=>'<div class="aktv"><span class="ikon">'+ikonDokumen(x.namaDokumen)+'</span><div><b>'+esc(x.namaDokumen)+'</b><small class="muted">'+esc(x.kategori)+'</small></div>'+(x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">Buka ↗</a>':'')+'</div>').join(''):'Belum ada dokumen.';
+      if(rw)rw.innerHTML=mine.length?mine.map(x=>'<div class="aktv"><span class="ikon">⬆️</span><div><b>Mengunggah '+esc(x.namaDokumen)+'</b></div><span class="pill">'+esc(String(x.tanggal||'').slice(0,10))+'</span></div>').join(''):'Belum ada riwayat.';
+    },()=>{});
   },e=>document.getElementById('profileBox').textContent=e.message||String(e));
 }
 function simpanFotoProfil(){
@@ -616,7 +705,7 @@ function loadAdministrasi(){
     const a=r.administrasi||{}; const items=a.items||[];adminItems=items;
     let h='<div class="grid"><div class="card stat"><div><div class="statlabel">Kewajiban wajib</div><div class="value">'+(a.totalKewajiban||0)+'</div></div></div><div class="card stat"><div><div class="statlabel">Terpenuhi</div><div class="value">'+(a.terpenuhi||0)+'</div></div></div><div class="card stat"><div><div class="statlabel">Belum terpenuhi</div><div class="value">'+(a.belumTerpenuhi||0)+'</div></div></div><div class="card stat"><div><div class="statlabel">Persentase</div><div class="value" style="font-size:21px">'+renderPercent(a.persentase)+'</div></div></div></div>';
     if(!items.length) h+='<div class="notice">Template administrasi belum diisi atau belum diaktifkan. Setelah ADMIN mengaktifkan template yang sudah divalidasi sekolah, daftar upload akan muncul di sini.</div>';
-    else h+='<div class="section"><h2>Daftar administrasi dan pengumpulan</h2></div>'+items.map((x,i)=>'<div class="card panel" id="adm-item-'+i+'" style="margin:12px 0"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><b>'+esc(x.namaDokumen)+'</b><div class="muted">'+esc(x.administrasi)+' • '+esc(x.kategori)+'</div></div><span class="pill">'+(x.terpenuhi?'Terpenuhi':(x.wajib?'Wajib':'Opsional'))+'</span></div>'+(x.terpenuhi?'<p class="muted">Dokumen sudah tercatat. <a href="'+esc(x.url)+'" target="_blank" rel="noopener">Buka dokumen ↗</a></p>':'<div class="formgrid" style="margin-top:14px"><div class="field"><label>Metode</label><select id="admMethod'+i+'" onchange="toggleAdminItem('+i+')"><option value="LINK">Tautan Google Drive</option><option value="UPLOAD">Upload file</option></select></div><div class="field"><label>Bulan laporan</label><input id="admMonth'+i+'" type="month" value="'+(document.getElementById('admPeriod').value||new Date().getFullYear()+'-'+String(new Date().getMonth()+1).padStart(2,'0'))+'"></div><div class="field"><label>Tahun dokumen</label><input id="admYear'+i+'" type="number" value="'+new Date().getFullYear()+'"></div><div class="field" id="admLinkWrap'+i+'"><label>Link Drive/Docs</label><input id="admLink'+i+'" type="url" placeholder="https://drive.google.com/..."></div><div class="field" id="admFileWrap'+i+'" style="display:none"><label>File PDF/Word/Excel/Gambar (maks. 10 MB)</label><input id="admFile'+i+'" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png"></div></div><button class="btn primary" onclick="kirimAdministrasi('+i+')">Kirim administrasi</button><span class="muted" id="admMsg'+i+'" style="margin-left:8px"></span>')+'</div>').join('');
+    else h+='<div class="section"><h2>Daftar administrasi dan pengumpulan</h2></div>'+items.map((x,i)=>'<div class="card panel" id="adm-item-'+i+'" style="margin:12px 0"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><b>'+esc(x.namaDokumen)+'</b><div class="muted">'+esc(x.administrasi)+' • '+esc(x.kategori)+'</div></div><span class="pill">'+(x.terpenuhi?'Terpenuhi':(x.wajib?'Wajib':'Opsional'))+(x.periodeLabel?' • '+esc(x.periodeLabel):'')+'</span></div>'+(x.terpenuhi?'<p class="muted">Dokumen sudah tercatat. <a href="'+esc(x.url)+'" target="_blank" rel="noopener">Buka dokumen ↗</a></p>':'<div class="formgrid" style="margin-top:14px"><div class="field"><label>Metode</label><select id="admMethod'+i+'" onchange="toggleAdminItem('+i+')"><option value="LINK">Tautan Google Drive</option><option value="UPLOAD">Upload file</option></select></div><div class="field" style="'+(x.periode==='BULANAN'?'':'display:none')+'"><label>Bulan laporan</label><input id="admMonth'+i+'" type="month" value="'+(document.getElementById('admPeriod').value||new Date().getFullYear()+'-'+String(new Date().getMonth()+1).padStart(2,'0'))+'"></div><div class="field"><label>Tahun dokumen</label><input id="admYear'+i+'" type="number" value="'+new Date().getFullYear()+'"></div><div class="field" id="admLinkWrap'+i+'"><label>Link Drive/Docs</label><input id="admLink'+i+'" type="url" placeholder="https://drive.google.com/..."></div><div class="field" id="admFileWrap'+i+'" style="display:none"><label>File PDF/Word/Excel/Gambar (maks. 10 MB)</label><input id="admFile'+i+'" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png"></div></div><button class="btn primary" onclick="kirimAdministrasi('+i+')">Kirim administrasi</button><span class="muted" id="admMsg'+i+'" style="margin-left:8px"></span>')+'</div>').join('');
     document.getElementById('adminBox').innerHTML=h;
     if(fokusIdx>=0){const el=document.getElementById('adm-item-'+fokusIdx);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('fokus');}fokusIdx=-1;}
   },e=>document.getElementById('adminBox').textContent=e.message||String(e));
@@ -624,7 +713,7 @@ function loadAdministrasi(){
 function toggleAdminItem(i){const upload=document.getElementById('admMethod'+i).value==='UPLOAD';document.getElementById('admLinkWrap'+i).style.display=upload?'none':'grid';document.getElementById('admFileWrap'+i).style.display=upload?'grid':'none';}
 function kirimAdministrasi(i){
   const item=adminItems[i];if(!item)return;const msg=document.getElementById('admMsg'+i);const tahunDokumen=String(document.getElementById('admYear'+i).value||'').trim();if(!/^\d{4}$/.test(tahunDokumen)){msg.textContent='Tahun dokumen harus 4 digit (contoh: 2026).';return;}msg.textContent='Menyimpan…';
-  const payload={idGtk:currentUser.idGtk,namaDokumen:item.namaDokumen,kategori:item.kategori,tahun:String(document.getElementById('admYear'+i).value||'').trim(),bulan:document.getElementById('admMonth'+i).value.split('-')[1]};
+  const payload={idGtk:currentUser.idGtk,namaDokumen:item.namaDokumen,kategori:item.kategori,tahun:String(document.getElementById('admYear'+i).value||'').trim(),bulan:document.getElementById('admMonth'+i).value.split('-')[1],bulanLaporan:document.getElementById('admMonth'+i).value};
   const finish=r=>{msg.textContent=r.message||'Berhasil.';loadAdministrasi();loadDocs();};const fail=e=>msg.textContent=e.message||String(e);
   if(document.getElementById('admMethod'+i).value==='LINK'){payload.url=document.getElementById('admLink'+i).value.trim();if(!payload.url){msg.textContent='Masukkan link dokumen.';return;}callApi('apiSimpanLinkDokumen',[payload],finish,fail);}
   else{const file=document.getElementById('admFile'+i).files[0];if(!file){msg.textContent='Pilih file terlebih dahulu.';return;}if(file.size>10*1024*1024){msg.textContent='File maksimal 10 MB.';return;}const reader=new FileReader();reader.onload=()=>{payload.fileName=file.name;payload.mimeType=file.type;payload.base64=String(reader.result).split(',')[1]||'';callApi('apiUploadDokumen',[payload],finish,fail);};reader.onerror=()=>msg.textContent='File gagal dibaca.';reader.readAsDataURL(file);}
@@ -665,6 +754,7 @@ function loadKinerja(){
   document.getElementById('pkksManajerial').textContent=fmt('MANAJERIAL');
   document.getElementById('pkksWirausaha').textContent=fmt('KEWIRAUSAHAAN');
   document.getElementById('pkksSupervisi').textContent=fmt('SUPERVISI');
+  {let ti=0,tt=0;['MANAJERIAL','KEWIRAUSAHAAN','SUPERVISI'].forEach(k=>{ti+=(s[k]?.terisi||0);tt+=(s[k]?.target||({MANAJERIAL:70,KEWIRAUSAHAAN:19,SUPERVISI:14}[k]));});const e1=document.getElementById('pkksTotal');if(e1)e1.textContent=ti+' / '+tt;const e2=document.getElementById('pkksRing');if(e2)e2.innerHTML=ringHtml(tt?Math.round(ti/tt*100):0,96);}
   document.getElementById('pkksTabM').textContent=fmt('MANAJERIAL');
   document.getElementById('pkksTabK').textContent=fmt('KEWIRAUSAHAAN');
   document.getElementById('pkksTabS').textContent=fmt('SUPERVISI');
@@ -704,4 +794,6 @@ pulihkanSesi();
 // Filter bulan belum didukung backend: sembunyikan agar tidak menyesatkan
 ['schoolPeriod','admPeriod'].forEach(id=>{const e=document.getElementById(id);const c=e&&e.closest('.card');if(c)c.style.display='none';});
 (function(){const e=document.getElementById('monitorPeriod');if(e&&e.parentElement)e.parentElement.style.display='none';})();
+
+tickJam();setInterval(tickJam,30000);
 </script></body></html>
