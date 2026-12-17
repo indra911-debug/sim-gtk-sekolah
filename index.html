@@ -192,6 +192,10 @@ th{background:#f6f8fd;color:#5b6d8a}
 .prof-hero{margin:0 0 16px!important;border-radius:18px!important;padding:24px 26px!important;gap:22px;align-items:center}
 .prof-main{flex:1;min-width:230px}.prof-main h2{margin:0;font-size:26px;color:#fff}.vbadge{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#22c55e;font-size:14px;vertical-align:middle}
 .prof-sub{color:#dbe7ff;margin:2px 0 10px}.prof-loc{color:#cfe0ff;font-size:13px;margin-top:10px;line-height:1.6}
+.tg-box{border:1px solid #cfd9ee;border-radius:14px;padding:12px;background:#fff}.tg-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.tg-chip{display:inline-flex;align-items:center;gap:6px;background:#fff1c9;color:#8a5a00;border-radius:999px;padding:5px 6px 5px 12px;font-size:13px;font-weight:700;max-width:100%}
+.tg-chip button{border:0;background:#f3c969;color:#6b4400;border-radius:50%;width:22px;height:22px;cursor:pointer;font-size:12px;line-height:22px;padding:0;flex:none}.tg-chip button:hover{background:#e0a92a;color:#fff}
+.tg-add{display:flex;gap:8px;flex-wrap:wrap}.tg-add select{flex:1 1 220px;min-width:0}
 .chips{display:flex;gap:8px;flex-wrap:wrap}.chip{padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;background:#e6eeff;color:#1d4ed8}
 .chip.purple{background:#ece4ff;color:#6d28d9}.chip.gold{background:#fff1c9;color:#a16207}.chip.green{background:#dcf7e8;color:#15803d}.chip.blue{background:#dbe8ff;color:#1d4ed8}
 .prof-actions{display:grid;gap:8px;min-width:210px}.prof-actions>b{color:#fff}.prof-actions .btn{width:100%;justify-content:center;text-align:center;margin:0}.foto-btn{cursor:pointer;display:block}
@@ -820,8 +824,23 @@ function formEditGtk(id){
   const p=x.profil||{},t=x.tambahan||{};
   const defs=[['NAMA_LENGKAP','Nama Lengkap',p.nama],['NIP','NIP',p.nip],['NUPTK','NUPTK',t.NUPTK],['JENIS_KELAMIN','Jenis Kelamin (L/P)',t.JENIS_KELAMIN],['TEMPAT_LAHIR','Tempat Lahir',t.TEMPAT_LAHIR],['TANGGAL_LAHIR','Tanggal Lahir',t.TANGGAL_LAHIR],['AGAMA','Agama',t.AGAMA],['KATEGORI','Kategori GTK',p.kategori],['JENIS_PTK','Jenis PTK',p.jenisPtk],['STATUS_KEPEGAWAIAN','Status Kepegawaian',p.statusKepegawaian],['MATA_PELAJARAN','Mata Pelajaran',p.mataPelajaran],['JABATAN','Jabatan',p.jabatan],['TUGAS_TAMBAHAN','Tugas Tambahan (pisahkan dengan koma)',(p.tugasTambahan||[]).join(', ')],['PANGKAT_GOLONGAN','Pangkat/Golongan',t.PANGKAT_GOLONGAN],['PENDIDIKAN_TERAKHIR','Pendidikan Terakhir',t.PENDIDIKAN_TERAKHIR],['JURUSAN_PENDIDIKAN','Jurusan Pendidikan',t.JURUSAN_PENDIDIKAN],['NO_HP','Nomor HP',t.NO_HP],['EMAIL_DATA','Email pada data GTK',t.EMAIL_DATA],['ALAMAT','Alamat Jalan',t.ALAMAT],['RT','RT',t.RT],['RW','RW',t.RW],['DUSUN','Nama Dusun',t.DUSUN],['DESA_KELURAHAN','Desa/Kelurahan',t.DESA_KELURAHAN],['KECAMATAN','Kecamatan',t.KECAMATAN],['KODE_POS','Kode Pos',t.KODE_POS],['TMT_PENGANGKATAN','TMT Pengangkatan',t.TMT_PENGANGKATAN]];
   const d=document.getElementById('gtkDetail');
-  d.innerHTML='<button class="btn light" onclick="lihatDetailGtk(\''+esc(id)+'\')">← Batal / kembali</button><div class="card panel" style="margin-top:14px"><h2>Edit Data GTK</h2><p class="muted">ID GTK: '+esc(id)+' (tidak dapat diubah). Jika ada header kolom yang belum tersedia, sistem akan memberi tahu setelah penyimpanan.</p><div class="formgrid">'+defs.map((a,i)=>a[0]==='TUGAS_TAMBAHAN'?'<div class="field" style="grid-column:1/-1"><label>Tugas Tambahan (pilih satu atau lebih)</label><select id="gtkEdit'+i+'" data-key="TUGAS_TAMBAHAN" multiple size="7" style="min-height:150px">'+masterTugasCache.filter(t=>t.STATUS==='AKTIF'||(p.tugasTambahan||[]).includes(t.NAMA_TUGAS)).map(t=>'<option value="'+esc(t.NAMA_TUGAS)+'" '+((p.tugasTambahan||[]).includes(t.NAMA_TUGAS)?'selected':'')+'>'+esc(t.NAMA_TUGAS)+'</option>').join('')+'</select><small class="muted">Gunakan Ctrl untuk memilih beberapa tugas. Tambahkan jenis baru melalui Master Tugas Tambahan.</small></div>':'<div class="field"><label>'+esc(a[1])+'</label><input id="gtkEdit'+i+'" data-key="'+a[0]+'" value="'+esc(a[2]||'')+'"></div>').join('')+'</div><button class="btn primary" style="margin-top:16px" onclick="simpanEditGtk(\''+esc(id)+'\')">Simpan perubahan</button><span id="gtkEditMsg" class="muted" style="margin-left:10px"></span></div>';
+  d.innerHTML='<button class="btn light" onclick="lihatDetailGtk(\''+esc(id)+'\')">← Batal / kembali</button><div class="card panel" style="margin-top:14px"><h2>Edit Data GTK</h2><p class="muted">ID GTK: '+esc(id)+' (tidak dapat diubah). Jika ada header kolom yang belum tersedia, sistem akan memberi tahu setelah penyimpanan.</p><div class="formgrid">'+defs.map((a,i)=>a[0]==='TUGAS_TAMBAHAN'?'<div class="field" style="grid-column:1/-1"><label>Tugas Tambahan (boleh lebih dari satu)</label><div id="tugasEditBox" class="tg-box"></div><input type="hidden" id="gtkEdit'+i+'" data-key="TUGAS_TAMBAHAN"><small class="muted">Pilih tugas dari daftar lalu klik Tambah. Klik ✕ pada tugas untuk menghapusnya. Jenis tugas baru ditambahkan lewat Master Tugas Tambahan.</small></div>':'<div class="field"><label>'+esc(a[1])+'</label><input id="gtkEdit'+i+'" data-key="'+a[0]+'" value="'+esc(a[2]||'')+'"></div>').join('')+'</div><button class="btn primary" style="margin-top:16px" onclick="simpanEditGtk(\''+esc(id)+'\')">Simpan perubahan</button><span id="gtkEditMsg" class="muted" style="margin-left:10px"></span></div>';
+  tugasEditList=(p.tugasTambahan||[]).filter(Boolean).slice();tugasEditRender();
+  if(!masterTugasCache.length)callApi('apiMasterTugasDaftar',[],list=>{masterTugasCache=list||[];tugasEditRender();},e=>console.warn(e.message||e));
 }
+let tugasEditList=[];
+function tugasEditRender(){
+  const box=document.getElementById('tugasEditBox');if(!box)return;
+  const hid=document.querySelector('input[data-key="TUGAS_TAMBAHAN"]');if(hid)hid.value=tugasEditList.join(', ');
+  const pilih=masterTugasCache.filter(t=>t.STATUS==='AKTIF'&&t.NAMA_TUGAS&&!tugasEditList.includes(t.NAMA_TUGAS));
+  box.innerHTML='<div class="tg-chips">'+(tugasEditList.length?tugasEditList.map((n,k)=>'<span class="tg-chip">'+esc(n)+'<button type="button" title="Hapus tugas ini" onclick="tugasEditDel('+k+')">✕</button></span>').join(''):'<span class="muted">Belum ada tugas tambahan.</span>')+'</div>'+
+   '<div class="tg-add"><select id="tugasEditPilih"><option value="">'+(pilih.length?'— Pilih tugas tambahan —':(masterTugasCache.length?'(semua tugas sudah dipilih)':'Memuat daftar tugas…'))+'</option>'+pilih.map(t=>'<option value="'+esc(t.NAMA_TUGAS)+'">'+esc(t.NAMA_TUGAS)+'</option>').join('')+'</select><button type="button" class="btn light" onclick="tugasEditAdd()">＋ Tambah</button></div>';
+}
+function tugasEditAdd(){
+  const sel=document.getElementById('tugasEditPilih');const v=sel&&sel.value;
+  if(!v)return;if(!tugasEditList.includes(v))tugasEditList.push(v);tugasEditRender();
+}
+function tugasEditDel(k){tugasEditList.splice(k,1);tugasEditRender();}
 function simpanEditGtk(id){
   const msg=document.getElementById('gtkEditMsg');
   const btn=document.querySelector('#gtkDetail button.btn.primary');
