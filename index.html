@@ -559,6 +559,44 @@ body{background:#e9f0fc;color:var(--ink)}
 .prof-side>.card:nth-child(2){background:linear-gradient(180deg,#fff4dc 0,#fff 74px)}
 .prof-body .kvrow:nth-child(even){background:#f6f9ff;border-radius:8px}
 @media(max-width:700px){#page-profil>.welcome{min-height:100px;padding:16px}#page-profil>.welcome h1{font-size:24px}}
+
+/* v33: Arsip Digital */
+#page-arsip>.welcome{position:relative;margin-bottom:6px}
+#page-arsip>.welcome h1{font-size:30px}
+.ar-ban{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:170px;padding:22px 30px;border-radius:20px;color:#fff;background:linear-gradient(110deg,#1d4ed8 0%,#2f6df0 48%,#38bdf8 100%);box-shadow:0 16px 34px rgba(37,99,235,.32),inset 0 1px 0 rgba(255,255,255,.3);margin-bottom:16px}
+.ar-ban:before{content:"";position:absolute;left:-8%;right:-8%;bottom:-70px;height:130px;border-radius:50%;background:linear-gradient(90deg,rgba(167,139,250,.55),rgba(56,189,248,.35),rgba(255,255,255,.2));pointer-events:none}
+.ar-ban:after{content:"";position:absolute;right:-70px;top:-90px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.28),rgba(255,255,255,0) 70%);pointer-events:none}
+.ar-txt{position:relative;z-index:1}.ar-txt h1{color:#fff;font-size:32px;margin:0 0 10px;text-shadow:0 2px 8px rgba(8,25,70,.25)}
+.ar-ck{list-style:none;margin:0;padding:0;display:grid;gap:7px}.ar-ck li{font-size:15px;font-weight:600;display:flex;align-items:center;gap:9px}
+.ar-ck li:before{content:"✓";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#22c55e;font-size:13px;box-shadow:0 3px 8px rgba(8,25,70,.25)}
+.ar-art{position:relative;z-index:1;width:340px;height:140px;flex:none}
+.af{position:absolute;display:grid;place-items:center;font-weight:800;font-size:15px;border-radius:12px;background:#fff;box-shadow:0 10px 20px rgba(8,25,70,.3);padding:10px 12px}
+.f1{left:10px;top:2px;color:#dc2626;transform:rotate(-6deg)}.f2{left:0;bottom:6px;color:#2563eb;transform:rotate(-4deg)}.f3{right:6px;bottom:2px;color:#16a34a;transform:rotate(7deg)}.f4{right:0;top:20px;font-size:24px;transform:rotate(6deg)}
+.ar-fold{position:absolute;left:82px;top:6px;font-size:96px;filter:drop-shadow(0 12px 14px rgba(8,25,70,.35))}.ar-cloud{position:absolute;left:190px;top:-6px;font-size:58px;filter:drop-shadow(0 8px 10px rgba(8,25,70,.3))}
+.ar-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:6px}
+.as{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;box-shadow:0 10px 24px rgba(30,64,175,.13);border:1px solid rgba(255,255,255,.7)}
+.as i{font-style:normal;display:grid;place-items:center;flex:none;width:54px;height:54px;border-radius:16px;font-size:26px;box-shadow:0 8px 16px rgba(30,64,175,.22)}
+.as small{display:block;font-weight:700;color:#334155;font-size:13px}.as b{font-size:30px;color:#0b1b3a;line-height:1.1}
+.as1{background:linear-gradient(135deg,#dbeafe,#f0f7ff)}.as1 i{background:linear-gradient(135deg,#3b82f6,#2563eb)}
+.as2{background:linear-gradient(135deg,#ede9fe,#faf7ff)}.as2 i{background:linear-gradient(135deg,#a78bfa,#7c3aed)}
+.as3{background:linear-gradient(135deg,#d9f8e6,#f2fdf7)}.as3 i{background:linear-gradient(135deg,#34d399,#16a34a)}
+.as4{background:linear-gradient(135deg,#fff0c9,#fffaf0)}.as4 i{background:linear-gradient(135deg,#fbbf24,#f59e0b)}
+.as4>div{flex:1}.asb{display:block;height:7px;border-radius:9px;background:#fde7a8;margin-top:6px;overflow:hidden}.asb u{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#f59e0b,#fb923c)}
+#page-arsip .doclist{background:linear-gradient(180deg,#eef4ff 0,#fff 90px);box-shadow:0 10px 26px rgba(30,64,175,.12)}
+.docitem{background:#fff;box-shadow:0 3px 10px rgba(30,64,175,.08);border:1px solid #edf1fb;padding:10px 12px;margin-bottom:8px}
+.docitem:hover{background:#f4f8ff;transform:translateY(-1px)}
+.docitem.on{background:linear-gradient(135deg,#2563eb,#0ea5e9);box-shadow:0 8px 18px rgba(37,99,235,.38);border-color:transparent}
+.dik{box-shadow:0 3px 8px rgba(30,64,175,.12)}
+#page-arsip>.card.panel:last-child{box-shadow:0 10px 26px rgba(30,64,175,.12);background:linear-gradient(180deg,#f6f9ff 0,#fff 110px)}
+#page-arsip .arsip-tools select{border-radius:12px;border:1px solid #cddcf7;background:#fff;box-shadow:0 3px 8px rgba(30,64,175,.08)}
+#page-arsip table thead th{background:linear-gradient(180deg,#eaf1ff,#dfe9fd);color:#1e3a8a;font-weight:800}
+#page-arsip table tbody tr:nth-child(even){background:#f6f9ff}
+#page-arsip table tbody tr:hover{background:#eaf2ff}
+.mt-chip{display:inline-block;padding:3px 11px;border-radius:999px;background:#e0f2fe;color:#0369a1;font-weight:700;font-size:12px}
+.ar-buka{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:12px;background:#fff;border:1px solid #cddcf7;color:#1d4ed8!important;font-weight:700;text-decoration:none!important;box-shadow:0 4px 10px rgba(30,64,175,.14);white-space:nowrap}
+.ar-buka:hover{background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff!important}
+@media(max-width:1000px){.ar-stats{grid-template-columns:repeat(2,1fr)}.ar-art{display:none}}
+@media(max-width:700px){.ar-ban{min-height:130px;padding:18px}.ar-txt h1{font-size:24px}.ar-ck li{font-size:13.5px}.as{padding:12px;gap:10px}.as i{width:42px;height:42px;font-size:20px}.as b{font-size:24px}}
 </style></head>
 <body>
 <div id="loginView" class="login"><div class="loginbox" id="sesiPulih" style="display:none"><div class="logo">🎓</div><h1>SIM GTK SEKOLAH</h1><b>SMA Negeri 2 Karang Intan</b><p>Memulihkan sesi Anda…</p><div class="sesi-spin"></div></div><div class="loginbox" id="loginBoxUtama"><div class="logo">🎓</div><h1>SIM GTK SEKOLAH</h1><b>SMA Negeri 2 Karang Intan</b><p>Masuk menggunakan akun Google yang telah didaftarkan oleh administrator sekolah.</p><div id="googleButton" style="display:flex;justify-content:center;margin-top:22px"></div><div id="loginError" class="err"></div><div class="notice">Akun Gmail pribadi dan Google Workspace sekolah dapat digunakan setelah didaftarkan pada sistem.</div></div></div>
@@ -1042,7 +1080,9 @@ function renderGroups(a){
   const ks=Object.keys(g).sort();
   let persen='';
   if(homeCache&&homeCache.length){const w=homeCache.filter(x=>x.wajib);if(w.length)persen=ringHtml(Math.round(w.filter(x=>x.terpenuhi).length/w.length*100),84);}
-  if(hero)hero.innerHTML='<div class="hero-banner"><div><h1>Arsip Digital GTK</h1><small>Kelola, cari, dan akses seluruh dokumen administrasi GTK secara aman, rapi, dan terstruktur.</small></div><div class="hero-stats"><div><b>'+a.length+'</b><small>Total dokumen</small></div><div><b>'+ks.length+'</b><small>Jenis dokumen</small></div><div><b>'+Object.keys(gt).length+'</b><small>GTK</small></div>'+(persen?'<div>'+persen+'<small>Kelengkapan</small></div>':'')+'</div></div>';
+  const pw=persen?parseInt((persen.match(/--p:(\d+)/)||[0,0])[1]):0;
+  if(hero)hero.innerHTML='<div class="ar-ban"><div class="ar-txt"><h1>Arsip Digital GTK</h1><ul class="ar-ck"><li>Penyimpanan terpusat</li><li>Mudah dicari &amp; diakses</li><li>Aman dan terstruktur</li></ul></div><div class="ar-art" aria-hidden="true"><span class="af f1">PDF</span><span class="af f2">DOC</span><span class="af f3">XLS</span><span class="af f4">🖼️</span><span class="ar-cloud">☁️</span><span class="ar-fold">📂</span></div></div>'+
+    '<div class="ar-stats"><div class="as as1"><i>📄</i><div><small>Total Dokumen</small><b>'+a.length+'</b></div></div><div class="as as2"><i>🗂️</i><div><small>Jenis Dokumen</small><b>'+ks.length+'</b></div></div><div class="as as3"><i>👥</i><div><small>GTK</small><b>'+Object.keys(gt).length+'</b></div></div><div class="as as4"><i>📊</i><div><small>Kelengkapan</small><b>'+(persen?pw+'%':'—')+'</b><span class="asb"><u style="width:'+pw+'%"></u></span></div></div></div>';
   box.className='card panel doclist';
   box.innerHTML='<h2>Kategori dokumen</h2><button class="docitem'+(katAktif===''?' on':'')+'" data-k="" onclick="filterArsip(\'\')"><span class="dik">🗂️</span><span class="dnm">Semua dokumen</span><b>'+a.length+'</b></button>'+ks.map(k=>'<button class="docitem'+(katAktif===k?' on':'')+'" data-k="'+esc(k)+'" onclick="filterArsip(this.dataset.k)"><span class="dik">'+ikonDokumen(k)+'</span><span class="dnm">'+esc(k)+'</span><b>'+g[k]+'</b></button>').join('');
 }
@@ -1101,7 +1141,7 @@ function loadDocs(){
     const rows=document.getElementById('docRows');
     const isAdmin=currentUser&&currentUser.peran==='ADMIN';
     if(a&&a.length)a=a.slice().sort((x,y)=>(arsipBln(y).ym||'').localeCompare(arsipBln(x).ym||''));
-    rows.innerHTML=a&&a.length?a.map(d=>{const b=arsipBln(d);return '<tr data-kat="'+esc(d.kategori)+'" data-nama="'+esc(d.namaDokumen)+'" data-bln="'+esc(b.ym)+'"><td>'+esc(d.namaGtk)+'</td><td>'+esc(d.kategori)+'</td><td>'+esc(d.namaDokumen)+'</td><td>'+(b.ym?'<span class="bln-chip'+(b.dari==='unggah'?' est':'')+'" title="'+(b.dari==='unggah'?'Bulan diambil dari tanggal unggah (dokumen lama tanpa pilihan bulan)':'Bulan setoran')+'">'+esc(b.label)+'</span>':'<span class="muted">-</span>')+'</td><td>'+esc(d.metode)+'</td><td>'+esc(d.tanggal)+'</td><td><a href="'+esc(d.url)+'" target="_blank" rel="noopener noreferrer">Buka dokumen ↗</a>'+(isAdmin?'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:7px"><button class="btn light" onclick="gantiLinkDokumen(\''+esc(d.id)+'\',\''+esc(d.url)+'\')">Ganti link</button><button class="btn danger" onclick="hapusDokumen(\''+esc(d.id)+'\')">Hapus catatan</button></div>':'')+'</td></tr>';}).join(''):'<tr><td colspan="7" class="empty">Belum ada dokumen tercatat.</td></tr>';
+    rows.innerHTML=a&&a.length?a.map(d=>{const b=arsipBln(d);return '<tr data-kat="'+esc(d.kategori)+'" data-nama="'+esc(d.namaDokumen)+'" data-bln="'+esc(b.ym)+'"><td>'+esc(d.namaGtk)+'</td><td>'+esc(d.kategori)+'</td><td>'+esc(d.namaDokumen)+'</td><td>'+(b.ym?'<span class="bln-chip'+(b.dari==='unggah'?' est':'')+'" title="'+(b.dari==='unggah'?'Bulan diambil dari tanggal unggah (dokumen lama tanpa pilihan bulan)':'Bulan setoran')+'">'+esc(b.label)+'</span>':'<span class="muted">-</span>')+'</td><td><span class="mt-chip">'+esc(d.metode)+'</span></td><td>'+esc(d.tanggal)+'</td><td><a class="ar-buka" href="'+esc(d.url)+'" target="_blank" rel="noopener noreferrer">👁 Buka</a>'+(isAdmin?'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:7px"><button class="btn light" onclick="gantiLinkDokumen(\''+esc(d.id)+'\',\''+esc(d.url)+'\')">Ganti link</button><button class="btn danger" onclick="hapusDokumen(\''+esc(d.id)+'\')">Hapus catatan</button></div>':'')+'</td></tr>';}).join(''):'<tr><td colspan="7" class="empty">Belum ada dokumen tercatat.</td></tr>';
     renderGroups(a);katAktif='';arsipIsiBulan(a);
     if(!homeCache&&!isAdmin&&currentUser)rpc('apiAdministrasiSaya',[]).then(r=>{homeCache=((r||{}).administrasi||{}).items||[];renderGroups(a);}).catch(()=>{});
   },e=>{document.getElementById('docRows').innerHTML='<tr><td colspan="7" class="empty">'+esc(e.message||e)+'</td></tr>';});
