@@ -398,6 +398,7 @@ body{background:#e9f0fc;color:var(--ink)}
 .as-no{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:8px;background:#e4ecff;color:#1f4fb8;font-weight:800;font-size:12px}.as-nm{display:flex;align-items:center;gap:10px}.as-av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;box-shadow:0 4px 10px rgba(0,0,0,.18);flex:none}
 .as-chip{display:inline-block;margin:2px 4px 2px 0;padding:3px 10px;border-radius:999px;background:#efe8ff;color:#5b34c9;font-size:12px;font-weight:700}.as-num{display:inline-block;min-width:34px;text-align:center;padding:3px 8px;border-radius:8px;background:#e8eefc;color:#0b1f4d;font-weight:800}.as-num.ok{background:#dcf6e8;color:#0d7a43}
 .as-tb .sk-pb span{height:10px;background:#dde6f6}.as-go{background:linear-gradient(135deg,#1f66f0,#4f8cff);color:#fff;border:0;border-radius:10px;padding:7px 12px;font-weight:800;font-size:12.5px;box-shadow:0 5px 12px rgba(31,102,240,.35);white-space:nowrap;cursor:pointer}.as-go:hover{filter:brightness(1.08)}
+.as-per{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:8px}.as-pl{font-size:11.5px;font-weight:800;color:#1f4fb8;background:#e6eeff;border-radius:999px;padding:3px 10px;margin-right:4px}.pch{display:inline-block;min-width:38px;text-align:center;padding:4px 7px;border-radius:8px;font-size:12px;font-weight:700;background:#eef1f7;color:#8793ad;text-decoration:none;border:1px solid #e0e6f2}.pch.pw{padding:4px 12px}.pch.ok{background:linear-gradient(135deg,#14a860,#3fcf8e);color:#fff;border-color:transparent;box-shadow:0 3px 8px rgba(20,168,96,.35)}a.pch.ok:hover{filter:brightness(1.07)}.pch.sel{outline:2px solid #1f66f0;outline-offset:1px}
 .sk-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;margin-bottom:14px}.sk-grid>*{min-width:0}
 .sk-pb{display:flex;align-items:center;gap:8px}.sk-pb span{flex:1;height:8px;border-radius:8px;background:#e3eaf6;overflow:hidden;min-width:50px}.sk-pb i{display:block;height:100%;border-radius:8px}.sk-pb em{font-style:normal;font-weight:700;min-width:38px}
 @media(max-width:1180px){.sk-banner{grid-template-columns:200px 1fr auto}.sk-banner .pk-year{display:none}.sk-bid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -1211,6 +1212,20 @@ function asesorDetailHtml(){
   const yrs=[yNow-1,yNow,yNow+1];if(!yrs.includes(Number(a[0])))yrs.push(Number(a[0]));
   const ad=x.administrasi||{},items=ad.items||[];
   const groups={};items.forEach(i=>{(groups[i.administrasi||'Lainnya']=groups[i.administrasi||'Lainnya']||[]).push(i);});
+  const _n=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(),dk0=x.dokumen||[],Y=Number(a[0]);
+  const BS=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  const docsOf=i=>dk0.filter(d=>_n(d.kategori)===_n(i.kategori)&&_n(d.namaDokumen)===_n(i.namaDokumen));
+  const perHtml=i=>{
+    if(i.periode!=='BULANAN'&&i.periode!=='SEMESTER')return '';
+    const ds=docsOf(i);
+    if(i.periode==='BULANAN'){
+      let c=0;const ch=BS.map((m,k)=>{const ym=Y+'-'+String(k+1).padStart(2,'0');const f=ds.find(d=>d.bulan===ym);if(f)c++;const sel=ym===x.periodeAktif?' sel':'';
+        return f&&f.url?'<a class="pch ok'+sel+'" href="'+esc(f.url)+'" target="_blank" rel="noopener" title="Buka dokumen '+BL[k]+' '+Y+'">'+m+' ✓</a>':'<span class="pch'+sel+'" title="Belum ada dokumen '+BL[k]+' '+Y+'">'+m+'</span>';}).join('');
+      return '<div class="as-per"><span class="as-pl">Per bulan '+Y+' · '+c+'/12</span>'+ch+'</div>';}
+    const sm=(a1,a2,lab)=>{const f=ds.find(d=>d.bulan&&d.bulan>=a1&&d.bulan<=a2);
+      return f&&f.url?'<a class="pch pw ok" href="'+esc(f.url)+'" target="_blank" rel="noopener">'+lab+' ✓</a>':'<span class="pch pw">'+lab+'</span>';};
+    return '<div class="as-per"><span class="as-pl">Per tahun ajaran</span>'+sm(Y+'-01',Y+'-06','Genap '+(Y-1)+'/'+Y)+sm(Y+'-07',Y+'-12','Ganjil '+Y+'/'+(Y+1))+'</div>';
+  };
   let h='<div class="card panel as-det"><div class="as-top"><button class="btn light kecil" onclick="asesorTutup()">← Daftar GTK</button><div><h2 style="margin:0">'+esc(x.nama)+'</h2><small class="muted">'+esc(x.kategori||'')+(((x.tugas||[]).length)?' · '+esc(x.tugas.join(', ')):'')+'</small></div>'+
     '<div class="adm-per-sel"><select id="asesorBulan" onchange="asesorSetPeriode()">'+BL.map((n,i)=>'<option value="'+String(i+1).padStart(2,'0')+'"'+(a[1]===String(i+1).padStart(2,'0')?' selected':'')+'>'+n+'</option>').join('')+'</select><select id="asesorTahun" onchange="asesorSetPeriode()">'+yrs.sort().map(v=>'<option value="'+v+'"'+(String(v)===a[0]?' selected':'')+'>'+v+'</option>').join('')+'</select></div></div>'+
     '<div class="as-stat"><div><b>'+(ad.totalKewajiban||0)+'</b><small>Kewajiban wajib</small></div><div><b>'+(ad.terpenuhi||0)+'</b><small>Terpenuhi</small></div><div><b>'+(nul(ad.persentase)?'–':ad.persentase+'%')+'</b><small>Kelengkapan</small></div></div>'+
@@ -1219,7 +1234,7 @@ function asesorDetailHtml(){
   Object.keys(groups).forEach(gn=>{
     h+='<div class="card panel" style="margin-top:14px"><h2 style="margin:0 0 8px;font-size:17px">'+esc(gn)+'</h2>'+groups[gn].map(i=>{
       const bd=i.terpenuhi?'<span class="abd ok">Terpenuhi</span>':(i.wajib?'<span class="abd wj">Belum</span>':'<span class="abd op">Opsional</span>');
-      return '<div class="as-row"><span class="as-i">'+(i.terpenuhi?'✅':(i.wajib?'⬜':'➖'))+'</span><div class="as-t"><b>'+esc(i.namaDokumen)+'</b><small class="muted">'+esc(i.kategori||'')+(i.periodeLabel?' · '+esc(i.periodeLabel):'')+'</small></div>'+bd+(i.terpenuhi&&i.url?'<a class="btn light kecil" href="'+esc(i.url)+'" target="_blank" rel="noopener">Buka ↗</a>':'')+'</div>';
+      return '<div class="as-row"><span class="as-i">'+(i.terpenuhi?'✅':(i.wajib?'⬜':'➖'))+'</span><div class="as-t"><b>'+esc(i.namaDokumen)+'</b><small class="muted">'+esc(i.kategori||'')+(i.periodeLabel?' · '+esc(i.periodeLabel):'')+'</small>'+perHtml(i)+'</div>'+bd+(i.terpenuhi&&i.url?'<a class="btn light kecil" href="'+esc(i.url)+'" target="_blank" rel="noopener">Buka ↗</a>':'')+'</div>';
     }).join('')+'</div>';
   });
   const dk=x.dokumen||[];
