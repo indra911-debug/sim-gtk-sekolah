@@ -1294,17 +1294,19 @@ function renderAsesor(){
     h+='<div class="card panel as-gl"><div class="as-gl-h"><span class="as-gl-i">👥</span><div><h2>Kelengkapan administrasi per GTK</h2><small>'+rows.length+' GTK · '+_ter+' dari '+_tot+' kewajiban terpenuhi</small></div></div><div class="tablewrap"><table class="mini as-tb"><thead><tr><th>No</th><th>Nama</th><th>Tugas tambahan</th><th>Kewajiban</th><th>Terpenuhi</th><th>Kelengkapan</th><th></th></tr></thead><tbody>'+rows.map((x,i)=>{const w=_wr[i%_wr.length];const pc=nul(x.persentase)?null:x.persentase;return '<tr><td><span class="as-no">'+(i+1)+'</span></td><td><div class="as-nm"><span class="as-av" style="background:'+w+'">'+esc(String(x.nama||'?').trim().charAt(0).toUpperCase())+'</span><b>'+esc(x.nama)+'</b></div></td><td>'+((x.tugas||[]).length?(x.tugas||[]).map(t=>'<span class="as-chip">'+esc(t)+'</span>').join(''):'<span class="muted">-</span>')+'</td><td><span class="as-num">'+x.totalKewajiban+'</span></td><td><span class="as-num ok">'+x.terpenuhi+'</span></td><td>'+(pc===null?'<span class="muted">–</span>':'<div class="sk-pb"><span><i style="width:'+Math.max(pc,2)+'%;background:'+_pc(pc)+'"></i></span><em style="color:'+_pc(pc)+'">'+pc+'%</em></div>')+'</td><td>'+(x.id?'<button class="btn as-go" onclick="asesorBuka(\''+esc(x.id)+'\',true)">Lihat rincian →</button>':'')+'</td></tr>';}).join('')+'</tbody></table></div></div>';
   }
   if(asesorTab==='pkks'){
+    const isAdm=!!currentUser&&currentUser.peran==='ADMIN';
     const dims=[['MANAJERIAL','Manajerial'],['KEWIRAUSAHAAN','Kewirausahaan'],['SUPERVISI','Supervisi']];
     h+='<div class="sk-bid sk-3">'+dims.map((x,i)=>{const r=rs[x[0]]||{target:0,terisi:0};const p=r.target?Math.round(r.terisi/r.target*100):0;return '<div class="card sk-bc" style="--c:'+['#1f66f0','#14a860','#8059ec'][i]+'"><div class="sk-bh"><b>'+x[1]+'</b></div><div class="sk-bm">'+ringHtml(p,70)+'<div><div class="sk-n">'+r.terisi+' / '+r.target+'</div><small class="muted">bukti terisi</small></div></div></div>';}).join('')+'</div>';
     dims.forEach(x=>{
       const bs=(k.butir||[]).filter(b=>b.BIDANG===x[0]);
       h+='<div class="card panel" style="margin-bottom:14px"><div class="ph"><h2>'+x[1]+'</h2><span><button class="btn light kecil" onclick="pkksAsesorSemua(\''+x[0]+'\',true)">Buka semua</button> <button class="btn light kecil" onclick="pkksAsesorSemua(\''+x[0]+'\',false)">Tutup semua</button></span></div>'+(bs.map(b=>{
         const ev=(k.bukti||[]).filter(y=>y.ID_BUTIR===b.ID_BUTIR);const tg=(String(b.DESKRIPSI||'').match(/TARGET_BUKTI:(\d+)/)||[0,1])[1];const ds=pkksDesk(b),bid=esc(b.ID_BUTIR);
-        const det='<div class="pk-det" id="pkd-'+bid+'" data-pkd="'+x[0]+'" style="display:none">'+(ds?'<p class="muted" style="margin:0 0 8px">'+esc(ds)+'</p>':'')+(ev.length?ev.map(y=>'<div class="pk-ev"><b>'+esc(y.JUDUL_BUKTI||'Bukti')+'</b>'+(y.KETERANGAN?'<span class="muted"> — '+esc(y.KETERANGAN)+'</span>':'')+'<small class="muted" style="display:block">'+esc(y.KONTRIBUTOR_NAMA||'')+' • 📅 '+esc(y.WAKTU_KIRIM||'')+' • '+esc(y.METODE||'')+(y.URL?' • <a href="'+esc(y.URL)+'" target="_blank" rel="noopener">Buka ↗</a>':'')+'</small></div>').join(''):'<div class="muted">Belum ada bukti yang diunggah untuk butir ini.</div>')+'</div>';
+        const det='<div class="pk-det" id="pkd-'+bid+'" data-pkd="'+x[0]+'" style="display:none">'+(ds?'<p class="muted" style="margin:0 0 8px">'+esc(ds)+'</p>':'')+(ev.length?ev.map(y=>'<div class="pk-ev"><b>'+esc(y.JUDUL_BUKTI||'Bukti')+'</b>'+(y.KETERANGAN?'<span class="muted"> — '+esc(y.KETERANGAN)+'</span>':'')+'<small class="muted" style="display:block">'+esc(y.KONTRIBUTOR_NAMA||'')+' • 📅 '+esc(y.WAKTU_KIRIM||'')+' • '+esc(y.METODE||'')+(y.URL?' • <a href="'+esc(y.URL)+'" target="_blank" rel="noopener">Buka ↗</a>':'')+'</small>'+(isAdm&&y.ID_BUKTI?'<div class="pk-act"><button class="btn light kecil" onclick="asesorPkksGanti(\''+esc(y.ID_BUKTI)+'\')">✎ Ganti link</button><button class="btn danger kecil" onclick="asesorPkksHapus(\''+esc(y.ID_BUKTI)+'\')">🗑 Hapus</button></div>':'')+'</div>').join(''):'<div class="muted">Belum ada bukti yang diunggah untuk butir ini.</div>')+'</div>';
         return '<div class="aktv"><span class="ikon">'+(ev.length>=tg?'✅':'⬜')+'</span><div style="min-width:0;flex:1"><button type="button" class="pk-tog" onclick="pkksAsesorToggle(\''+bid+'\')"><span id="pkc-'+bid+'">▸</span> <b>'+esc(b.KODE_BUTIR)+' · '+esc(b.JUDUL_BUTIR)+'</b></button>'+det+'</div><span class="pill">'+ev.length+' / '+tg+'</span></div>';}).join('')||'<div class="muted">Belum ada butir.</div>')+'</div>';
     });
   }
   box.innerHTML=h;
+  if(asesorPkksBuka&&asesorTab==='pkks'){const _b=asesorPkksBuka;asesorPkksBuka='';try{pkksAsesorToggle(_b);}catch(e){}}
 }
 function simpanFotoProfil(){
   const input=document.getElementById('fotoProfilFile');const msg=document.getElementById('fotoMessage');const file=input&&input.files[0];
@@ -1518,6 +1520,21 @@ function pkksUbahSimpan(id){
 function pkksHapusBukti(id){
  if(!confirm('Hapus catatan bukti ini? File asli di Google Drive tidak ikut dihapus.'))return;
  callApi('apiKinerjaHapusBukti',[id],r=>{loadKinerja();},e=>alert(e.message||String(e)));
+}
+let asesorPkksBuka='';
+function _asesorPkksCari(id){return((asesorData&&asesorData.pkks&&asesorData.pkks.bukti)||[]).find(y=>y.ID_BUKTI===id);}
+function asesorPkksGanti(id){
+  const x=_asesorPkksCari(id);if(!x)return;
+  const url=prompt('Masukkan tautan Google Drive/Docs yang baru:',x.URL||'');
+  if(url===null||!url.trim())return;
+  asesorPkksBuka=x.ID_BUTIR;
+  callApi('apiKinerjaUbahBukti',[id,{judul:x.JUDUL_BUKTI,url:url.trim(),keterangan:x.KETERANGAN||''}],r=>{alert(r.message||'Bukti diperbarui.');loadAsesor();},e=>alert(e.message||String(e)));
+}
+function asesorPkksHapus(id){
+  const x=_asesorPkksCari(id);if(!x)return;
+  if(!confirm('Hapus catatan bukti PKKS ini? File asli di Google Drive tidak ikut dihapus.'))return;
+  asesorPkksBuka=x.ID_BUTIR;
+  callApi('apiKinerjaHapusBukti',[id],r=>{alert(r.message||'Bukti dihapus.');loadAsesor();},e=>alert(e.message||String(e)));
 }
 function pkksAsesorToggle(id){const e=document.getElementById('pkd-'+id);if(!e)return;const on=e.style.display!=='none';e.style.display=on?'none':'block';const c=document.getElementById('pkc-'+id);if(c)c.textContent=on?'▸':'▾';}
 function pkksAsesorSemua(bidang,buka){document.querySelectorAll('[data-pkd="'+bidang+'"]').forEach(e=>{e.style.display=buka?'block':'none';const c=document.getElementById('pkc-'+e.id.slice(4));if(c)c.textContent=buka?'▾':'▸';});}
