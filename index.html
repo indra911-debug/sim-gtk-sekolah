@@ -398,6 +398,7 @@ body{background:#e9f0fc;color:var(--ink)}
 .as-no{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:8px;background:#e4ecff;color:#1f4fb8;font-weight:800;font-size:12px}.as-nm{display:flex;align-items:center;gap:10px}.as-av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;box-shadow:0 4px 10px rgba(0,0,0,.18);flex:none}
 .as-chip{display:inline-block;margin:2px 4px 2px 0;padding:3px 10px;border-radius:999px;background:#efe8ff;color:#5b34c9;font-size:12px;font-weight:700}.as-num{display:inline-block;min-width:34px;text-align:center;padding:3px 8px;border-radius:8px;background:#e8eefc;color:#0b1f4d;font-weight:800}.as-num.ok{background:#dcf6e8;color:#0d7a43}
 .as-tb .sk-pb span{height:10px;background:#dde6f6}.as-go{background:linear-gradient(135deg,#1f66f0,#4f8cff);color:#fff;border:0;border-radius:10px;padding:7px 12px;font-weight:800;font-size:12.5px;box-shadow:0 5px 12px rgba(31,102,240,.35);white-space:nowrap;cursor:pointer}.as-go:hover{filter:brightness(1.08)}
+.adm-fix{margin-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.as-row .btn.kecil{margin-left:6px;white-space:nowrap}
 .as-per{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:8px}.as-pl{font-size:11.5px;font-weight:800;color:#1f4fb8;background:#e6eeff;border-radius:999px;padding:3px 10px;margin-right:4px}.pch{display:inline-block;min-width:38px;text-align:center;padding:4px 7px;border-radius:8px;font-size:12px;font-weight:700;background:#eef1f7;color:#8793ad;text-decoration:none;border:1px solid #e0e6f2}.pch.pw{padding:4px 12px}.pch.ok{background:linear-gradient(135deg,#14a860,#3fcf8e);color:#fff;border-color:transparent;box-shadow:0 3px 8px rgba(20,168,96,.35)}a.pch.ok:hover{filter:brightness(1.07)}.pch.sel{outline:2px solid #1f66f0;outline-offset:1px}
 .sk-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;margin-bottom:14px}.sk-grid>*{min-width:0}
 .sk-pb{display:flex;align-items:center;gap:8px}.sk-pb span{flex:1;height:8px;border-radius:8px;background:#e3eaf6;overflow:hidden;min-width:50px}.sk-pb i{display:block;height:100%;border-radius:8px}.sk-pb em{font-style:normal;font-weight:700;min-width:38px}
@@ -1097,6 +1098,11 @@ function hapusDokumen(id){
   if(!confirm('Hapus catatan arsip ini? File asli di Google Drive tidak ikut dihapus.'))return;
   callApi('apiAdminHapusDokumen',[id],r=>{alert(r.message||'Catatan dihapus.');loadDocs();},e=>alert(e.message||String(e)));
 }
+function admGantiLink(docId,oldUrl){
+  const url=prompt('Masukkan tautan Google Drive/Docs yang benar:',oldUrl||'');
+  if(url===null||!url.trim())return;
+  callApi('apiGantiLinkDokumenSaya',[docId,url.trim()],r=>{alert(r.message||'Link diganti.');loadAdministrasi();},e=>alert(e.message||String(e)));
+}
 function gantiLinkDokumen(id,oldUrl){
   const url=prompt('Masukkan tautan Google Drive/Docs yang baru:',oldUrl||'');
   if(url===null||!url.trim())return;
@@ -1235,10 +1241,10 @@ function asesorDetailHtml(){
     if(i.periode!=='BULANAN'&&i.periode!=='SEMESTER')return '';
     const ds=docsOf(i);
     if(i.periode==='BULANAN'){
-      let c=0;const ch=BS.map((m,k)=>{const ym=Y+'-'+String(k+1).padStart(2,'0');const f=ds.find(d=>d.bulan===ym);if(f)c++;const sel=ym===x.periodeAktif?' sel':'';
+      let c=0;const ch=BS.map((m,k)=>{const ym=Y+'-'+String(k+1).padStart(2,'0');const f=ds.filter(d=>d.bulan===ym).pop();if(f)c++;const sel=ym===x.periodeAktif?' sel':'';
         return f&&f.url?'<a class="pch ok'+sel+'" href="'+esc(f.url)+'" target="_blank" rel="noopener" title="Buka dokumen '+BL[k]+' '+Y+'">'+m+' ✓</a>':'<span class="pch'+sel+'" title="Belum ada dokumen '+BL[k]+' '+Y+'">'+m+'</span>';}).join('');
       return '<div class="as-per"><span class="as-pl">Per bulan '+Y+' · '+c+'/12</span>'+ch+'</div>';}
-    const sm=(a1,a2,lab)=>{const f=ds.find(d=>d.bulan&&d.bulan>=a1&&d.bulan<=a2);
+    const sm=(a1,a2,lab)=>{const f=ds.filter(d=>d.bulan&&d.bulan>=a1&&d.bulan<=a2).pop();
       return f&&f.url?'<a class="pch pw ok" href="'+esc(f.url)+'" target="_blank" rel="noopener">'+lab+' ✓</a>':'<span class="pch pw">'+lab+'</span>';};
     return '<div class="as-per"><span class="as-pl">Per tahun ajaran</span>'+sm(Y+'-01',Y+'-06','Genap '+(Y-1)+'/'+Y)+sm(Y+'-07',Y+'-12','Ganjil '+Y+'/'+(Y+1))+'</div>';
   };
@@ -1250,7 +1256,7 @@ function asesorDetailHtml(){
   Object.keys(groups).forEach(gn=>{
     h+='<div class="card panel" style="margin-top:14px"><h2 style="margin:0 0 8px;font-size:17px">'+esc(gn)+'</h2>'+groups[gn].map(i=>{
       const bd=i.terpenuhi?'<span class="abd ok">Terpenuhi</span>':(i.wajib?'<span class="abd wj">Belum</span>':'<span class="abd op">Opsional</span>');
-      return '<div class="as-row"><span class="as-i">'+(i.terpenuhi?'✅':(i.wajib?'⬜':'➖'))+'</span><div class="as-t"><b>'+esc(i.namaDokumen)+'</b><small class="muted">'+esc(i.kategori||'')+(i.periodeLabel?' · '+esc(i.periodeLabel):'')+'</small>'+perHtml(i)+'</div>'+bd+(i.terpenuhi&&i.url?'<a class="btn light kecil" href="'+esc(i.url)+'" target="_blank" rel="noopener">Buka ↗</a>':'')+'</div>';
+      return '<div class="as-row"><span class="as-i">'+(i.terpenuhi?'✅':(i.wajib?'⬜':'➖'))+'</span><div class="as-t"><b>'+esc(i.namaDokumen)+'</b><small class="muted">'+esc(i.kategori||'')+(i.periodeLabel?' · '+esc(i.periodeLabel):'')+'</small>'+perHtml(i)+'</div>'+bd+(i.terpenuhi&&i.url?'<a class="btn light kecil" href="'+esc(i.url)+'" target="_blank" rel="noopener">Buka ↗</a>':'')+(isAdm&&i.docId?(String(i.metode).toUpperCase()==='LINK'?'<button class="btn light kecil" onclick="asesorGantiLink(\''+esc(i.docId)+'\')">✎ Ganti</button>':'')+'<button class="btn danger kecil" onclick="asesorHapusDok(\''+esc(i.docId)+'\')">🗑 Hapus</button>':'')+'</div>';
     }).join('')+'</div>';
   });
   const dk=x.dokumen||[];
@@ -1343,7 +1349,8 @@ function loadAdministrasi(){
     if(!items.length) left='<div class="notice">Template administrasi belum diisi atau belum diaktifkan. Setelah ADMIN mengaktifkan template yang sudah divalidasi sekolah, daftar upload akan muncul di sini.</div>';
     else left=items.map((x,i)=>{
       const bd=x.terpenuhi?'<span class="abd ok">Terpenuhi</span>':(x.wajib?'<span class="abd wj">Wajib</span>':'<span class="abd op">Opsional</span>');
-      const body=x.terpenuhi?'<p class="muted" style="margin:0">Dokumen sudah tercatat. <a href="'+esc(x.url)+'" target="_blank" rel="noopener">Buka dokumen ↗</a></p>':FORMFN(i,x);
+      const _up=String(x.metode||'').toUpperCase()==='UPLOAD';
+      const body=x.terpenuhi?'<p class="muted" style="margin:0">Dokumen sudah tercatat. <a href="'+esc(x.url)+'" target="_blank" rel="noopener">Buka dokumen ↗</a></p>'+(x.docId?'<div class="adm-fix">'+(_up?'<small class="muted">Salah file? Unggah ulang dokumen yang benar lewat <a href="#" onclick="showPage(\'arsip\');return false">Arsip Digital</a>; yang terbaru otomatis dipakai. Untuk menghapus catatan lama, hubungi Admin.</small>':'<button class="btn light kecil" onclick="admGantiLink(\''+esc(x.docId)+'\',\''+esc(x.url)+'\')">✎ Ganti link</button> <small class="muted">Salah menempel link? Ganti di sini. Untuk menghapus, hubungi Admin.</small>')+'</div>':''):FORMFN(i,x);
       return '<div class="acc" id="adm-item-'+i+'"><button class="acc-h" onclick="admAcc('+i+')"><span class="acc-i">'+(x.terpenuhi?'✅':'📘')+'</span><span class="acc-t"><b>'+esc(x.namaDokumen)+'</b><small>'+esc(x.administrasi)+' › '+esc(x.kategori)+'</small></span>'+bd+(x.periodeLabel?'<span class="abd pl">'+esc(x.periodeLabel)+'</span>':'')+'<span class="acc-c">⌄</span></button><div class="acc-b">'+body+'</div></div>';
     }).join('');
     h+='<div class="adm2"><div class="card panel adm-l"><h2>🗂 Daftar Administrasi dan Pengumpulan</h2><div class="adm-list">'+left+'</div></div>'+
