@@ -437,6 +437,21 @@ body{background:#e9f0fc;color:var(--ink)}
 #gtkCount{aspect-ratio:auto;height:34px;min-width:76px;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
 .adm-per{margin-bottom:16px;padding:14px 18px}.adm-per-in{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.adm-per-in small{display:block;margin-top:2px}.adm-per-sel{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.adm-per-sel select{min-width:140px;padding:10px 12px;border:1px solid #cfd9ec;border-radius:12px;background:#fff;color:#12264f;font:inherit;font-weight:600}@media(max-width:600px){.adm-per-sel{width:100%}.adm-per-sel select{flex:1;min-width:0}}
 .as-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}.as-top>div:nth-child(2){flex:1;min-width:180px}.as-stat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.as-stat>div{background:#f3f7ff;border-radius:14px;padding:12px;text-align:center}.as-stat b{display:block;font-size:22px;color:#12264f}.as-stat small{color:#5a6a8a}.as-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #e8eef8}.as-row:first-of-type{border-top:0}.as-i{font-size:18px}.as-t{flex:1;min-width:0}.as-t b{display:block}.as-t small{display:block}@media(max-width:600px){.as-row{flex-wrap:wrap}.as-t{flex-basis:60%}}
+
+/* v18: tile dashboard timbul 3D + ruang PKKS lebih lega */
+.tbig{position:relative;overflow:hidden;border-radius:20px;padding:22px 10px;border-bottom:5px solid rgba(0,0,0,.24);text-shadow:0 2px 4px rgba(0,0,0,.28);box-shadow:0 16px 28px rgba(14,52,130,.32),0 4px 0 rgba(255,255,255,.30) inset,0 -12px 20px rgba(0,0,0,.14) inset;transition:transform .15s,box-shadow .15s,border-bottom-width .15s}
+.tbig:before{content:"";position:absolute;left:0;right:0;top:0;height:52%;background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,0));pointer-events:none}
+.tbig>*{position:relative}
+.tbig .ti{font-size:38px;filter:drop-shadow(0 5px 6px rgba(0,0,0,.30))}
+.tbig:hover{transform:translateY(-5px);box-shadow:0 22px 34px rgba(14,52,130,.38),0 4px 0 rgba(255,255,255,.34) inset,0 -12px 20px rgba(0,0,0,.14) inset}
+.tbig:active{transform:translateY(1px);border-bottom-width:2px;box-shadow:0 6px 12px rgba(14,52,130,.30),0 3px 0 rgba(255,255,255,.2) inset}
+@media(min-width:1001px){
+ #page-kinerja.active{height:auto!important;display:block!important}
+ #page-kinerja .pk-body{min-height:calc(100vh - 130px)}
+ #page-kinerja .pk-main{overflow:visible!important;min-height:calc(100vh - 130px)}
+ #page-kinerja .pklist{overflow:visible!important}
+ #page-kinerja .pk-left{position:sticky;top:6px;align-self:start;overflow:visible}
+}
 </style></head>
 <body>
 <div id="loginView" class="login"><div class="loginbox" id="sesiPulih" style="display:none"><div class="logo">🎓</div><h1>SIM GTK SEKOLAH</h1><b>SMA Negeri 2 Karang Intan</b><p>Memulihkan sesi Anda…</p><div class="sesi-spin"></div></div><div class="loginbox" id="loginBoxUtama"><div class="logo">🎓</div><h1>SIM GTK SEKOLAH</h1><b>SMA Negeri 2 Karang Intan</b><p>Masuk menggunakan akun Google yang telah didaftarkan oleh administrator sekolah.</p><div id="googleButton" style="display:flex;justify-content:center;margin-top:22px"></div><div id="loginError" class="err"></div><div class="notice">Akun Gmail pribadi dan Google Workspace sekolah dapat digunakan setelah didaftarkan pada sistem.</div></div></div>
