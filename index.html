@@ -387,7 +387,7 @@ body{background:#e9f0fc;color:var(--ink)}
 .sk-banner{grid-template-columns:260px 1fr auto 200px}.sk-banner .pk-img{background:linear-gradient(90deg,rgba(20,80,200,0) 60%,#1450c8 100%),var(--foto) center 58%/cover no-repeat}
 #schoolBox .pk-track i{background:#fff}
 .sk-bid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:14px}
-.sk-bc{padding:14px 16px;border-top:4px solid var(--c)}.sk-b{--c:#1f66f0}.sk-g{--c:#14a860}.sk-o{--c:#f8a620}.sk-p{--c:#8059ec}
+.sk-bc{padding:14px 16px;border-top:4px solid var(--c)}.sk-click{cursor:pointer;transition:transform .15s,box-shadow .15s}.sk-click:hover,.sk-click:focus-visible{transform:translateY(-3px);box-shadow:0 14px 26px rgba(20,60,140,.22);outline:none}.sk-go{margin-left:auto;font-size:12px;font-weight:700;color:var(--c)}.as-gtk{border:1px solid #dfe8f6;border-radius:12px;margin-top:10px;background:#fff;overflow:hidden}.as-gtk>summary{display:flex;align-items:center;gap:12px;padding:11px 14px;cursor:pointer;list-style:none;flex-wrap:wrap}.as-gtk>summary::-webkit-details-marker{display:none}.as-gtk>summary:before{content:'▸';color:#1f66f0;font-weight:800}.as-gtk[open]>summary:before{content:'▾'}.as-gtk[open]>summary{background:#f3f7ff;border-bottom:1px solid #dfe8f6}.as-gn{flex:1;min-width:180px;display:flex;flex-direction:column}.as-gc{font-weight:800;color:#0b1f4d}.as-gtk .as-row{padding-left:14px;padding-right:14px}.sk-b{--c:#1f66f0}.sk-g{--c:#14a860}.sk-o{--c:#f8a620}.sk-p{--c:#8059ec}
 .sk-bh{display:flex;align-items:center;gap:10px;margin-bottom:10px}.sk-bi{width:34px;height:34px;border-radius:10px;background:var(--c);display:grid;place-items:center;font-size:18px}
 .sk-bm{display:flex;align-items:center;gap:14px}.sk-bm small{display:block}.sk-n{font-size:22px;font-weight:800}
 .sk-bc .ringp{background:conic-gradient(var(--c) calc(var(--p)*1%),#e3eaf6 0)}
@@ -1152,7 +1152,7 @@ function loadProfile(){
   },e=>document.getElementById('profileBox').textContent=e.message||String(e));
 }
 
-let asesorData=null,asesorTab='ringkasan',asesorDetail=null,asesorPeriode='';
+let asesorData=null,asesorTab='ringkasan',asesorDetail=null,asesorPeriode='',asesorBidang=null;
 function asesorBuka(id,reset){
   if(reset||!asesorPeriode)asesorPeriode=_bulanIni();
   const a=asesorPeriode.split('-');
@@ -1162,7 +1162,39 @@ function asesorBuka(id,reset){
 function asesorTutup(){asesorDetail=null;renderAsesor();}
 function asesorSetPeriode(){
   asesorPeriode=document.getElementById('asesorTahun').value+'-'+document.getElementById('asesorBulan').value;
+  if(asesorBidang&&asesorBidang.key){asesorBidangBuka(asesorBidang.key);return;}
   if(asesorDetail&&asesorDetail.id)asesorBuka(asesorDetail.id);
+}
+const ASES_BIDANG={KURIKULUM:'Kurikulum',KESISWAAN:'Kesiswaan',SARPRAS:'Sarpras',HUMAS:'Humas'};
+function asesorBidangBuka(key,reset){
+  if(reset||!asesorPeriode)asesorPeriode=_bulanIni();
+  const a=asesorPeriode.split('-');
+  asesorBidang={loading:true,key:key};renderAsesor();
+  callApi('apiAsesorDetailBidang',[key,a[1],a[0]],r=>{asesorBidang=Object.assign({key:key},r);renderAsesor();},e=>{asesorBidang={error:e.message||String(e),key:key};renderAsesor();});
+}
+function asesorBidangTutup(){asesorBidang=null;renderAsesor();}
+function asesorBidangSemua(buka){document.querySelectorAll('#asesorBox details.as-gtk').forEach(e=>{e.open=buka;});}
+function asesorBidangHtml(){
+  const x=asesorBidang;const nul=v=>v===null||v===undefined;
+  const nama=ASES_BIDANG[x.key]||x.key;
+  if(x.loading)return '<div class="card panel">Memuat dokumen bidang '+esc(nama)+'…</div>';
+  if(x.error)return '<div class="card panel">'+esc(x.error)+'<div style="margin-top:10px"><button class="btn light" onclick="asesorBidangTutup()">← Kembali</button></div></div>';
+  const BL=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  const a=(x.periodeAktif||_bulanIni()).split('-');const yNow=new Date().getFullYear();
+  const yrs=[yNow-1,yNow,yNow+1];if(!yrs.includes(Number(a[0])))yrs.push(Number(a[0]));
+  const rows=x.daftarGtk||[];
+  let h='<div class="card panel as-det"><div class="as-top"><button class="btn light kecil" onclick="asesorBidangTutup()">← Ringkasan</button><div><h2 style="margin:0">Dokumen bidang '+esc(nama)+'</h2><small class="muted">Dokumen yang dikumpulkan GTK untuk bidang ini</small></div>'+
+    '<div class="adm-per-sel"><select id="asesorBulan" onchange="asesorSetPeriode()">'+BL.map((n,i)=>'<option value="'+String(i+1).padStart(2,'0')+'"'+(a[1]===String(i+1).padStart(2,'0')?' selected':'')+'>'+n+'</option>').join('')+'</select><select id="asesorTahun" onchange="asesorSetPeriode()">'+yrs.sort().map(v=>'<option value="'+v+'"'+(String(v)===a[0]?' selected':'')+'>'+v+'</option>').join('')+'</select></div></div>'+
+    '<div class="as-stat"><div><b>'+(x.totalGtk||0)+'</b><small>GTK terkait</small></div><div><b>'+(x.terpenuhi||0)+' / '+(x.totalKewajiban||0)+'</b><small>Dokumen terpenuhi</small></div><div><b>'+(nul(x.persentase)?'–':x.persentase+'%')+'</b><small>Kelengkapan</small></div></div>'+
+    '<p class="muted" style="margin:8px 0 0">Dokumen bulanan dinilai pada bulan yang dipilih; dokumen semester dinilai pada semester bulan tersebut.</p></div>';
+  if(!rows.length)return h+'<div class="card panel" style="margin-top:14px"><div class="notice">Belum ada template administrasi untuk bidang ini.</div></div>';
+  h+='<div class="card panel" style="margin-top:14px"><div class="ph"><h2>Rincian per GTK</h2><span><button class="btn light kecil" onclick="asesorBidangSemua(true)">Buka semua</button> <button class="btn light kecil" onclick="asesorBidangSemua(false)">Tutup semua</button></span></div>'+
+  rows.map(g=>'<details class="as-gtk"><summary><span class="as-gn"><b>'+esc(g.nama)+'</b><small class="muted">'+esc((g.tugas||[]).join(', ')||'-')+'</small></span><span class="as-gc">'+g.terpenuhi+' / '+g.totalKewajiban+'</span>'+(nul(g.persentase)?'':'<span class="sk-pb"><span><i style="width:'+g.persentase+'%;background:#1f66f0"></i></span><em>'+g.persentase+'%</em></span>')+'</summary>'+
+    (g.items||[]).map(i=>{
+      const bd=i.terpenuhi?'<span class="abd ok">Terpenuhi</span>':(i.wajib?'<span class="abd wj">Belum</span>':'<span class="abd op">Opsional</span>');
+      return '<div class="as-row"><span class="as-i">'+(i.terpenuhi?'✅':(i.wajib?'⬜':'➖'))+'</span><div class="as-t"><b>'+esc(i.namaDokumen)+'</b><small class="muted">'+esc(i.administrasi||i.kategori||'')+(i.periodeLabel?' · '+esc(i.periodeLabel):'')+'</small></div>'+bd+(i.terpenuhi&&i.url?'<a class="btn light kecil" href="'+esc(i.url)+'" target="_blank" rel="noopener">Buka ↗</a>':'')+'</div>';
+    }).join('')+'</details>').join('')+'</div>';
+  return h;
 }
 function asesorDetailHtml(){
   const x=asesorDetail;const nul=v=>v===null||v===undefined;
@@ -1188,7 +1220,7 @@ function asesorDetailHtml(){
   h+='<div class="card panel" style="margin-top:14px"><h2 style="margin:0 0 8px;font-size:17px">Riwayat dokumen terunggah ('+dk.length+')</h2>'+(dk.length?'<div class="tablewrap"><table class="mini"><thead><tr><th>Bulan</th><th>Dokumen</th><th>Kategori</th><th>Tautan</th></tr></thead><tbody>'+dk.map(d=>{const b=(d.bulan||'').split('-');return '<tr><td>'+(b[1]?esc(BL[Number(b[1])-1]+' '+b[0]):'-')+'</td><td>'+esc(d.namaDokumen)+'</td><td>'+esc(d.kategori)+'</td><td>'+(d.url?'<a href="'+esc(d.url)+'" target="_blank" rel="noopener">Buka ↗</a>':'-')+'</td></tr>';}).join('')+'</tbody></table></div>':'<div class="muted">Belum ada dokumen yang diunggah.</div>')+'</div>';
   return h;
 }
-function asesorGo(t){asesorTab=t;asesorDetail=null;renderAsesor();}
+function asesorGo(t){asesorTab=t;asesorDetail=null;asesorBidang=null;renderAsesor();}
 function loadAsesor(){
   if(!idToken)return;
   callApi('apiAsesorData',[],r=>{asesorData=r;renderAsesor();},e=>{document.getElementById('asesorBox').innerHTML='<div class="card panel">'+esc(e.message||String(e))+'</div>';});
@@ -1203,9 +1235,10 @@ function renderAsesor(){
   h+='<div class="pk-stats">'+st.map(x=>'<div class="pk-stat '+x[0]+'"><div class="pk-ico">'+x[1]+'</div><div class="pk-st-t"><small>'+x[2]+'</small><b>'+x[3]+'</b>'+(x[4]===null?'':'<div class="pk-st-b"><span class="pk-track"><i style="width:'+x[4]+'%"></i></span></div>')+'</div></div>').join('')+'</div>';
   const tabs=[['ringkasan','Ringkasan'],['gtk','Kelengkapan GTK'],['pkks','PKKS']];
   h+='<div class="pk-tabs">'+tabs.map(t=>'<button class="'+(asesorTab===t[0]?'on':'')+'" onclick="asesorGo(\''+t[0]+'\')">'+t[1]+'</button>').join('')+'</div>';
+  if(asesorTab==='ringkasan'&&asesorBidang){box.innerHTML=h+asesorBidangHtml();return;}
   if(asesorTab==='ringkasan'){
     const bid=Object.entries(d.bidang||{});
-    h+='<div class="sk-bid">'+bid.map(([key,v])=>{const c=col[key]||['#1f66f0',key];const n=nul(v.persentase);return '<div class="card sk-bc" style="--c:'+c[0]+'"><div class="sk-bh"><b>'+esc(c[1])+'</b></div><div class="sk-bm">'+(n?'<div class="ringp cnt" style="--p:0;--s:70px"><b>–</b></div>':ringHtml(v.persentase,70))+'<div><div class="sk-n">'+v.terpenuhi+' / '+v.totalKewajiban+'</div><small class="muted">'+(n?'Belum dikonfigurasi':'dokumen terpenuhi')+'</small></div></div></div>';}).join('')+'</div>';
+    h+='<div class="sk-bid">'+bid.map(([key,v])=>{const c=col[key]||['#1f66f0',key];const n=nul(v.persentase);return '<div class="card sk-bc sk-click" role="button" tabindex="0" title="Lihat dokumen bidang '+esc(c[1])+'" onclick="asesorBidangBuka(\''+key+'\',true)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();asesorBidangBuka(\''+key+'\',true)}"><div class="sk-bh"><b>'+esc(c[1])+'</b><span class="sk-go">Lihat dokumen →</span></div><div class="sk-bm">'+(n?'<div class="ringp cnt" style="--p:0;--s:70px"><b>–</b></div>':ringHtml(v.persentase,70))+'<div><div class="sk-n">'+v.terpenuhi+' / '+v.totalKewajiban+'</div><small class="muted">'+(n?'Belum dikonfigurasi':'dokumen terpenuhi')+'</small></div></div></div>';}).join('')+'</div>';
     h+='<div class="card panel"><h2>Kelengkapan administrasi sekolah</h2><div class="muted">'+d.terpenuhi+' dari '+d.totalKewajiban+' kewajiban terpenuhi ('+renderPercent(d.persentase)+').</div></div>';
   }
   if(asesorTab==='gtk'&&asesorDetail){box.innerHTML=h+asesorDetailHtml();return;}
