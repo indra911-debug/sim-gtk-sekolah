@@ -1177,9 +1177,11 @@ function asesorBuka(id,reset){
 }
 function asesorTutup(){asesorDetail=null;renderAsesor();}
 function bukaKelengkapanGtk(){asesorTab='gtk';asesorDetail=null;asesorBidang=null;showPage('asesor');}
-function _asesorSegarkan(){const id=asesorDetail&&asesorDetail.id;if(id)asesorBuka(id);callApi('apiAsesorData',[],r=>{asesorData=r;if(!asesorDetail||!asesorDetail.id||asesorDetail.loading===false)renderAsesor();},()=>{});}
+function _asesorSegarkan(){const id=asesorDetail&&asesorDetail.id;if(id)asesorBuka(id);else if(asesorBidang&&asesorBidang.key)asesorBidangBuka(asesorBidang.key);callApi('apiAsesorData',[],r=>{asesorData=r;if(!asesorDetail||!asesorDetail.id||asesorDetail.loading===false)renderAsesor();},()=>{});}
 function asesorGantiLink(docId){
-  const d=((asesorDetail&&asesorDetail.dokumen)||[]).find(x=>x.id===docId);if(!d)return;
+  let d=((asesorDetail&&asesorDetail.dokumen)||[]).find(x=>x.id===docId);
+  if(!d&&asesorBidang&&asesorBidang.daftarGtk)asesorBidang.daftarGtk.forEach(g=>(g.items||[]).forEach(i=>{if(i.docId===docId)d={url:i.url};}));
+  if(!d)return;
   const url=prompt('Masukkan tautan Google Drive/Docs yang baru:',d.url||'');
   if(url===null||!url.trim())return;
   callApi('apiAdminGantiLinkDokumen',[docId,url.trim()],r=>{alert(r.message||'Link diperbarui.');_asesorSegarkan();},e=>alert(e.message||String(e)));
@@ -1210,7 +1212,7 @@ function asesorBidangHtml(){
   const BL=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
   const a=(x.periodeAktif||_bulanIni()).split('-');const yNow=new Date().getFullYear();
   const yrs=[yNow-1,yNow,yNow+1];if(!yrs.includes(Number(a[0])))yrs.push(Number(a[0]));
-  const rows=x.daftarGtk||[];
+  const rows=x.daftarGtk||[];const isAdm=!!currentUser&&currentUser.peran==='ADMIN';
   let h='<div class="card panel as-det"><div class="as-top"><button class="btn light kecil" onclick="asesorBidangTutup()">← Ringkasan</button><div><h2 style="margin:0">Dokumen bidang '+esc(nama)+'</h2><small class="muted">Dokumen yang dikumpulkan GTK untuk bidang ini</small></div>'+
     '<div class="adm-per-sel"><select id="asesorBulan" onchange="asesorSetPeriode()">'+BL.map((n,i)=>'<option value="'+String(i+1).padStart(2,'0')+'"'+(a[1]===String(i+1).padStart(2,'0')?' selected':'')+'>'+n+'</option>').join('')+'</select><select id="asesorTahun" onchange="asesorSetPeriode()">'+yrs.sort().map(v=>'<option value="'+v+'"'+(String(v)===a[0]?' selected':'')+'>'+v+'</option>').join('')+'</select></div></div>'+
     '<div class="as-stat"><div><b>'+(x.totalGtk||0)+'</b><small>GTK terkait</small></div><div><b>'+(x.terpenuhi||0)+' / '+(x.totalKewajiban||0)+'</b><small>Dokumen terpenuhi</small></div><div><b>'+(nul(x.persentase)?'–':x.persentase+'%')+'</b><small>Kelengkapan</small></div></div>'+
@@ -1220,7 +1222,7 @@ function asesorBidangHtml(){
   rows.map(g=>'<details class="as-gtk"><summary><span class="as-gn"><b>'+esc(g.nama)+'</b><small class="muted">'+esc((g.tugas||[]).join(', ')||'-')+'</small></span><span class="as-gc">'+g.terpenuhi+' / '+g.totalKewajiban+'</span>'+(nul(g.persentase)?'':'<span class="sk-pb"><span><i style="width:'+g.persentase+'%;background:#1f66f0"></i></span><em>'+g.persentase+'%</em></span>')+'</summary>'+
     (g.items||[]).map(i=>{
       const bd=i.terpenuhi?'<span class="abd ok">Terpenuhi</span>':(i.wajib?'<span class="abd wj">Belum</span>':'<span class="abd op">Opsional</span>');
-      return '<div class="as-row"><span class="as-i">'+(i.terpenuhi?'✅':(i.wajib?'⬜':'➖'))+'</span><div class="as-t"><b>'+esc(i.namaDokumen)+'</b><small class="muted">'+esc(i.administrasi||i.kategori||'')+(i.periodeLabel?' · '+esc(i.periodeLabel):'')+'</small></div>'+bd+(i.terpenuhi&&i.url?'<a class="btn light kecil" href="'+esc(i.url)+'" target="_blank" rel="noopener">Buka ↗</a>':'')+'</div>';
+      return '<div class="as-row"><span class="as-i">'+(i.terpenuhi?'✅':(i.wajib?'⬜':'➖'))+'</span><div class="as-t"><b>'+esc(i.namaDokumen)+'</b><small class="muted">'+esc(i.administrasi||i.kategori||'')+(i.periodeLabel?' · '+esc(i.periodeLabel):'')+'</small></div>'+bd+(i.terpenuhi&&i.url?'<a class="btn light kecil" href="'+esc(i.url)+'" target="_blank" rel="noopener">Buka ↗</a>':'')+(isAdm&&i.docId?(String(i.metode).toUpperCase()==='LINK'?'<button class="btn light kecil" onclick="asesorGantiLink(\''+esc(i.docId)+'\')">✎ Ganti</button>':'')+'<button class="btn danger kecil" onclick="asesorHapusDok(\''+esc(i.docId)+'\')">🗑 Hapus</button>':'')+'</div>';
     }).join('')+'</details>').join('')+'</div>';
   return h;
 }
