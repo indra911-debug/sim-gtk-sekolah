@@ -195,6 +195,10 @@ th{background:#f6f8fd;color:#5b6d8a}
 .arsip-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.arsip-tools label{font-weight:700;font-size:13px}.arsip-tools select{min-width:200px;max-width:100%}
 .bln-chip{display:inline-block;background:#dbe8ff;color:#1d4ed8;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;white-space:nowrap}.bln-chip.est{background:#eef1f7;color:#64748b;font-style:italic}
 .sesi-spin{width:34px;height:34px;margin:22px auto 6px;border:4px solid #dbe5f7;border-top-color:#2563eb;border-radius:50%;animation:sesispin .9s linear infinite}@keyframes sesispin{to{transform:rotate(360deg)}}
+.pk-desk{background:#f4f8ff;border:1px solid #dbe8ff;border-radius:12px;padding:10px 12px;margin:10px 0}.pk-desk p{margin:4px 0 0;font-size:13px}
+.pk-bukti{margin-bottom:10px}.pk-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}.kecil{padding:6px 12px;font-size:12px}
+.pk-tog{display:block;width:100%;text-align:left;background:none;border:0;padding:2px 0;cursor:pointer;font:inherit;color:inherit}.pk-tog:hover b{color:#1f66f0}
+.pk-det{margin:8px 0 4px;padding:10px 12px;background:#f7f9fd;border:1px solid #e3eaf7;border-radius:12px}.pk-ev{padding:6px 0;border-bottom:1px dashed #dfe6f3}.pk-ev:last-child{border-bottom:0}
 .tg-box{border:1px solid #cfd9ee;border-radius:14px;padding:12px;background:#fff}.tg-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .tg-chip{display:inline-flex;align-items:center;gap:6px;background:#fff1c9;color:#8a5a00;border-radius:999px;padding:5px 6px 5px 12px;font-size:13px;font-weight:700;max-width:100%}
 .tg-chip button{border:0;background:#f3c969;color:#6b4400;border-radius:50%;width:22px;height:22px;cursor:pointer;font-size:12px;line-height:22px;padding:0;flex:none}.tg-chip button:hover{background:#e0a92a;color:#fff}
@@ -1133,7 +1137,10 @@ function renderAsesor(){
     h+='<div class="sk-bid sk-3">'+dims.map((x,i)=>{const r=rs[x[0]]||{target:0,terisi:0};const p=r.target?Math.round(r.terisi/r.target*100):0;return '<div class="card sk-bc" style="--c:'+['#1f66f0','#14a860','#8059ec'][i]+'"><div class="sk-bh"><b>'+x[1]+'</b></div><div class="sk-bm">'+ringHtml(p,70)+'<div><div class="sk-n">'+r.terisi+' / '+r.target+'</div><small class="muted">bukti terisi</small></div></div></div>';}).join('')+'</div>';
     dims.forEach(x=>{
       const bs=(k.butir||[]).filter(b=>b.BIDANG===x[0]);
-      h+='<div class="card panel" style="margin-bottom:14px"><h2>'+x[1]+'</h2>'+(bs.map(b=>{const ev=(k.bukti||[]).filter(y=>y.ID_BUTIR===b.ID_BUTIR);const tg=(String(b.DESKRIPSI||'').match(/TARGET_BUKTI:(\d+)/)||[0,1])[1];return '<div class="aktv"><span class="ikon">'+(ev.length>=tg?'✅':'⬜')+'</span><div style="min-width:0"><b>'+esc(b.KODE_BUTIR)+' · '+esc(b.JUDUL_BUTIR)+'</b>'+ev.map(y=>'<small class="muted" style="display:block">'+esc(y.JUDUL_BUKTI||'Bukti')+(y.URL?' · <a href="'+esc(y.URL)+'" target="_blank" rel="noopener">Buka ↗</a>':'')+'</small>').join('')+'</div><span class="pill">'+ev.length+' / '+tg+'</span></div>';}).join('')||'<div class="muted">Belum ada butir.</div>')+'</div>';
+      h+='<div class="card panel" style="margin-bottom:14px"><div class="ph"><h2>'+x[1]+'</h2><span><button class="btn light kecil" onclick="pkksAsesorSemua(\''+x[0]+'\',true)">Buka semua</button> <button class="btn light kecil" onclick="pkksAsesorSemua(\''+x[0]+'\',false)">Tutup semua</button></span></div>'+(bs.map(b=>{
+        const ev=(k.bukti||[]).filter(y=>y.ID_BUTIR===b.ID_BUTIR);const tg=(String(b.DESKRIPSI||'').match(/TARGET_BUKTI:(\d+)/)||[0,1])[1];const ds=pkksDesk(b),bid=esc(b.ID_BUTIR);
+        const det='<div class="pk-det" id="pkd-'+bid+'" data-pkd="'+x[0]+'" style="display:none">'+(ds?'<p class="muted" style="margin:0 0 8px">'+esc(ds)+'</p>':'')+(ev.length?ev.map(y=>'<div class="pk-ev"><b>'+esc(y.JUDUL_BUKTI||'Bukti')+'</b>'+(y.KETERANGAN?'<span class="muted"> — '+esc(y.KETERANGAN)+'</span>':'')+'<small class="muted" style="display:block">'+esc(y.KONTRIBUTOR_NAMA||'')+' • 📅 '+esc(y.WAKTU_KIRIM||'')+' • '+esc(y.METODE||'')+(y.URL?' • <a href="'+esc(y.URL)+'" target="_blank" rel="noopener">Buka ↗</a>':'')+'</small></div>').join(''):'<div class="muted">Belum ada bukti yang diunggah untuk butir ini.</div>')+'</div>';
+        return '<div class="aktv"><span class="ikon">'+(ev.length>=tg?'✅':'⬜')+'</span><div style="min-width:0;flex:1"><button type="button" class="pk-tog" onclick="pkksAsesorToggle(\''+bid+'\')"><span id="pkc-'+bid+'">▸</span> <b>'+esc(b.KODE_BUTIR)+' · '+esc(b.JUDUL_BUTIR)+'</b></button>'+det+'</div><span class="pill">'+ev.length+' / '+tg+'</span></div>';}).join('')||'<div class="muted">Belum ada butir.</div>')+'</div>';
     });
   }
   box.innerHTML=h;
@@ -1306,7 +1313,7 @@ function pkksRekapHtml(){
 }
 function pkksDokumenHtml(){
  const bm={};(kinerjaCache.butir||[]).forEach(b=>{bm[b.ID_BUTIR]=b;});const bk=kinerjaCache.bukti||[];
- return '<div class="pkhead"><span class="pkh-ico">📁</span><h2>Dokumen Bukti ('+bk.length+')</h2></div><div class="tablewrap pklist"><table class="mini"><thead><tr><th>Butir</th><th>Judul bukti</th><th>Kontributor</th><th>Waktu</th><th>Metode</th><th></th></tr></thead><tbody>'+(bk.map(x=>{const b=bm[x.ID_BUTIR]||{};return '<tr><td><b>'+esc(b.KODE_BUTIR||'')+'</b></td><td>'+esc(x.JUDUL_BUKTI)+'</td><td>'+esc(x.KONTRIBUTOR_NAMA)+'</td><td>'+esc(x.WAKTU_KIRIM)+'</td><td>'+esc(x.METODE)+'</td><td>'+(x.URL?'<a href="'+esc(x.URL)+'" target="_blank" rel="noopener">Buka</a>':'')+'</td></tr>';}).join('')||'<tr><td colspan="6" class="muted">Belum ada bukti terkumpul.</td></tr>')+'</tbody></table></div>';
+ return '<div class="pkhead"><span class="pkh-ico">📁</span><h2>Dokumen Bukti ('+bk.length+')</h2></div><div class="tablewrap pklist"><table class="mini"><thead><tr><th>Butir</th><th>Judul bukti</th><th>Kontributor</th><th>Tanggal setor</th><th>Metode</th><th></th></tr></thead><tbody>'+(bk.map(x=>{const b=bm[x.ID_BUTIR]||{};return '<tr><td><b>'+esc(b.KODE_BUTIR||'')+'</b></td><td>'+esc(x.JUDUL_BUKTI)+(x.KETERANGAN?'<small class="muted" style="display:block">'+esc(x.KETERANGAN)+'</small>':'')+'</td><td>'+esc(x.KONTRIBUTOR_NAMA)+'</td><td>'+esc(x.WAKTU_KIRIM)+'</td><td>'+esc(x.METODE)+'</td><td>'+(x.URL?'<a href="'+esc(x.URL)+'" target="_blank" rel="noopener">Buka</a>':'')+(pkksBolehKelola(x)?' <button class="btn light kecil" onclick="pkksBidangAktif=\''+esc(b.BIDANG||pkksBidangAktif)+'\';bukaRuangPkks(\''+esc(x.ID_BUTIR)+'\')">Kelola</button>':'')+'</td></tr>';}).join('')||'<tr><td colspan="6" class="muted">Belum ada bukti terkumpul.</td></tr>')+'</tbody></table></div>';
 }
 function pkksHasilHtml(){
  const T=pkksTotals();const stt=p=>p>=100?['Lengkap','g']:p>0?['Sedang dikumpulkan','o']:['Belum dimulai','r'];
@@ -1324,9 +1331,33 @@ function bukaRuangPkks(id){
  document.getElementById('pkksButirPilih').innerHTML='<option value="'+esc(id)+'">'+esc(b.KODE_BUTIR+' — '+b.JUDUL_BUTIR)+'</option>';
  const bukti=(kinerjaCache.bukti||[]).filter(x=>x.ID_BUTIR===id);
  let box=document.getElementById('pkksEvidenceList');if(!box){box=document.createElement('div');box.id='pkksEvidenceList';document.getElementById('pkksUploadPanel').appendChild(box);}
- box.innerHTML='<h3>Bukti yang sudah dikumpulkan ('+bukti.length+')</h3>'+(bukti.map(x=>'<div class="notice"><b>'+esc(x.JUDUL_BUKTI)+'</b><br><small>'+esc(x.KONTRIBUTOR_NAMA)+' • '+esc(x.WAKTU_KIRIM)+' • '+esc(x.METODE)+'</small><br>'+(x.URL?'<a href="'+esc(x.URL)+'" target="_blank" rel="noopener">Buka bukti</a>':'')+'</div>').join('')||'<p class="muted">Belum ada bukti. Jadilah kontributor pertama.</p>');
+ const f=pkksButirInfo(b),ds=pkksDesk(b);
+ box.innerHTML=(ds?'<div class="pk-desk"><b>Deskripsi butir</b><p>'+esc(ds)+'</p></div>':'')+'<h3>Bukti yang sudah dikumpulkan ('+bukti.length+' · target '+f.g+')</h3>'+(bukti.map(x=>pkksBuktiKartu(x)).join('')||'<p class="muted">Belum ada bukti. Jadilah kontributor pertama.</p>');
 }
 function tutupRuangPkks(){pkksButirTerpilih='';const p=document.getElementById('pkksUploadPanel'),h=document.getElementById('pkksShade');if(p)p.style.display='none';if(h)h.style.display='none';}
+function pkksBolehKelola(x){
+ if(!currentUser)return false;
+ return ['ADMIN','KEPALA_SEKOLAH'].includes(currentUser.peran)||(x.KONTRIBUTOR_EMAIL&&String(x.KONTRIBUTOR_EMAIL).toLowerCase()===String(currentUser.email||'').toLowerCase());
+}
+function pkksBuktiKartu(x){
+ const id=esc(x.ID_BUKTI);
+ return '<div class="notice pk-bukti" id="pkb-'+id+'"><b>'+esc(x.JUDUL_BUKTI)+'</b>'+(x.KETERANGAN?'<div class="muted">'+esc(x.KETERANGAN)+'</div>':'')+'<small>'+esc(x.KONTRIBUTOR_NAMA)+' • 📅 '+esc(x.WAKTU_KIRIM)+' • '+esc(x.METODE)+'</small><br>'+(x.URL?'<a href="'+esc(x.URL)+'" target="_blank" rel="noopener">Buka bukti ↗</a>':'')+
+  (pkksBolehKelola(x)?'<div class="pk-act"><button class="btn light kecil" onclick="pkksUbahForm(\''+id+'\')">✎ Ubah / ganti link</button><button class="btn danger kecil" onclick="pkksHapusBukti(\''+id+'\')">🗑 Hapus</button></div>':'')+'</div>';
+}
+function pkksUbahForm(id){
+ const x=(kinerjaCache.bukti||[]).find(y=>y.ID_BUKTI===id);const el=document.getElementById('pkb-'+id);if(!x||!el)return;
+ el.innerHTML='<div class="field"><label>Judul bukti</label><input id="pkbJ-'+esc(id)+'" value="'+esc(x.JUDUL_BUKTI)+'"></div><div class="field"><label>Tautan Google Drive/Docs (folder atau dokumen)</label><input id="pkbU-'+esc(id)+'" type="url" value="'+esc(x.URL)+'"></div><div class="field"><label>Keterangan</label><input id="pkbK-'+esc(id)+'" value="'+esc(x.KETERANGAN||'')+'"></div><div class="pk-act"><button class="btn primary kecil" onclick="pkksUbahSimpan(\''+esc(id)+'\')">Simpan</button><button class="btn light kecil" onclick="bukaRuangPkks(pkksButirTerpilih)">Batal</button><span class="muted" id="pkbM-'+esc(id)+'"></span></div>';
+}
+function pkksUbahSimpan(id){
+ const g=p=>document.getElementById(p+'-'+id),m=g('pkbM');if(m)m.textContent='Menyimpan…';
+ callApi('apiKinerjaUbahBukti',[id,{judul:g('pkbJ').value,url:g('pkbU').value.trim(),keterangan:g('pkbK').value}],r=>{loadKinerja();},e=>{if(m)m.textContent=e.message||String(e);});
+}
+function pkksHapusBukti(id){
+ if(!confirm('Hapus catatan bukti ini? File asli di Google Drive tidak ikut dihapus.'))return;
+ callApi('apiKinerjaHapusBukti',[id],r=>{loadKinerja();},e=>alert(e.message||String(e)));
+}
+function pkksAsesorToggle(id){const e=document.getElementById('pkd-'+id);if(!e)return;const on=e.style.display!=='none';e.style.display=on?'none':'block';const c=document.getElementById('pkc-'+id);if(c)c.textContent=on?'▸':'▾';}
+function pkksAsesorSemua(bidang,buka){document.querySelectorAll('[data-pkd="'+bidang+'"]').forEach(e=>{e.style.display=buka?'block':'none';const c=document.getElementById('pkc-'+e.id.slice(4));if(c)c.textContent=buka?'▾':'▸';});}
 function togglePkksMetode(){const up=document.getElementById('pkksBuktiMetode').value==='UPLOAD';document.getElementById('pkksUrlWrap').style.display=up?'none':'grid';document.getElementById('pkksFileWrap').style.display=up?'grid':'none';}
 function simpanBuktiPkks(){
  const msg=document.getElementById('pkksMsg');msg.textContent='Menyimpan…';
