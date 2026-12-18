@@ -561,8 +561,12 @@ body{background:#e9f0fc;color:var(--ink)}
 @media(max-width:700px){#page-profil>.welcome{min-height:100px;padding:16px}#page-profil>.welcome h1{font-size:24px}}
 
 /* v33: Arsip Digital */
-#page-arsip>.welcome{position:relative;margin-bottom:6px}
+#page-arsip>.welcome{position:relative;overflow:hidden;border-radius:20px;min-height:128px;padding:20px 24px;margin-bottom:6px;background:linear-gradient(90deg,#f2f7ff 0%,rgba(242,247,255,.94) 34%,rgba(255,255,255,.05) 74%),var(--foto) center 58%/cover no-repeat;box-shadow:0 10px 28px rgba(30,64,175,.16);border:1px solid #dbe6fb}
 #page-arsip>.welcome h1{font-size:30px}
+#page-arsip>.welcome .muted{color:#2f4a78;max-width:520px}
+#page-arsip>.welcome>div:first-child{max-width:calc(100% - 170px)}@media(max-width:700px){#page-arsip>.welcome>div:first-child{max-width:100%}}
+#page-arsip>.welcome>.btn{position:relative;z-index:1;box-shadow:0 6px 16px rgba(30,64,175,.2)}
+@media(max-width:700px){#page-arsip>.welcome{min-height:150px;padding:16px;background:linear-gradient(180deg,#f2f7ff 0%,rgba(242,247,255,.92) 52%,rgba(255,255,255,.1) 100%),var(--foto) center 70%/cover no-repeat}}
 .ar-ban{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:170px;padding:22px 30px;border-radius:20px;color:#fff;background:linear-gradient(110deg,#1d4ed8 0%,#2f6df0 48%,#38bdf8 100%);box-shadow:0 16px 34px rgba(37,99,235,.32),inset 0 1px 0 rgba(255,255,255,.3);margin-bottom:16px}
 .ar-ban:before{content:"";position:absolute;left:-8%;right:-8%;bottom:-70px;height:130px;border-radius:50%;background:linear-gradient(90deg,rgba(167,139,250,.55),rgba(56,189,248,.35),rgba(255,255,255,.2));pointer-events:none}
 .ar-ban:after{content:"";position:absolute;right:-70px;top:-90px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.28),rgba(255,255,255,0) 70%);pointer-events:none}
