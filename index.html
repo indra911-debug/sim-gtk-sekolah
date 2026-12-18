@@ -512,6 +512,12 @@ body{background:#e9f0fc;color:var(--ink)}
 #page-gtk .pk-stat.pp{background:linear-gradient(150deg,#9a6cff,#5a27c9);--sh:rgba(90,39,201,.40)}
 #page-gtk .pk-stat.po{background:linear-gradient(150deg,#ffb52e,#ee6a0c);--sh:rgba(238,106,12,.38)}
 @media(max-width:700px){#page-gtk .pk-stat{min-height:104px;padding:14px 14px;gap:12px}#page-gtk .pk-ico{width:52px;height:52px;font-size:28px}#page-gtk .pk-st-t b{font-size:30px}#page-gtk .pk-st-t small{font-size:14px}}
+
+/* v21: Administrasi Saya - daftar memanjang, halaman yang menggulir */
+@media(min-width:1001px){
+ #page-administrasi .adm-list{max-height:none!important;overflow:visible!important;padding-right:0;min-height:calc(100vh - 230px)}
+ #page-administrasi .adm-r{position:sticky;top:8px;align-self:start}
+}
 </style></head>
 <body>
 <div id="loginView" class="login"><div class="loginbox" id="sesiPulih" style="display:none"><div class="logo">🎓</div><h1>SIM GTK SEKOLAH</h1><b>SMA Negeri 2 Karang Intan</b><p>Memulihkan sesi Anda…</p><div class="sesi-spin"></div></div><div class="loginbox" id="loginBoxUtama"><div class="logo">🎓</div><h1>SIM GTK SEKOLAH</h1><b>SMA Negeri 2 Karang Intan</b><p>Masuk menggunakan akun Google yang telah didaftarkan oleh administrator sekolah.</p><div id="googleButton" style="display:flex;justify-content:center;margin-top:22px"></div><div id="loginError" class="err"></div><div class="notice">Akun Gmail pribadi dan Google Workspace sekolah dapat digunakan setelah didaftarkan pada sistem.</div></div></div>
