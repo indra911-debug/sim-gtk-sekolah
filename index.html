@@ -610,6 +610,21 @@ body{background:#e9f0fc;color:var(--ink)}
 #page-administrasi>.welcome .btn{box-shadow:0 6px 16px rgba(30,64,175,.2)}
 #page-administrasi>.welcome>div:first-child{max-width:calc(100% - 170px)}
 @media(max-width:700px){#page-administrasi>.welcome{min-height:150px;padding:16px;background:linear-gradient(180deg,#f2f7ff 0%,rgba(242,247,255,.92) 52%,rgba(255,255,255,.1) 100%),var(--foto) center 70%/cover no-repeat}#page-administrasi>.welcome>div:first-child{max-width:100%}}
+/* v36: header foto sekolah untuk semua halaman */
+#page-gtk>.welcome,#page-akun>.welcome,#page-monitoring>.welcome,#page-sekolah>.welcome,#page-asesor>.welcome{position:relative;overflow:hidden;border-radius:20px;min-height:128px;padding:20px 24px;margin-bottom:16px;background:linear-gradient(90deg,#f2f7ff 0%,rgba(242,247,255,.94) 34%,rgba(255,255,255,.05) 74%),var(--foto) center 58%/cover no-repeat;box-shadow:0 10px 28px rgba(30,64,175,.16);border:1px solid #dbe6fb}
+#page-gtk>.welcome h1,#page-akun>.welcome h1,#page-monitoring>.welcome h1,#page-sekolah>.welcome h1,#page-asesor>.welcome h1{font-size:30px}
+#page-gtk>.welcome .muted,#page-akun>.welcome .muted,#page-monitoring>.welcome .muted,#page-sekolah>.welcome .muted,#page-asesor>.welcome .muted{color:#2f4a78;max-width:520px}
+#page-gtk>.welcome>div:first-child,#page-akun>.welcome>div:first-child,#page-monitoring>.welcome>div:first-child,#page-sekolah>.welcome>div:first-child,#page-asesor>.welcome>div:first-child{position:relative;z-index:1;max-width:55%}
+#page-gtk>.welcome>.sk-act,#page-akun>.welcome>.sk-act,#page-monitoring>.welcome>.sk-act,#page-sekolah>.welcome>.sk-act,#page-asesor>.welcome>.sk-act{position:relative;z-index:1}
+#page-gtk>.welcome .btn,#page-akun>.welcome .btn,#page-monitoring>.welcome .btn,#page-sekolah>.welcome .btn,#page-asesor>.welcome .btn{box-shadow:0 6px 16px rgba(30,64,175,.2)}
+#page-gtk>.welcome .pill,#page-akun>.welcome .pill,#page-monitoring>.welcome .pill,#page-sekolah>.welcome .pill,#page-asesor>.welcome .pill{box-shadow:0 4px 10px rgba(30,64,175,.18)}
+@media(max-width:700px){#page-gtk>.welcome,#page-akun>.welcome,#page-monitoring>.welcome,#page-sekolah>.welcome,#page-asesor>.welcome{min-height:150px;padding:16px;background:linear-gradient(180deg,#f2f7ff 0%,rgba(242,247,255,.92) 52%,rgba(255,255,255,.1) 100%),var(--foto) center 70%/cover no-repeat}#page-gtk>.welcome>div:first-child,#page-akun>.welcome>div:first-child,#page-monitoring>.welcome>div:first-child,#page-sekolah>.welcome>div:first-child,#page-asesor>.welcome>div:first-child{max-width:100%}}
+#page-kinerja>.welcome{position:relative;overflow:hidden;border-radius:20px;min-height:128px;padding:20px 24px;margin-bottom:16px;background:linear-gradient(90deg,#f2f7ff 0%,rgba(242,247,255,.94) 34%,rgba(255,255,255,.05) 74%),var(--foto) center 58%/cover no-repeat;box-shadow:0 10px 28px rgba(30,64,175,.16);border:1px solid #dbe6fb}
+#page-kinerja>.welcome h1{font-size:30px}
+#page-kinerja>.welcome .muted{color:#2f4a78;max-width:520px}
+#page-kinerja>.welcome>div:first-child{position:relative;z-index:1;max-width:60%}
+#page-kinerja>.welcome>.btn{position:relative;z-index:1;box-shadow:0 6px 16px rgba(30,64,175,.2)}
+@media(max-width:700px){#page-kinerja>.welcome{min-height:150px;padding:16px;background:linear-gradient(180deg,#f2f7ff 0%,rgba(242,247,255,.92) 52%,rgba(255,255,255,.1) 100%),var(--foto) center 70%/cover no-repeat}#page-kinerja>.welcome>div:first-child{max-width:100%}#page-kinerja>.welcome h1{font-size:22px}}
 </style></head>
 <body>
 <div id="loginView" class="login"><div class="loginbox" id="sesiPulih" style="display:none"><div class="logo">🎓</div><h1>SIM GTK SEKOLAH</h1><b>SMA Negeri 2 Karang Intan</b><p>Memulihkan sesi Anda…</p><div class="sesi-spin"></div></div><div class="loginbox" id="loginBoxUtama"><div class="logo">🎓</div><h1>SIM GTK SEKOLAH</h1><b>SMA Negeri 2 Karang Intan</b><p>Masuk menggunakan akun Google yang telah didaftarkan oleh administrator sekolah.</p><div id="googleButton" style="display:flex;justify-content:center;margin-top:22px"></div><div id="loginError" class="err"></div><div class="notice">Akun Gmail pribadi dan Google Workspace sekolah dapat digunakan setelah didaftarkan pada sistem.</div></div></div>
