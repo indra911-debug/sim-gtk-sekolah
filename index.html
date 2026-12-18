@@ -1418,12 +1418,13 @@ function bukaRuangPkks(id){
 function tutupRuangPkks(){pkksButirTerpilih='';const p=document.getElementById('pkksUploadPanel'),h=document.getElementById('pkksShade');if(p)p.style.display='none';if(h)h.style.display='none';}
 function pkksBolehKelola(x){
  if(!currentUser)return false;
- return ['ADMIN','KEPALA_SEKOLAH'].includes(currentUser.peran)||(x.KONTRIBUTOR_EMAIL&&String(x.KONTRIBUTOR_EMAIL).toLowerCase()===String(currentUser.email||'').toLowerCase());
+ return currentUser.peran==='ADMIN'||currentUser.peran==='KEPALA_SEKOLAH'||(x.KONTRIBUTOR_EMAIL&&String(x.KONTRIBUTOR_EMAIL).toLowerCase()===String(currentUser.email||'').toLowerCase());
 }
+function pkksBolehHapus(){return !!currentUser&&currentUser.peran==='ADMIN';}
 function pkksBuktiKartu(x){
  const id=esc(x.ID_BUKTI);
  return '<div class="notice pk-bukti" id="pkb-'+id+'"><b>'+esc(x.JUDUL_BUKTI)+'</b>'+(x.KETERANGAN?'<div class="muted">'+esc(x.KETERANGAN)+'</div>':'')+'<small>'+esc(x.KONTRIBUTOR_NAMA)+' • 📅 '+esc(x.WAKTU_KIRIM)+' • '+esc(x.METODE)+'</small><br>'+(x.URL?'<a href="'+esc(x.URL)+'" target="_blank" rel="noopener">Buka bukti ↗</a>':'')+
-  (pkksBolehKelola(x)?'<div class="pk-act"><button class="btn light kecil" onclick="pkksUbahForm(\''+id+'\')">✎ Ubah / ganti link</button><button class="btn danger kecil" onclick="pkksHapusBukti(\''+id+'\')">🗑 Hapus</button></div>':'')+'</div>';
+  (pkksBolehKelola(x)?'<div class="pk-act"><button class="btn light kecil" onclick="pkksUbahForm(\''+id+'\')">✎ Ubah / ganti link</button>'+(pkksBolehHapus()?'<button class="btn danger kecil" onclick="pkksHapusBukti(\''+id+'\')">🗑 Hapus</button>':'')+'</div>':'')+'</div>';
 }
 function pkksUbahForm(id){
  const x=(kinerjaCache.bukti||[]).find(y=>y.ID_BUKTI===id);const el=document.getElementById('pkb-'+id);if(!x||!el)return;
