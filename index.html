@@ -1025,9 +1025,10 @@ function setStat(id,v){const e=document.getElementById(id);if(e)e.textContent=(v
 function setNama(){const e=document.getElementById('wlcNama');if(e&&currentUser)e.textContent=currentUser.nama||({ADMIN:'Administrator',KEPALA_SEKOLAH:'Kepala Sekolah'}[currentUser.peran])||'Bapak/Ibu';}
 function renderTiles(){
   const box=document.getElementById('homeTiles');if(!box)return;
-  const L={administrasi:['📝','Administrasi Saya'],profil:['👤','Profil Saya'],arsip:['📁','Arsip Digital'],monitoring:['📈','Monitoring Bidang'],gtk:['👥','Data GTK'],akun:['🛡️','Manajemen Akun'],sekolah:['📊','Dashboard Sekolah'],kinerja:['⭐','PKKS & Kinerja']};
+  const L={administrasi:['📝','Administrasi Saya'],profil:['👤','Profil Saya'],arsip:['📁','Arsip Digital'],monitoring:['📈','Monitoring Bidang'],gtk:['👥','Data GTK'],akun:['🛡️','Manajemen Akun'],sekolah:['📊','Dashboard Sekolah'],kinerja:['⭐','PKKS & Kinerja'],kelengkapan:['✅','Kelengkapan GTK']};
   const out=[];document.querySelectorAll('.nav button[data-page]').forEach(b=>{const p=b.dataset.page;if(L[p]&&b.offsetParent!==null)out.push(p);});
-  box.innerHTML=out.map((p,i)=>'<button class="tbig t'+(i%6)+'" onclick="showPage(\''+p+'\')"><span class="ti">'+L[p][0]+'</span>'+L[p][1]+'</button>').join('');
+  if(currentUser&&['ADMIN','KEPALA_SEKOLAH'].includes(currentUser.peran))out.push('kelengkapan');
+  box.innerHTML=out.map((p,i)=>'<button class="tbig t'+(i%6)+'" onclick="'+(p==='kelengkapan'?'bukaKelengkapanGtk()':'showPage(\''+p+'\')')+'"><span class="ti">'+L[p][0]+'</span>'+L[p][1]+'</button>').join('');
 }
 function kalHtml(list){
   const n=new Date(),y=n.getFullYear(),m=n.getMonth(),off=(new Date(y,m,1).getDay()+6)%7,dim=new Date(y,m+1,0).getDate(),mark={};
@@ -1169,6 +1170,18 @@ function asesorBuka(id,reset){
   callApi('apiAsesorDetailGtk',[id,a[1],a[0]],r=>{asesorDetail=r;renderAsesor();},e=>{asesorDetail={error:e.message||String(e),id:id};renderAsesor();});
 }
 function asesorTutup(){asesorDetail=null;renderAsesor();}
+function bukaKelengkapanGtk(){asesorTab='gtk';asesorDetail=null;asesorBidang=null;showPage('asesor');}
+function _asesorSegarkan(){const id=asesorDetail&&asesorDetail.id;if(id)asesorBuka(id);callApi('apiAsesorData',[],r=>{asesorData=r;if(!asesorDetail||!asesorDetail.id||asesorDetail.loading===false)renderAsesor();},()=>{});}
+function asesorGantiLink(docId){
+  const d=((asesorDetail&&asesorDetail.dokumen)||[]).find(x=>x.id===docId);if(!d)return;
+  const url=prompt('Masukkan tautan Google Drive/Docs yang baru:',d.url||'');
+  if(url===null||!url.trim())return;
+  callApi('apiAdminGantiLinkDokumen',[docId,url.trim()],r=>{alert(r.message||'Link diperbarui.');_asesorSegarkan();},e=>alert(e.message||String(e)));
+}
+function asesorHapusDok(docId){
+  if(!confirm('Hapus catatan dokumen ini dari arsip? File asli di Google Drive tidak ikut dihapus.'))return;
+  callApi('apiAdminHapusDokumen',[docId],r=>{alert(r.message||'Catatan dihapus.');_asesorSegarkan();},e=>alert(e.message||String(e)));
+}
 function asesorSetPeriode(){
   asesorPeriode=document.getElementById('asesorTahun').value+'-'+document.getElementById('asesorBulan').value;
   if(asesorBidang&&asesorBidang.key){asesorBidangBuka(asesorBidang.key);return;}
@@ -1214,6 +1227,7 @@ function asesorDetailHtml(){
   const yrs=[yNow-1,yNow,yNow+1];if(!yrs.includes(Number(a[0])))yrs.push(Number(a[0]));
   const ad=x.administrasi||{},items=ad.items||[];
   const groups={};items.forEach(i=>{(groups[i.administrasi||'Lainnya']=groups[i.administrasi||'Lainnya']||[]).push(i);});
+  const isAdm=!!currentUser&&currentUser.peran==='ADMIN';
   const _n=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(),dk0=x.dokumen||[],Y=Number(a[0]);
   const BS=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
   const docsOf=i=>dk0.filter(d=>_n(d.kategori)===_n(i.kategori)&&_n(d.namaDokumen)===_n(i.namaDokumen));
@@ -1240,7 +1254,7 @@ function asesorDetailHtml(){
     }).join('')+'</div>';
   });
   const dk=x.dokumen||[];
-  h+='<div class="card panel" style="margin-top:14px"><h2 style="margin:0 0 8px;font-size:17px">Riwayat dokumen terunggah ('+dk.length+')</h2>'+(dk.length?'<div class="tablewrap"><table class="mini"><thead><tr><th>Bulan</th><th>Dokumen</th><th>Kategori</th><th>Tautan</th></tr></thead><tbody>'+dk.map(d=>{const b=(d.bulan||'').split('-');return '<tr><td>'+(b[1]?esc(BL[Number(b[1])-1]+' '+b[0]):'-')+'</td><td>'+esc(d.namaDokumen)+'</td><td>'+esc(d.kategori)+'</td><td>'+(d.url?'<a href="'+esc(d.url)+'" target="_blank" rel="noopener">Buka ↗</a>':'-')+'</td></tr>';}).join('')+'</tbody></table></div>':'<div class="muted">Belum ada dokumen yang diunggah.</div>')+'</div>';
+  h+='<div class="card panel" style="margin-top:14px"><h2 style="margin:0 0 8px;font-size:17px">Riwayat dokumen terunggah ('+dk.length+')</h2>'+(dk.length?'<div class="tablewrap"><table class="mini"><thead><tr><th>Bulan</th><th>Dokumen</th><th>Kategori</th><th>Tautan</th>'+(isAdm?'<th>Aksi (Admin)</th>':'')+'</tr></thead><tbody>'+dk.map(d=>{const b=(d.bulan||'').split('-');return '<tr><td>'+(b[1]?esc(BL[Number(b[1])-1]+' '+b[0]):'-')+'</td><td>'+esc(d.namaDokumen)+(d.metode?'<small class="muted" style="display:block">'+(String(d.metode).toUpperCase()==='LINK'?'🔗 Link':'📎 Upload file')+'</small>':'')+'</td><td>'+esc(d.kategori)+'</td><td>'+(d.url?'<a href="'+esc(d.url)+'" target="_blank" rel="noopener">Buka ↗</a>':'-')+'</td>'+(isAdm?'<td>'+(d.id?'<div style="display:flex;gap:6px;flex-wrap:wrap">'+(String(d.metode).toUpperCase()==='LINK'?'<button class="btn light kecil" onclick="asesorGantiLink(\''+esc(d.id)+'\')">Ganti link</button>':'')+'<button class="btn danger kecil" onclick="asesorHapusDok(\''+esc(d.id)+'\')">🗑 Hapus</button></div>':'')+'</td>':'')+'</tr>';}).join('')+'</tbody></table></div>':'<div class="muted">Belum ada dokumen yang diunggah.</div>')+'</div>';
   return h;
 }
 function asesorGo(t){asesorTab=t;asesorDetail=null;asesorBidang=null;renderAsesor();}
