@@ -528,6 +528,37 @@ body{background:#e9f0fc;color:var(--ink)}
  #page-administrasi .adm-list{max-height:none!important;overflow:visible!important;padding-right:0;min-height:calc(100vh - 230px)}
  #page-administrasi .adm-r{position:sticky;top:8px;align-self:start}
 }
+
+/* v32: profil lebih cerah, bergradasi, ada bayangan & foto sekolah */
+#page-profil>.welcome{position:relative;overflow:hidden;border-radius:20px;min-height:128px;padding:20px 24px;margin-bottom:18px;align-items:center;background:linear-gradient(90deg,#f2f7ff 0%,rgba(242,247,255,.94) 34%,rgba(255,255,255,.05) 74%),var(--foto) center 58%/cover no-repeat;box-shadow:0 10px 28px rgba(30,64,175,.16);border:1px solid #dbe6fb}
+#page-profil>.welcome{justify-content:flex-start}
+#page-profil>.welcome h1{font-size:30px}
+#page-profil>.welcome .muted{color:#2f4a78}
+#page-profil #profileBox,#page-profil #profileBox.card{background:transparent;border:0;box-shadow:none;padding:0}
+.prof-hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#1d4ed8 0%,#3b5bdb 38%,#2563eb 62%,#0ea5e9 100%)!important;box-shadow:0 14px 30px rgba(37,99,235,.32),inset 0 1px 0 rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.22)}
+.prof-hero:before{content:"";position:absolute;left:-10%;right:-10%;bottom:-46px;height:92px;border-radius:50%;background:linear-gradient(90deg,rgba(255,255,255,.07),rgba(56,189,248,.34),rgba(250,204,21,.28));filter:blur(2px);pointer-events:none}
+.prof-hero:after{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),rgba(255,255,255,0) 70%);pointer-events:none}
+.prof-hero>*{position:relative;z-index:1}
+.prof-hero .prof-av{border:4px solid #fff;box-shadow:0 8px 20px rgba(8,25,70,.35)}
+.prof-hero .chip{box-shadow:0 3px 8px rgba(8,25,70,.2)}
+.prof-hero .chip.blue,.prof-hero .chip:not(.purple):not(.gold):not(.green){background:#a78bfa;color:#fff}
+.prof-hero .chip.purple{background:#bae6fd;color:#075985}
+.prof-hero .chip.gold{background:#fde68a;color:#92400e}
+.prof-hero .ringp{background:conic-gradient(#34d399 calc(var(--p)*1%),rgba(255,255,255,.28) 0);box-shadow:0 6px 16px rgba(8,25,70,.3)}
+.prof-hero .ringp b{background:linear-gradient(135deg,#1e40af,#2563eb);color:#fff}
+.prof-hero .prof-actions .btn,.prof-hero .prof-actions .foto-btn{border:0;font-weight:700;box-shadow:0 5px 12px rgba(8,25,70,.22);color:#0b2a5b}
+.prof-hero .prof-actions>:nth-child(2){background:linear-gradient(135deg,#e0f2fe,#bae6fd)!important}
+.prof-hero .prof-actions>[onclick^='window.print']{background:linear-gradient(135deg,#dcfce7,#bbf7d0)!important}
+.prof-hero .prof-actions>[onclick^='tampilKartu']{background:linear-gradient(135deg,#ede9fe,#ddd6fe)!important}
+.prof-hero .prof-actions .btn.dgr{color:#b91c1c!important;background:linear-gradient(135deg,#fee2e2,#fecaca)!important}
+.ptabs{box-shadow:0 6px 18px rgba(30,64,175,.1);background:linear-gradient(180deg,#fff,#f3f7ff)}
+.ptab.on{background:linear-gradient(135deg,#2563eb,#0ea5e9);box-shadow:0 5px 12px rgba(37,99,235,.35)}
+.prof-body>.card,.prof-side>.card{box-shadow:0 8px 22px rgba(30,64,175,.1);border:1px solid #e3ebfb;overflow:hidden}
+.prof-body>.card{background:linear-gradient(180deg,#f5f0ff 0,#fff 74px)}
+.prof-side>.card:nth-child(1){background:linear-gradient(180deg,#e6fbf1 0,#fff 74px)}
+.prof-side>.card:nth-child(2){background:linear-gradient(180deg,#fff4dc 0,#fff 74px)}
+.prof-body .kvrow:nth-child(even){background:#f6f9ff;border-radius:8px}
+@media(max-width:700px){#page-profil>.welcome{min-height:100px;padding:16px}#page-profil>.welcome h1{font-size:24px}}
 </style></head>
 <body>
 <div id="loginView" class="login"><div class="loginbox" id="sesiPulih" style="display:none"><div class="logo">🎓</div><h1>SIM GTK SEKOLAH</h1><b>SMA Negeri 2 Karang Intan</b><p>Memulihkan sesi Anda…</p><div class="sesi-spin"></div></div><div class="loginbox" id="loginBoxUtama"><div class="logo">🎓</div><h1>SIM GTK SEKOLAH</h1><b>SMA Negeri 2 Karang Intan</b><p>Masuk menggunakan akun Google yang telah didaftarkan oleh administrator sekolah.</p><div id="googleButton" style="display:flex;justify-content:center;margin-top:22px"></div><div id="loginError" class="err"></div><div class="notice">Akun Gmail pribadi dan Google Workspace sekolah dapat digunakan setelah didaftarkan pada sistem.</div></div></div>
