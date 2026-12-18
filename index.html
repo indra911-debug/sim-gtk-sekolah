@@ -194,6 +194,7 @@ th{background:#f6f8fd;color:#5b6d8a}
 .prof-sub{color:#dbe7ff;margin:2px 0 10px}.prof-loc{color:#cfe0ff;font-size:13px;margin-top:10px;line-height:1.6}
 .arsip-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.arsip-tools label{font-weight:700;font-size:13px}.arsip-tools select{min-width:200px;max-width:100%}
 .bln-chip{display:inline-block;background:#dbe8ff;color:#1d4ed8;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;white-space:nowrap}.bln-chip.est{background:#eef1f7;color:#64748b;font-style:italic}
+.sesi-spin{width:34px;height:34px;margin:22px auto 6px;border:4px solid #dbe5f7;border-top-color:#2563eb;border-radius:50%;animation:sesispin .9s linear infinite}@keyframes sesispin{to{transform:rotate(360deg)}}
 .tg-box{border:1px solid #cfd9ee;border-radius:14px;padding:12px;background:#fff}.tg-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .tg-chip{display:inline-flex;align-items:center;gap:6px;background:#fff1c9;color:#8a5a00;border-radius:999px;padding:5px 6px 5px 12px;font-size:13px;font-weight:700;max-width:100%}
 .tg-chip button{border:0;background:#f3c969;color:#6b4400;border-radius:50%;width:22px;height:22px;cursor:pointer;font-size:12px;line-height:22px;padding:0;flex:none}.tg-chip button:hover{background:#e0a92a;color:#fff}
@@ -434,7 +435,7 @@ body{background:#e9f0fc;color:var(--ink)}
 .as-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}.as-top>div:nth-child(2){flex:1;min-width:180px}.as-stat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.as-stat>div{background:#f3f7ff;border-radius:14px;padding:12px;text-align:center}.as-stat b{display:block;font-size:22px;color:#12264f}.as-stat small{color:#5a6a8a}.as-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #e8eef8}.as-row:first-of-type{border-top:0}.as-i{font-size:18px}.as-t{flex:1;min-width:0}.as-t b{display:block}.as-t small{display:block}@media(max-width:600px){.as-row{flex-wrap:wrap}.as-t{flex-basis:60%}}
 </style></head>
 <body>
-<div id="loginView" class="login"><div class="loginbox"><div class="logo">🎓</div><h1>SIM GTK SEKOLAH</h1><b>SMA Negeri 2 Karang Intan</b><p>Masuk menggunakan akun Google yang telah didaftarkan oleh administrator sekolah.</p><div id="googleButton" style="display:flex;justify-content:center;margin-top:22px"></div><div id="loginError" class="err"></div><div class="notice">Akun Gmail pribadi dan Google Workspace sekolah dapat digunakan setelah didaftarkan pada sistem.</div></div></div>
+<div id="loginView" class="login"><div class="loginbox" id="sesiPulih" style="display:none"><div class="logo">🎓</div><h1>SIM GTK SEKOLAH</h1><b>SMA Negeri 2 Karang Intan</b><p>Memulihkan sesi Anda…</p><div class="sesi-spin"></div></div><div class="loginbox" id="loginBoxUtama"><div class="logo">🎓</div><h1>SIM GTK SEKOLAH</h1><b>SMA Negeri 2 Karang Intan</b><p>Masuk menggunakan akun Google yang telah didaftarkan oleh administrator sekolah.</p><div id="googleButton" style="display:flex;justify-content:center;margin-top:22px"></div><div id="loginError" class="err"></div><div class="notice">Akun Gmail pribadi dan Google Workspace sekolah dapat digunakan setelah didaftarkan pada sistem.</div></div></div>
 <div id="appView" class="app" style="display:none">
 <aside class="sidebar" id="sidebar"><div class="brand"><div class="logo">🎓</div><div><b>SIM GTK SEKOLAH</b><small>SMA Negeri 2 Karang Intan</small></div></div><div class="label">MENU UTAMA</div><nav class="nav" id="mainNav"><button data-page="dashboard" class="active"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg><span>Dashboard</span></button>
 <button id="profileNav" data-page="profil"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>Profil Saya</span></button>
@@ -618,9 +619,11 @@ function pulihkanSesi(){
   let saved=''; try{saved=sessionStorage.getItem('SIMGTK_SESSION')||'';}catch(e){}
   if(!saved){initGoogle();return;}
   idToken=saved;
+  const tampilLogin=on=>{const a=document.getElementById('sesiPulih'),b=document.getElementById('loginBoxUtama');if(a)a.style.display=on?'none':'';if(b)b.style.display=on?'':'none';};
+  tampilLogin(false);
   rpc('apiLogin',[]).then(r=>{
     currentUser=r.user; idToken=saved; showApp(r.stats);
-  }).catch(()=>{idToken='';currentUser=null;hapusSesi();initGoogle();});
+  }).catch(()=>{idToken='';currentUser=null;hapusSesi();tampilLogin(true);initGoogle();});
 }
 
 function showApp(stats){
