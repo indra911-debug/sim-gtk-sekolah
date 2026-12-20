@@ -1841,9 +1841,9 @@ function pnMuatKalender(){
   if(!PN.paket.length)callApi('apiAdminPaketTugasDaftar',[],r=>{PN.paket=r||[];},()=>{});
 }
 function pnRenderKalender(){
-  const peta={};(PN.kal||[]).forEach(k=>{peta[k.BULAN]=k;});const th=PN.kalTahun;
-  const rows=[1,2,3,4,5,6,7,8,9,10,11,12].map(m=>{const key=th+'-'+('0'+m).slice(-2);const k=peta[key];const off=k&&String(k.STATUS).toUpperCase()==='NONAKTIF';
-    return '<tr'+(off?' style="opacity:.55"':'')+'><td><b>'+PN_BULAN[m]+'</b></td><td>'+(k?esc(k.KETERANGAN)+(off?' <span class="pill" style="background:#eee;color:#666">nonaktif</span>':''):'<span class="muted">—</span>')+'</td><td>'+esc(k?k.HARI_EFEKTIF:'')+'</td><td>'+esc(k?k.ITEM_DIBEBASKAN:'')+'</td><td>'+esc(k?k.ITEM_TAMBAHAN:'')+'</td><td><button class="btn light kecil" onclick="pnKalForm(\''+key+'\')">'+(k?'Ubah':'Isi')+'</button></td></tr>';}).join('');
+  const peta={},ber={};(PN.kal||[]).forEach(k=>{if(k.BERULANG)ber[k.BULAN]=k;else peta[k.BULAN]=k;});const th=PN.kalTahun;
+  const rows=[1,2,3,4,5,6,7,8,9,10,11,12].map(m=>{const key=th+'-'+('0'+m).slice(-2);const k=peta[key]||ber[('0'+m).slice(-2)];const _ber=k&&k.BERULANG;const off=k&&String(k.STATUS).toUpperCase()==='NONAKTIF';
+    return '<tr'+(off?' style="opacity:.55"':'')+'><td><b>'+PN_BULAN[m]+'</b></td><td>'+(k?esc(k.KETERANGAN)+(_ber?' <span class="pill" style="background:#e6f9ef;color:#0b7a43">↻ tiap tahun</span>':'')+(off?' <span class="pill" style="background:#eee;color:#666">nonaktif</span>':''):'<span class="muted">—</span>')+'</td><td>'+esc(k?k.HARI_EFEKTIF:'')+'</td><td>'+esc(k?k.ITEM_DIBEBASKAN:'')+'</td><td>'+esc(k?k.ITEM_TAMBAHAN:'')+'</td><td><button class="btn light kecil" onclick="pnKalForm(\''+key+'\')">'+(k&&!_ber?'Ubah':(_ber?'Ganti khusus '+th:'Isi'))+'</button></td></tr>';}).join('');
   document.getElementById('pnBody').innerHTML='<div class="pn-info">Tandai bulan khusus (Ramadan, pesantren Ramadan, libur). Item yang <b>dibebaskan</b> tidak dihitung pada bulan itu, dan item <b>tambahan</b> muncul wajib hanya pada bulan itu. Dokumen yang sudah masuk tidak terhapus.</div>'+
    '<div class="pn-bar"><button class="btn light" onclick="PN.kalTahun--;pnMuatKalender()">◀</button><b>'+th+'</b><button class="btn light" onclick="PN.kalTahun++;pnMuatKalender()">▶</button></div>'+
    '<div class="card panel"><div class="tablewrap"><table><thead><tr><th>BULAN</th><th>KETERANGAN</th><th>HARI EFEKTIF</th><th>DIBEBASKAN</th><th>TAMBAHAN</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div></div>';
