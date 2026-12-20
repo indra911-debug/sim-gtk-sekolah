@@ -1868,7 +1868,8 @@ function pnRenderPaket(){
   document.getElementById('pnBody').innerHTML='<div class="pn-info">Paket adalah daftar item administrasi untuk satu nama tugas. Buat sekali, lalu semua guru yang diberi tugas itu otomatis mendapat item-nya.</div>'+
    '<div class="pn-bar"><button class="btn primary" onclick="pnBuatPaket(\'\')">+ Buat paket tugas baru</button><input id="pnPaketCari" type="search" placeholder="Cari paket…" oninput="pnRenderPaket()"></div>'+(daftar||'<div class="card panel muted">Belum ada paket.</div>');
 }
-function pnPaketStatus(i,k){const p=PN.paket[i],t=p.items[k];const s=t.status==='AKTIF'?'NONAKTIF':'AKTIF';if(s==='NONAKTIF'&&!confirm('Nonaktifkan item "'+t.namaDokumen+'" untuk semua pemegang tugas ini?'))return;callApi('apiAdminPaketItemStatus',[p.kunci,t.namaDokumen,s],()=>pnMuatPaket());}
+function pnKembar(k){let m=String(k).match(/^wakil kepala sekolah (\S+)$/);if(m)return 'scope '+m[1];m=String(k).match(/^scope (\S+)$/);return m?'wakil kepala sekolah '+m[1]:'';}
+function pnPaketStatus(i,k){const p=PN.paket[i],t=p.items[k];const s=t.status==='AKTIF'?'NONAKTIF':'AKTIF';const kb=pnKembar(p.kunci);const aksi=s==='AKTIF'?'Aktifkan':'Nonaktifkan';if(!confirm(aksi+' item "'+t.namaDokumen+'"'+(kb?' di paket ini dan di paket "'+kb+'" (otomatis, supaya monitoring tetap sinkron)':' untuk semua pemegang tugas ini')+'?'))return;callApi('apiAdminPaketItemStatus',[p.kunci,t.namaDokumen,s],r=>{pnMuatPaket();if(r&&r.ikut)setTimeout(()=>alert(r.message),300);});}
 let pnPaketItems=[];
 function pnBuatPaket(nama){
   if(PN.tab!=='paket'){PN.tab='paket';document.querySelectorAll('#pnTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==='paket'));}
