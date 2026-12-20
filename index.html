@@ -664,7 +664,7 @@ body{background:#e9f0fc;color:var(--ink)}
 <div id="pnBody"><div class="card panel">Memuat…</div></div><div id="pnModal"></div></section>
 
 <section class="page" id="page-profil"><div class="welcome"><div><h1>Profil Saya</h1><div class="muted">Informasi GTK yang diambil dari database sekolah.</div></div></div><div class="card panel" id="profileBox">Memuat profil…</div></section>
-<section class="page" id="page-administrasi"><div class="welcome"><div><h1>Administrasi Saya</h1><div class="muted">Daftar kewajiban berdasarkan template aktif dan periode SKP bulanan.</div></div><div class="sk-act"><button class="btn light" onclick="loadAdministrasi()">↻ Muat ulang</button></div></div><div class="card panel adm-per"><div class="adm-per-in"><div><b>Periode laporan</b><small class="muted">Pilih bulan untuk melihat kelengkapan dan mengirim dokumen untuk bulan tersebut.</small></div><div class="adm-per-sel"><select id="admBulan" onchange="admSetPeriode()"></select><select id="admTahun" onchange="admSetPeriode()"></select><button class="btn light kecil" onclick="admSetPeriode(true)">Bulan ini</button></div></div><input id="admPeriod" type="hidden"></div><div id="adminBox"><div class="card panel">Memuat administrasi…</div></div></section>
+<section class="page" id="page-administrasi"><div class="welcome"><div><h1>Administrasi Saya</h1><div class="muted">Daftar kewajiban berdasarkan template aktif dan periode SKP bulanan.</div></div><div class="sk-act"><button class="btn light" onclick="loadAdministrasi()">↻ Muat ulang</button><button class="btn light" id="syAturBtn" onclick="syBuka()">⚙ Atur tampilan bulan ini</button></div></div><div class="card panel adm-per"><div class="adm-per-in"><div><b>Periode laporan</b><small class="muted">Pilih bulan untuk melihat kelengkapan dan mengirim dokumen untuk bulan tersebut.</small></div><div class="adm-per-sel"><select id="admBulan" onchange="admSetPeriode()"></select><select id="admTahun" onchange="admSetPeriode()"></select><button class="btn light kecil" onclick="admSetPeriode(true)">Bulan ini</button></div></div><input id="admPeriod" type="hidden"></div><div id="adminBox"><div class="card panel">Memuat administrasi…</div></div></section>
 <section class="page" id="page-monitoring"><div class="welcome"><div><h1>Monitoring Bidang</h1><div class="muted">Hanya bidang yang sesuai tugas tambahan akun Anda.</div></div></div><div class="card panel"><div class="formgrid"><div class="field"><label>Pilih bidang</label><select id="monitorScope" onchange="loadMonitoring()"></select></div><div class="field"><label>Bulan dan tahun laporan</label><input id="monitorPeriod" type="month" onchange="loadMonitoring()"></div></div><div id="monitorBox">Pilih bidang untuk melihat monitoring.</div></div></section>
 <section class="page" id="page-sekolah"><div class="welcome"><div><h1>Dashboard Sekolah</h1><div class="muted">Rekap kewajiban berdasarkan template yang telah dikonfigurasi.</div></div><div class="sk-act"><button class="btn primary" onclick="window.print()">🖨 Cetak rekap</button><button class="btn light" onclick="loadSchoolDashboard()">↻ Muat ulang</button></div></div><div class="card panel" style="display:none"><div class="field"><label>Bulan dan tahun laporan</label><input id="schoolPeriod" type="month" onchange="loadSchoolDashboard()"></div></div><div id="schoolBox"><div class="card panel">Memuat rekap sekolah…</div></div></section>
 
@@ -1383,15 +1383,15 @@ function asesorDetailHtml(){
 function asesorGo(t){asesorTab=t;asesorDetail=null;asesorBidang=null;renderAsesor();}
 function loadAsesor(){
   if(!idToken)return;
-  callApi('apiAsesorData',[],r=>{asesorData=r;renderAsesor();},e=>{document.getElementById('asesorBox').innerHTML='<div class="card panel">'+esc(e.message||String(e))+'</div>';});
+  callApi('apiAsesorData',[],r=>{asesorData=r;asesorMuatKel(true);},e=>{document.getElementById('asesorBox').innerHTML='<div class="card panel">'+esc(e.message||String(e))+'</div>';});
 }
 function renderAsesor(){
   const box=document.getElementById('asesorBox');if(!box||!asesorData)return;
-  const d=asesorData.dashboard,k=asesorData.pkks;const nul=v=>v===null||v===undefined;
+  const d=asesorData.dashboard,k=asesorData.pkks;const dm=asesorMerge(d);const nul=v=>v===null||v===undefined;
   const col={KURIKULUM:['#1f66f0','Kurikulum','📘','#eaf2ff','#c9dcff'],KESISWAAN:['#14a860','Kesiswaan','🎓','#e6f9ef','#bfeed4'],SARPRAS:['#f08a00','Sarpras','🏫','#fff3df','#ffd9a3'],HUMAS:['#7b4fe8','Humas','🤝','#f1eaff','#d9c9ff']};
   const rs=k.ringkasan||{};let tT=0,tI=0;Object.values(rs).forEach(x=>{tT+=x.target||0;tI+=x.terisi||0;});const pp=tT?Math.round(tI/tT*100):0;
   let h='<div class="pk-banner sk-banner"><div class="pk-img"></div><div class="pk-txt"><h2>Ruang Asesor</h2><p>SMA Negeri 2 Karang Intan. Data ditampilkan baca-saja, tanpa data pribadi GTK.</p></div><div class="pk-medal">🧾</div><div class="pk-year"><small>Dicetak</small><b>'+new Date().toLocaleDateString('id-ID')+'</b></div></div>';
-  const st=[['pb','👥','Total GTK',d.totalGtk,null],['pg','📋','Kelengkapan Administrasi',nul(d.persentase)?'–':d.persentase+'%',nul(d.persentase)?0:d.persentase],['po','📎','Bukti PKKS',k.totalBukti,null],['pp','🎯','Kelengkapan PKKS',pp+'%',pp]];
+  const st=[['pb','👥','Total GTK',d.totalGtk,null],['pg','📋','Kelengkapan Administrasi'+asesorKetStat(),nul(dm.persentase)?'–':dm.persentase+'%',nul(dm.persentase)?0:dm.persentase],['po','📎','Bukti PKKS',k.totalBukti,null],['pp','🎯','Kelengkapan PKKS',pp+'%',pp]];
   h+='<div class="pk-stats">'+st.map(x=>'<div class="pk-stat '+x[0]+'"><div class="pk-ico">'+x[1]+'</div><div class="pk-st-t"><small>'+x[2]+'</small><b>'+x[3]+'</b>'+(x[4]===null?'':'<div class="pk-st-b"><span class="pk-track"><i style="width:'+x[4]+'%"></i></span></div>')+'</div></div>').join('')+'</div>';
   const tabs=[['ringkasan','Ringkasan'],['gtk','Kelengkapan GTK'],['pkks','PKKS']];
   h+='<div class="pk-tabs">'+tabs.map(t=>'<button class="'+(asesorTab===t[0]?'on':'')+'" onclick="asesorGo(\''+t[0]+'\')">'+t[1]+'</button>').join('')+'</div>';
@@ -1403,10 +1403,10 @@ function renderAsesor(){
   }
   if(asesorTab==='gtk'&&asesorDetail){box.innerHTML=h+asesorDetailHtml();return;}
   if(asesorTab==='gtk'){
-    const rows=(d.daftarGtk||[]).slice().sort((a,b)=>String(a.nama).localeCompare(String(b.nama)));
+    const rows=(dm.daftarGtk||[]).slice().sort((a,b)=>String(a.nama).localeCompare(String(b.nama)));
     const _wr=['#1f66f0','#14a860','#f08a00','#7b4fe8','#e0457b','#0aa5b5'];const _pc=p=>p>=80?'#14a860':(p>=40?'#f08a00':'#e5484d');
     const _tot=rows.reduce((n,x)=>n+(x.totalKewajiban||0),0),_ter=rows.reduce((n,x)=>n+(x.terpenuhi||0),0);
-    h+='<div class="card panel as-gl"><div class="as-gl-h"><span class="as-gl-i">👥</span><div><h2>Kelengkapan administrasi per GTK</h2><small>'+rows.length+' GTK · '+_ter+' dari '+_tot+' kewajiban terpenuhi</small></div></div><div class="tablewrap"><table class="mini as-tb"><thead><tr><th>No</th><th>Nama</th><th>Tugas tambahan</th><th>Kewajiban</th><th>Terpenuhi</th><th>Kelengkapan</th><th></th></tr></thead><tbody>'+rows.map((x,i)=>{const w=_wr[i%_wr.length];const pc=nul(x.persentase)?null:x.persentase;return '<tr><td><span class="as-no">'+(i+1)+'</span></td><td><div class="as-nm"><span class="as-av" style="background:'+w+'">'+esc(String(x.nama||'?').trim().charAt(0).toUpperCase())+'</span><b>'+esc(x.nama)+'</b></div></td><td>'+((x.tugas||[]).length?(x.tugas||[]).map(t=>'<span class="as-chip">'+esc(t)+'</span>').join(''):'<span class="muted">-</span>')+'</td><td><span class="as-num">'+x.totalKewajiban+'</span></td><td><span class="as-num ok">'+x.terpenuhi+'</span></td><td>'+(pc===null?'<span class="muted">–</span>':'<div class="sk-pb"><span><i style="width:'+Math.max(pc,2)+'%;background:'+_pc(pc)+'"></i></span><em style="color:'+_pc(pc)+'">'+pc+'%</em></div>')+'</td><td>'+(x.id?'<button class="btn as-go" onclick="asesorBuka(\''+esc(x.id)+'\',true)">Lihat rincian →</button>':'')+'</td></tr>';}).join('')+'</tbody></table></div></div>';
+    h+=asesorPeriodeHtml()+'<div class="card panel as-gl"><div class="as-gl-h"><span class="as-gl-i">👥</span><div><h2>Kelengkapan administrasi per GTK</h2><small>'+rows.length+' GTK · '+_ter+' dari '+_tot+' kewajiban terpenuhi</small></div></div><div class="tablewrap"><table class="mini as-tb"><thead><tr><th>No</th><th>Nama</th><th>Tugas tambahan</th><th>Kewajiban</th><th>Terpenuhi</th><th>Kelengkapan</th><th></th></tr></thead><tbody>'+rows.map((x,i)=>{const w=_wr[i%_wr.length];const pc=nul(x.persentase)?null:x.persentase;return '<tr><td><span class="as-no">'+(i+1)+'</span></td><td><div class="as-nm"><span class="as-av" style="background:'+w+'">'+esc(String(x.nama||'?').trim().charAt(0).toUpperCase())+'</span><b>'+esc(x.nama)+'</b></div></td><td>'+((x.tugas||[]).length?(x.tugas||[]).map(t=>'<span class="as-chip">'+esc(t)+'</span>').join(''):'<span class="muted">-</span>')+'</td><td><span class="as-num">'+x.totalKewajiban+'</span></td><td><span class="as-num ok">'+x.terpenuhi+'</span></td><td>'+(pc===null?'<span class="muted">–</span>':'<div class="sk-pb"><span><i style="width:'+Math.max(pc,2)+'%;background:'+_pc(pc)+'"></i></span><em style="color:'+_pc(pc)+'">'+pc+'%</em></div>')+'</td><td>'+(x.id?'<button class="btn as-go" onclick="asesorBuka(\''+esc(x.id)+'\',true)">Lihat rincian →</button>':'')+'</td></tr>';}).join('')+'</tbody></table></div></div>';
   }
   if(asesorTab==='pkks'){
     const isAdm=!!currentUser&&currentUser.peran==='ADMIN';
@@ -1897,5 +1897,60 @@ function pnGambarItemPaket(){
 }
 function pnPaketSimpan(){
   callApi('apiAdminPaketTugasSimpan',[{namaTugas:document.getElementById('ppNama').value,namaAdministrasi:document.getElementById('ppAdm').value,items:pnPaketItems.filter(x=>x.namaDokumen.trim())}],r=>{PN.master=[];callApi('apiAdminPilihanTugas',[],m=>{PN.master=m.master||[];PN.kunciTemplate=m.kunciTemplate||[];});pnTutup();pnMuatPaket();},e=>pnPesan('ppMsg',esc(e.message||e)));
+}
+
+/* ===== v39: guru mengatur sendiri item administrasi pokok, per bulan ===== */
+function syPeriode(){const h=document.getElementById('admPeriod');const v=h&&/^\d{4}-\d{2}$/.test(h.value)?h.value:'';return v?{bulan:String(+v.slice(5)),tahun:v.slice(0,4),ym:v}:null;}
+function syModal(html){let e=document.getElementById('syModal');if(!e){e=document.createElement('div');e.id='syModal';document.body.appendChild(e);}e.innerHTML='<div class="pn-ov" onclick="if(event.target===this)syTutup()"><div class="pn-md"><button class="pn-x" onclick="syTutup()">✕</button>'+html+'</div></div>';}
+function syTutup(){const e=document.getElementById('syModal');if(e)e.innerHTML='';}
+function syBuka(){
+  const p=syPeriode();if(!p)return;
+  syModal('<h2>Atur tampilan administrasi</h2><div class="muted">'+esc(PN_BULAN[+p.bulan])+' '+p.tahun+'</div><div id="syBody" style="margin-top:12px">Memuat…</div>');
+  callApi('apiSayaItemBulan',[p.bulan,p.tahun],d=>{window.syData=d;syRender();},e=>{const b=document.getElementById('syBody');if(b)b.innerHTML='<div class="pn-note">'+esc(e.message||e)+'</div>';});
+}
+function syRender(){
+  const b=document.getElementById('syBody');if(!b)return;const d=window.syData||{tersembunyi:[]};
+  const aktif=(adminItems||[]).map((x,i)=>({x:x,i:i})).filter(o=>o.x.pokok);
+  const l1=aktif.map(o=>'<div class="pn-item"><div><b>'+esc(o.x.namaDokumen)+'</b><small>'+esc(o.x.administrasi)+' › '+esc(o.x.kategori)+'</small></div><button class="btn light kecil" onclick="sySembunyi('+o.i+')">Sembunyikan</button></div>').join('')||'<div class="muted">Tidak ada item pokok yang tampil.</div>';
+  const l2=d.tersembunyi.map((t,k)=>'<div class="pn-item off"><div><b>'+esc(t.namaDokumen)+'</b><small>'+esc(t.administrasi)+' › '+esc(t.kategori)+'</small></div>'+(t.bisaMunculkan?'<button class="btn light kecil" onclick="syMunculkan('+k+')">Munculkan lagi</button>':'<small class="muted">Diatur admin</small>')+'</div>').join('');
+  b.innerHTML='<div class="pn-note">Menyembunyikan hanya berlaku untuk <b>bulan ini</b>. Bulan lain tidak berubah, dan dokumen yang sudah Anda kumpulkan tidak terhapus. Item yang disembunyikan tidak dihitung sebagai kewajiban bulan ini.</div>'+
+   '<h3 style="margin:14px 0 4px">Administrasi pokok yang tampil ('+aktif.length+')</h3><div class="pn-list">'+l1+'</div>'+
+   (l2?'<h3 style="margin:14px 0 4px">Disembunyikan bulan ini</h3><div class="pn-list">'+l2+'</div>':'')+'<div id="syMsg"></div>';
+}
+function sySembunyi(i){
+  const p=syPeriode(),x=adminItems[i];if(!p||!x)return;
+  if(!confirm('Sembunyikan "'+x.namaDokumen+'" untuk '+PN_BULAN[+p.bulan]+' '+p.tahun+' saja?'))return;
+  callApi('apiSayaItemSembunyi',[{bulan:p.bulan,tahun:p.tahun,kategori:x.kategori,namaDokumen:x.namaDokumen}],()=>{loadAdministrasi();setTimeout(syBuka,600);},e=>{const m=document.getElementById('syMsg');if(m)m.innerHTML='<div class="pn-note">'+esc(e.message||e)+'</div>';});
+}
+function syMunculkan(k){
+  const p=syPeriode(),t=(window.syData||{}).tersembunyi[k];if(!p||!t)return;
+  callApi('apiSayaItemMunculkan',[{bulan:p.bulan,tahun:p.tahun,kategori:t.kategori,namaDokumen:t.namaDokumen}],()=>{loadAdministrasi();setTimeout(syBuka,600);},e=>{const m=document.getElementById('syMsg');if(m)m.innerHTML='<div class="pn-note">'+esc(e.message||e)+'</div>';});
+}
+
+/* ===== v40: Ruang Asesor, kelengkapan GTK dengan pilihan periode (semester / bulan) ===== */
+var asesorKel=null,asesorPer={mode:'SEMESTER',ym:''};
+function asesorMuatKel(awal){
+  const ym=asesorPer.ym||'';const a=asesorPer.mode==='BULAN'&&/^\d{4}-\d{2}$/.test(ym)?[String(+ym.slice(5)),ym.slice(0,4)]:['',''];
+  callApi('apiAsesorKelengkapan',[asesorPer.mode,a[0],a[1]],r=>{asesorKel=r;renderAsesor();},e=>{asesorKel=null;console.warn(e.message||e);renderAsesor();});
+}
+function asesorMerge(d){
+  if(!asesorKel)return d;
+  return Object.assign({},d,{daftarGtk:asesorKel.daftarGtk,persentase:asesorKel.persentase,totalKewajiban:asesorKel.totalKewajiban,terpenuhi:asesorKel.terpenuhi,belumTerpenuhi:asesorKel.belumTerpenuhi,totalGtk:asesorKel.totalGtk});
+}
+function asesorKetStat(){return asesorKel?(asesorKel.mode==='BULAN'?' (bulan)':' (semester)'):'';}
+function asesorPeriodeHtml(){
+  const m=asesorPer.mode,ym=asesorPer.ym||(new Date().getFullYear()+'-'+('0'+(new Date().getMonth()+1)).slice(-2));
+  const th=+ym.slice(0,4),bl=+ym.slice(5);
+  const optB=PN_BULAN.slice(1).map((n,i)=>'<option value="'+(i+1)+'"'+(i+1===bl?' selected':'')+'>'+n+'</option>').join('');
+  const optT=[th-1,th,th+1].map(y=>'<option value="'+y+'"'+(y===th?' selected':'')+'>'+y+'</option>').join('');
+  return '<div class="card panel" style="margin-bottom:12px"><div class="pn-row" style="align-items:flex-end"><div><small class="muted">Periode</small><select id="asPerMode" onchange="asesorPeriodeUbah()"><option value="SEMESTER"'+(m==='SEMESTER'?' selected':'')+'>Semester ini (akumulasi)</option><option value="BULAN"'+(m==='BULAN'?' selected':'')+'>Bulan tertentu</option></select></div>'+
+   (m==='BULAN'?'<div><small class="muted">Bulan</small><select id="asPerBulan" onchange="asesorPeriodeUbah()">'+optB+'</select></div><div><small class="muted">Tahun</small><select id="asPerTahun" onchange="asesorPeriodeUbah()">'+optT+'</select></div>':'')+'</div>'+
+   '<small class="muted" style="display:block;margin-top:8px">'+(asesorKel?'Dihitung untuk: <b>'+esc(asesorKel.label)+'</b>. ':'')+'Kewajiban dan kalender tiap bulan mengikuti aturan yang sama dengan Administrasi Saya.</small></div>';
+}
+function asesorPeriodeUbah(){
+  const m=document.getElementById('asPerMode').value;asesorPer.mode=m;
+  if(m==='BULAN'){const b=document.getElementById('asPerBulan'),t=document.getElementById('asPerTahun');const n=new Date();const bb=b?b.value:String(n.getMonth()+1),tt=t?t.value:String(n.getFullYear());asesorPer.ym=tt+'-'+('0'+bb).slice(-2);}else asesorPer.ym='';
+  const box=document.getElementById('asesorBox');if(box)box.insertAdjacentHTML('afterbegin','<div class="muted" style="padding:6px">Menghitung…</div>');
+  asesorMuatKel();
 }
 </script></body></html>
