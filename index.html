@@ -1787,41 +1787,52 @@ function pnTerapkanWaka(w){
 }
 
 /* modal Atur item */
-let pnItem={i:0,data:null};
+let pnItem={i:0,data:null,bulan:'',cakup:'bulan'};
+function pnBulanSemester(k){const y=+k.slice(0,4);const a=k.slice(5)==='1'?[7,8,9,10,11,12]:[1,2,3,4,5,6];return a.map(m=>y+'-'+('0'+m).slice(-2));}
+function pnBulanLabel(ym){const m=+ym.slice(5);return PN_BULAN[m]+' '+ym.slice(0,4);}
+function pnBulanAwal(){const d=new Date();const now=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2);const l=pnBulanSemester(PN.sem);return l.indexOf(now)>=0?now:l[0];}
+function pnCakupLabel(k){return !k?'semua semester':(/^\d{4}-\d{2}$/.test(k)?pnBulanLabel(k)+' saja':pnLabel(k));}
+function pnCakupKunci(){return pnItem.cakup==='bulan'?pnItem.bulan:(pnItem.cakup==='sem'?PN.sem:'');}
 function pnAturItem(i){
-  const x=PN.rows[i];pnItem={i:i,data:null};
+  const x=PN.rows[i];pnItem={i:i,data:null,bulan:pnBulanAwal(),cakup:'bulan'};
   pnModal('<h2>Atur item administrasi</h2><div class="muted">'+esc(x.nama)+' · '+esc(pnLabel(PN.sem))+'</div><div id="pnItemBody" style="margin-top:12px">Memuat…</div>');
   pnMuatItem();
 }
 function pnMuatItem(){
-  const x=PN.rows[pnItem.i];const bt=pnBulanTahun(PN.sem);
-  callApi('apiAdminItemGtk',[x.idGtk,String(bt.bulan),String(bt.tahun)],d=>{pnItem.data=d;pnRenderItem();},e=>pnPesan('pnItemBody',esc(e.message||e)));
+  const x=PN.rows[pnItem.i];const ym=pnItem.bulan;
+  callApi('apiAdminItemGtk',[x.idGtk,String(+ym.slice(5)),ym.slice(0,4)],d=>{pnItem.data=d;pnRenderItem();},e=>pnPesan('pnItemBody',esc(e.message||e)));
 }
 function pnRenderItem(){
   const d=pnItem.data;const b=document.getElementById('pnItemBody');if(!b)return;
+  const bl=pnBulanLabel(pnItem.bulan);
   const aktif=d.aktif.map((t,k)=>'<div class="pn-item"><div><b>'+esc(t.namaDokumen)+'</b><small>'+esc(t.administrasi)+' › '+esc(t.kategori)+' · '+(t.wajib?'Wajib':'Opsional')+(t.periode?' · '+(t.periode==='BULANAN'?'Setiap bulan':'Per semester'):'')+'</small></div><button class="btn light kecil" onclick="pnSembunyi('+k+')">Sembunyikan</button></div>').join('')||'<div class="muted">Tidak ada item aktif.</div>';
   const sembunyi=d.tersembunyi.map((t,k)=>'<div class="pn-item off"><div><b>'+esc(t.namaDokumen)+'</b><small>'+esc(t.administrasi)+' › '+esc(t.kategori)+'</small></div><button class="btn light kecil" onclick="pnMunculkan('+k+')">Munculkan lagi</button></div>').join('');
-  const tambahan=(d.overrides||[]).filter(o=>String(o.STATUS).toUpperCase()==='AKTIF'&&String(o.AKSI).toUpperCase()==='TAMBAH').map(o=>'<div class="pn-item"><div><b>'+esc(o.NAMA_DOKUMEN)+'</b><small>'+esc(o.KATEGORI_DOKUMEN)+' · item tambahan'+(o.SEMESTER_KUNCI?' · '+esc(pnLabel(o.SEMESTER_KUNCI)):' · semua semester')+'</small></div><button class="btn light kecil" onclick="pnLepasOverride(\''+esc(o.ID_OVERRIDE)+'\')">Lepas</button></div>').join('');
-  b.innerHTML='<div class="pn-note">Tugas aktif: '+(d.tugas.length?d.tugas.map(esc).join(', '):'tidak ada')+'. Menyembunyikan item hanya berlaku untuk guru ini; dokumen yang sudah masuk tidak terhapus.</div>'+
-   '<h3 style="margin:14px 0 4px">Item aktif ('+d.aktif.length+')</h3><div class="pn-list">'+aktif+'</div>'+
-   (sembunyi?'<h3 style="margin:14px 0 4px">Disembunyikan</h3><div class="pn-list">'+sembunyi+'</div>':'')+
+  const tambahan=(d.overrides||[]).filter(o=>String(o.STATUS).toUpperCase()==='AKTIF'&&String(o.AKSI).toUpperCase()==='TAMBAH').map(o=>'<div class="pn-item"><div><b>'+esc(o.NAMA_DOKUMEN)+'</b><small>'+esc(o.KATEGORI_DOKUMEN)+' · item tambahan · '+esc(pnCakupLabel(o.SEMESTER_KUNCI))+'</small></div><button class="btn light kecil" onclick="pnLepasOverride(\''+esc(o.ID_OVERRIDE)+'\')">Lepas</button></div>').join('');
+  const optBulan=pnBulanSemester(PN.sem).map(m=>'<option value="'+m+'"'+(m===pnItem.bulan?' selected':'')+'>'+esc(pnBulanLabel(m))+'</option>').join('');
+  const optCakup=[['bulan','Hanya bulan '+bl],['sem','Seluruh '+pnLabel(PN.sem)],['all','Semua semester']].map(a=>'<option value="'+a[0]+'"'+(a[0]===pnItem.cakup?' selected':'')+'>'+esc(a[1])+'</option>').join('');
+  b.innerHTML='<div class="pn-row"><div><small class="muted">Lihat bulan</small><select id="pnBulanPilih" onchange="pnItem.bulan=this.value;pnMuatItem()">'+optBulan+'</select></div><div><small class="muted">Sembunyikan / tambah berlaku untuk</small><select id="pnCakupPilih" onchange="pnItem.cakup=this.value;pnRenderItem()">'+optCakup+'</select></div></div>'+
+   '<div class="pn-note">Tugas aktif: '+(d.tugas.length?d.tugas.map(esc).join(', '):'tidak ada')+'. Perubahan hanya untuk guru ini dan sesuai cakupan yang dipilih; bulan lain tidak terpengaruh. Dokumen yang sudah masuk tidak terhapus.</div>'+
+   '<h3 style="margin:14px 0 4px">Item aktif, '+esc(bl)+' ('+d.aktif.length+')</h3><div class="pn-list">'+aktif+'</div>'+
+   (sembunyi?'<h3 style="margin:14px 0 4px">Disembunyikan, '+esc(bl)+'</h3><div class="pn-list">'+sembunyi+'</div>':'')+
    (tambahan?'<h3 style="margin:14px 0 4px">Item tambahan</h3><div class="pn-list">'+tambahan+'</div>':'')+
    '<h3 style="margin:14px 0 4px">Tambah item khusus</h3><div class="pn-row"><select id="pnTKat">'+PN.kategori.map(k=>'<option>'+esc(k)+'</option>').join('')+'</select><input id="pnTNama" placeholder="Nama dokumen"></div>'+
-   '<div class="pn-row"><select id="pnTPer"><option value="">Periode otomatis</option><option value="BULANAN">Setiap bulan</option><option value="SEMESTER">Per semester</option></select><select id="pnTWajib"><option value="1">Wajib</option><option value="0">Opsional</option></select><select id="pnTCakup"><option value="sem">Hanya semester ini</option><option value="all">Semua semester</option></select></div>'+
+   '<div class="pn-row"><select id="pnTPer"><option value="">Periode otomatis</option><option value="BULANAN">Setiap bulan</option><option value="SEMESTER">Per semester</option></select><select id="pnTWajib"><option value="1">Wajib</option><option value="0">Opsional</option></select></div>'+
    '<div id="pnItemMsg"></div><button class="btn primary kecil" onclick="pnTambahItem()">Tambah item</button>';
 }
 function pnOv(p,ok){callApi('apiAdminOverrideSimpan',[Object.assign({idGtk:PN.rows[pnItem.i].idGtk},p)],r=>{pnMuatItem();pnMuatSemesterTenang();if(ok)ok(r);},e=>pnPesan('pnItemMsg',esc(e.message||e)));}
-function pnSembunyi(k){const t=pnItem.data.aktif[k];pnOv({aksi:'SEMBUNYI',semesterKunci:PN.sem,kategori:t.kategori,namaDokumen:t.namaDokumen,alasan:'Disembunyikan admin'});}
+function pnSembunyi(k){const t=pnItem.data.aktif[k];const kc=pnCakupKunci();if(!confirm('Sembunyikan "'+t.namaDokumen+'" untuk '+pnCakupLabel(kc)+'?'))return;pnOv({aksi:'SEMBUNYI',semesterKunci:kc,kategori:t.kategori,namaDokumen:t.namaDokumen,alasan:'Disembunyikan admin'});}
 function pnMunculkan(k){
   const t=pnItem.data.tersembunyi[k];
-  const o=(pnItem.data.overrides||[]).filter(o=>String(o.STATUS).toUpperCase()==='AKTIF'&&String(o.AKSI).toUpperCase()==='SEMBUNYI'&&pnNorm(o.NAMA_DOKUMEN)===pnNorm(t.namaDokumen)&&(!o.SEMESTER_KUNCI||o.SEMESTER_KUNCI===PN.sem));
+  const o=(pnItem.data.overrides||[]).filter(o=>String(o.STATUS).toUpperCase()==='AKTIF'&&String(o.AKSI).toUpperCase()==='SEMBUNYI'&&pnNorm(o.NAMA_DOKUMEN)===pnNorm(t.namaDokumen)&&(!o.SEMESTER_KUNCI||o.SEMESTER_KUNCI===PN.sem||o.SEMESTER_KUNCI===pnItem.bulan));
   if(!o.length){pnPesan('pnItemMsg','Penyembunyian item ini tidak ditemukan.');return;}
+  const luas=o.filter(x=>!/^\d{4}-\d{2}$/.test(x.SEMESTER_KUNCI||''));
+  if(luas.length&&!confirm('Item ini disembunyikan untuk '+pnCakupLabel(luas[0].SEMESTER_KUNCI)+'. Memunculkannya berlaku untuk seluruh cakupan itu. Lanjutkan?'))return;
   let n=0;o.forEach(x=>callApi('apiAdminOverrideStatus',[x.ID_OVERRIDE,'NONAKTIF'],()=>{if(++n===o.length){pnMuatItem();pnMuatSemesterTenang();}},e=>pnPesan('pnItemMsg',esc(e.message||e))));
 }
 function pnLepasOverride(id){callApi('apiAdminOverrideStatus',[id,'NONAKTIF'],()=>{pnMuatItem();pnMuatSemesterTenang();});}
 function pnTambahItem(){
   const nama=document.getElementById('pnTNama').value.trim();if(!nama){pnPesan('pnItemMsg','Isi nama dokumen.');return;}
-  pnOv({aksi:'TAMBAH',semesterKunci:document.getElementById('pnTCakup').value==='sem'?PN.sem:'',kategori:document.getElementById('pnTKat').value,namaDokumen:nama,namaAdministrasi:'Item tambahan',periode:document.getElementById('pnTPer').value,wajib:document.getElementById('pnTWajib').value==='1'});
+  pnOv({aksi:'TAMBAH',semesterKunci:pnCakupKunci(),kategori:document.getElementById('pnTKat').value,namaDokumen:nama,namaAdministrasi:'Item tambahan',periode:document.getElementById('pnTPer').value,wajib:document.getElementById('pnTWajib').value==='1'});
 }
 
 /* ---------- Tab 2: Kalender Bulanan ---------- */
