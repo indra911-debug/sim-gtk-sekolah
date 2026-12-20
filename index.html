@@ -642,6 +642,28 @@ body{background:#e9f0fc;color:var(--ink)}
 .as-stat>div:nth-child(2){background:linear-gradient(135deg,#16a34a,#34d399)}
 .as-stat>div:nth-child(3){background:linear-gradient(135deg,#6d28d9,#8b5cf6)}
 .as-stat>div b,.as-stat>div small{color:#fff}.as-stat>div small{opacity:.92}
+/* papan pengumuman (v44) */
+.pgm{margin-top:18px}.pgm .ph{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}.pgm h2{margin:0}
+.pgm-list{display:grid;gap:10px;margin-top:10px}
+.pgm-it{border:1px solid #e3eaf6;border-left:5px solid var(--pc,#2563eb);border-radius:12px;padding:12px 14px;background:#fff}
+.pgm-it.exp{opacity:.55}
+.pgm-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pgm-bd{padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800;color:#fff;background:var(--pc,#2563eb)}
+.pgm-pin{font-size:12px;font-weight:800;color:#b45309;background:#fef3c7;padding:3px 9px;border-radius:999px}
+.pgm-t{font-size:16px;font-weight:800;color:#0f2a5c;margin:6px 0 4px}
+.pgm-b{white-space:pre-line;color:#334155;line-height:1.5;font-size:14px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.pgm-it.open .pgm-b{display:block;-webkit-line-clamp:unset}
+.pgm-more{background:none;border:0;color:#2563eb;font-weight:700;padding:4px 0;cursor:pointer;font-size:13px}
+.pgm-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
+.pgm-meta small{color:#64748b}
+.pgm-form{display:grid;gap:8px;margin:10px 0;padding:14px;border:1px dashed #9db8e8;border-radius:12px;background:#f5f9ff}
+.pgm-form input,.pgm-form textarea,.pgm-form select{padding:10px;border:1px solid #d8e1ef;border-radius:10px;font:inherit;width:100%;box-sizing:border-box}
+.pgm-form textarea{min-height:110px;resize:vertical}
+.pgm-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pgm-form label{font-size:12px;font-weight:700;color:#475569;display:block;margin-bottom:3px}
+.pgm-chk{display:flex;align-items:center;gap:8px;font-weight:700;color:#475569}.pgm-chk input{width:auto}
+.pgm-act{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:700px){.pgm-row{grid-template-columns:1fr}}
+@media print{#homePengumuman{display:none!important}}
 </style></head>
 <body>
 <div id="loginView" class="login"><div class="loginbox" id="sesiPulih" style="display:none"><div class="logo">🎓</div><h1>SIM GTK SEKOLAH</h1><b>SMA Negeri 2 Karang Intan</b><p>Memulihkan sesi Anda…</p><div class="sesi-spin"></div></div><div class="loginbox" id="loginBoxUtama"><div class="logo">🎓</div><h1>SIM GTK SEKOLAH</h1><b>SMA Negeri 2 Karang Intan</b><p>Masuk menggunakan akun Google yang telah didaftarkan oleh administrator sekolah.</p><div id="googleButton" style="display:flex;justify-content:center;margin-top:22px"></div><div id="loginError" class="err"></div><div class="notice">Akun Gmail pribadi dan Google Workspace sekolah dapat digunakan setelah didaftarkan pada sistem.</div></div></div>
@@ -656,7 +678,7 @@ body{background:#e9f0fc;color:var(--ink)}
 <button id="adminToolsNav" data-page="penugasan" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Penugasan &amp; Kalender</span></button>
 <button id="schoolNav" data-page="sekolah" style="display:none"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M8 17v-5M12 17V8M16 17v-3"/></svg><span>Dashboard Sekolah</span></button><button data-page="kinerja"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17.3 6.6 20.2l1.1-6.1L3.2 9.9l6.1-.8z"/></svg><span>PKKS &amp; Kinerja KS</span></button><button id="asesorNav" data-page="asesor" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2.5"/></svg><span>Ruang Asesor</span></button></nav><span id="sideUser" style="display:none"></span><div class="schoolcard"><b>SMA Negeri 2 Karang Intan</b><small>📍 Kab. Banjar, Kalimantan Selatan</small></div></aside>
 <main class="main"><header class="top"><div class="crumbs"><button class="mobile" id="mobile">☰</button><span class="crumbpill"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7.5 9 7.5M5.5 9.5V20h13V9.5"/></svg><b>SIM GTK</b></span><span class="sep">›</span><b id="crumb">Dashboard</b></div><div class="top-r"><span class="online" id="whoRole" style="display:none"></span><button class="iconbtn" id="bellBtn" title="Tenggat &amp; pengumuman" onclick="showPage('dashboard')"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0112 0v5l1.6 2H4.4z"/><path d="M10 21a2 2 0 004 0"/></svg><i class="badge" id="bellBadge" style="display:none">0</i></button><div class="popwrap"><button class="iconbtn" id="helpBtn" title="Bantuan" onclick="togglePop(event,'hMenu')"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.6 9.5a2.5 2.5 0 114 2c-.9.6-1.6 1.1-1.6 2.2M12 17.3v.1"/></svg></button><div class="pop" id="hMenu"><b>Bantuan</b><p>Menu di sebelah kiri menampilkan fitur sesuai peran Anda. Untuk akun, data GTK, atau kendala unggah dokumen, hubungi administrator sekolah.</p></div></div><div class="popwrap"><button class="userpill" id="userPill" onclick="togglePop(event,'uMenu')"><span class="uav" id="uAv">A</span><span class="uname" id="whoName">—</span><svg class="uchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="pop right" id="uMenu"><b id="uMail"></b><small id="whoRoleTxt"></small><button class="btn light" onclick="logout()">Keluar</button></div></div></div></header><div class="content">
-<section class="page active" id="page-dashboard"><div class="hero-banner hero-lg"><div><h1>SMA NEGERI 2<br>KARANG INTAN</h1><small>📍 Desa Kiram, Kab. Banjar</small><small>Kalimantan Selatan</small></div></div><div class="welcome-row"><div><h2>Selamat datang, <span id="wlcNama">Bapak/Ibu</span> 👋</h2><div class="muted">Pusat pengelolaan GTK, pembelajaran, dan administrasi sekolah. <span id="whoEmail"></span></div></div><div class="tp-chip"><b id="hdTgl">—</b><small id="hdJam">—</small></div></div><div id="homeTiles" class="tiles-big"></div><div class="grid"><div class="card stat"><div><div class="statlabel">Total GTK</div><div class="value" id="totalGtk">—</div></div><div class="ico">👥</div></div><div class="card stat"><div><div class="statlabel">Kewajiban</div><div class="value" id="statKewajiban">—</div></div><div class="ico">📋</div></div><div class="card stat"><div><div class="statlabel">Terpenuhi</div><div class="value" id="statTerpenuhi">—</div></div><div class="ico">✔</div></div><div class="card stat"><div><div class="statlabel">Kelengkapan</div><div class="value" id="statKelengkapan">—</div></div><div class="ico">📊</div></div><span id="totalFolder" style="display:none"></span><span id="totalDokumen" style="display:none"></span><span id="statusDatabase" style="display:none">Siap</span></div><div id="homeAdmin"></div><div id="homeTenggat"></div><div id="homeProgress"></div><div class="section"><h2>Akses cepat</h2></div><div class="quickgrid"><button class="quick" data-go="arsip"><span class="quickicon">▤</span><span><b>Arsip digital</b><small>Lihat dokumen sesuai hak akses</small></span></button></div><div class="notice">Link Drive tetap berada di akun pemiliknya. File yang diunggah melalui portal disimpan pada Drive sekolah.</div></section>
+<section class="page active" id="page-dashboard"><div class="hero-banner hero-lg"><div><h1>SMA NEGERI 2<br>KARANG INTAN</h1><small>📍 Desa Kiram, Kab. Banjar</small><small>Kalimantan Selatan</small></div></div><div class="welcome-row"><div><h2>Selamat datang, <span id="wlcNama">Bapak/Ibu</span> 👋</h2><div class="muted">Pusat pengelolaan GTK, pembelajaran, dan administrasi sekolah. <span id="whoEmail"></span></div></div><div class="tp-chip"><b id="hdTgl">—</b><small id="hdJam">—</small></div></div><div id="homeTiles" class="tiles-big"></div><div class="grid"><div class="card stat"><div><div class="statlabel">Total GTK</div><div class="value" id="totalGtk">—</div></div><div class="ico">👥</div></div><div class="card stat"><div><div class="statlabel">Kewajiban</div><div class="value" id="statKewajiban">—</div></div><div class="ico">📋</div></div><div class="card stat"><div><div class="statlabel">Terpenuhi</div><div class="value" id="statTerpenuhi">—</div></div><div class="ico">✔</div></div><div class="card stat"><div><div class="statlabel">Kelengkapan</div><div class="value" id="statKelengkapan">—</div></div><div class="ico">📊</div></div><span id="totalFolder" style="display:none"></span><span id="totalDokumen" style="display:none"></span><span id="statusDatabase" style="display:none">Siap</span></div><div id="homePengumuman"></div><div id="homeAdmin"></div><div id="homeTenggat"></div><div id="homeProgress"></div><div class="section"><h2>Akses cepat</h2></div><div class="quickgrid"><button class="quick" data-go="arsip"><span class="quickicon">▤</span><span><b>Arsip digital</b><small>Lihat dokumen sesuai hak akses</small></span></button></div><div class="notice">Link Drive tetap berada di akun pemiliknya. File yang diunggah melalui portal disimpan pada Drive sekolah.</div></section>
 
 <section class="page" id="page-arsip"><div class="welcome"><div><h1>Arsip Digital</h1><div class="muted">Arsip terpusat untuk pencarian; file tetap tersimpan pada folder GTK pemiliknya sesuai hak akses.</div></div><button class="btn light" onclick="loadDocs()">↻ Muat ulang</button></div><div id="arsipHero"></div><div id="docGroups" class="docgroups"></div><div class="card panel"><div class="arsip-tools"><label for="arsipBulan">📅 Bulan setoran</label><select id="arsipBulan" onchange="terapkanFilterArsip()"><option value="">Semua bulan</option></select><span id="arsipHitung" class="muted"></span></div><div class="tablewrap"><table><thead><tr><th>Nama GTK</th><th>Kategori</th><th>Dokumen</th><th>Bulan</th><th>Metode</th><th>Tanggal unggah</th><th>Akses</th></tr></thead><tbody id="docRows"><tr><td colspan="7" class="empty">Memuat arsip…</td></tr></tbody></table></div></div></section>
 <section class="page" id="page-gtk"><div class="welcome"><div><h1>Data GTK</h1><div class="muted">Direktori profil guru dan tenaga kependidikan sekolah.</div></div><div class="sk-act"><span class="pill" id="gtkCount">Memuat…</span><button class="btn light" id="gtkExportBtn" style="display:none" onclick="eksporGtk()">⬇ Ekspor Excel</button><button class="btn primary" id="addGtkBtn" style="display:none" onclick="formTambahGtk()">＋ Tambah GTK</button></div></div>
@@ -1107,7 +1129,7 @@ function tambahTenggat(){
 }
 function hapusTenggat(id){if(confirm('Hapus tenggat ini?'))callApi('apiTenggatHapus',[id],()=>renderTenggat());}
 function renderHome(){
-  setNama();renderTiles();renderTenggat();renderAdminHome();
+  setNama();renderTiles();renderPengumuman();renderTenggat();renderAdminHome();
   const box=document.getElementById('homeProgress'); if(!box||!idToken||!currentUser)return;
   if(currentUser.peran==='ADMIN'){box.innerHTML='';return;}
   callApi('apiAdministrasiSaya',[],r=>{
@@ -1961,4 +1983,48 @@ function asesorPeriodeUbah(){
 }
 
 function skModeUbah(){window._skMode=(window._skMode==='BULAN')?'SEMESTER':'BULAN';loadSchoolDashboard();}
+
+/* ===== PAPAN PENGUMUMAN (v44) ===== */
+var PGM_KAT={UMUM:['Umum','📣','#2563eb'],ADMINISTRASI:['Administrasi','📋','#ea580c'],KEGIATAN:['Kegiatan','🎉','#16a34a'],JADWAL:['Jadwal','🗓️','#7c3aed'],PENTING:['Penting','❗','#dc2626']};
+var pgmList=[];
+function pgmTgl(s){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(s||''));if(!m)return '';var b=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];return Number(m[3])+' '+b[Number(m[2])-1]+' '+m[1];}
+function renderPengumuman(){
+  var box=document.getElementById('homePengumuman');if(!box||!idToken||!currentUser)return;
+  var admin=currentUser.peran==='ADMIN';
+  callApi('apiPengumumanDaftar',[],function(list){
+    pgmList=list||[];
+    var form=admin?'<div id="pgmFormBox"></div>':'';
+    var items=pgmList.map(function(x,i){
+      var k=PGM_KAT[x.kategori]||PGM_KAT.UMUM;
+      var panjang=(x.isi||'').length>220||(x.isi||'').split('\n').length>4;
+      return '<div class="pgm-it'+(x.kedaluwarsa?' exp':'')+'" style="--pc:'+k[2]+'" id="pgm-'+i+'">'+
+        '<div class="pgm-top"><span class="pgm-bd">'+k[1]+' '+k[0]+'</span>'+(x.penting?'<span class="pgm-pin">📌 Disematkan</span>':'')+(x.kedaluwarsa?'<span class="pgm-pin" style="background:#e2e8f0;color:#475569">Sudah berakhir</span>':'')+'</div>'+
+        '<div class="pgm-t">'+esc(x.judul)+'</div><div class="pgm-b">'+esc(x.isi)+'</div>'+
+        (panjang?'<button class="pgm-more" onclick="pgmBuka('+i+',this)">Selengkapnya ▾</button>':'')+
+        '<div class="pgm-meta"><small>Diposting '+esc(pgmTgl(x.dibuat))+(x.berlakuSampai?' • berlaku sampai '+esc(pgmTgl(x.berlakuSampai)):'')+(x.diubah?' • diperbarui '+esc(pgmTgl(x.diubah)):'')+'</small>'+
+        (admin?'<span class="pgm-act"><button class="btn light kecil" onclick="pgmForm('+i+')">Ubah</button><button class="btn light kecil" onclick="pgmHapus('+i+')">Hapus</button></span>':'')+'</div></div>';
+    }).join('');
+    var kosong='<div class="muted" style="padding:8px 0">'+(admin?'Belum ada pengumuman. Klik “Buat pengumuman” untuk menulis yang pertama.':'Belum ada pengumuman.')+'</div>';
+    box.innerHTML='<div class="card panel pgm"><div class="ph"><h2>📢 Papan Pengumuman</h2>'+(admin?'<button class="btn primary kecil" onclick="pgmForm(-1)">+ Buat pengumuman</button>':'')+'</div>'+form+'<div class="pgm-list">'+(items||kosong)+'</div></div>';
+  },function(){box.innerHTML='';});
+}
+function pgmBuka(i,btn){var el=document.getElementById('pgm-'+i);if(!el)return;var o=el.classList.toggle('open');btn.textContent=o?'Sembunyikan ▴':'Selengkapnya ▾';}
+function pgmForm(i){
+  var fb=document.getElementById('pgmFormBox');if(!fb)return;
+  var x=i>=0?pgmList[i]:{judul:'',isi:'',kategori:'UMUM',penting:false,berlakuSampai:'',id:''};
+  var opt=Object.keys(PGM_KAT).map(function(k){return '<option value="'+k+'"'+(x.kategori===k?' selected':'')+'>'+PGM_KAT[k][1]+' '+PGM_KAT[k][0]+'</option>';}).join('');
+  fb.innerHTML='<div class="pgm-form"><input type="hidden" id="pgmId" value="'+esc(x.id||'')+'">'+
+    '<div><label>Judul</label><input id="pgmJudul" maxlength="120" placeholder="mis. Batas pengumpulan administrasi Desember" value="'+esc(x.judul)+'"></div>'+
+    '<div><label>Isi pengumuman</label><textarea id="pgmIsi" maxlength="1500" placeholder="Tulis isi pengumuman di sini…">'+esc(x.isi)+'</textarea></div>'+
+    '<div class="pgm-row"><div><label>Kategori</label><select id="pgmKat">'+opt+'</select></div><div><label>Berlaku sampai (boleh dikosongkan)</label><input id="pgmSampai" type="date" value="'+esc(x.berlakuSampai||'')+'"></div></div>'+
+    '<label class="pgm-chk"><input type="checkbox" id="pgmPenting"'+(x.penting?' checked':'')+'> 📌 Sematkan di bagian atas</label>'+
+    '<div class="pgm-act"><button class="btn primary" onclick="pgmSimpan()">'+(i>=0?'Simpan perubahan':'Terbitkan')+'</button><button class="btn light" onclick="document.getElementById(\'pgmFormBox\').innerHTML=\'\'">Batal</button></div></div>';
+  var j=document.getElementById('pgmJudul');if(j){j.focus();fb.scrollIntoView({behavior:'smooth',block:'nearest'});}
+}
+function pgmSimpan(){
+  var p={id:document.getElementById('pgmId').value,judul:document.getElementById('pgmJudul').value.trim(),isi:document.getElementById('pgmIsi').value.trim(),kategori:document.getElementById('pgmKat').value,berlakuSampai:document.getElementById('pgmSampai').value,penting:document.getElementById('pgmPenting').checked};
+  if(!p.judul||!p.isi){alert('Isi judul dan isi pengumuman terlebih dahulu.');return;}
+  callApi('apiPengumumanSimpan',[p],function(){renderPengumuman();});
+}
+function pgmHapus(i){var x=pgmList[i];if(!x)return;if(confirm('Hapus pengumuman "'+x.judul+'"? Tindakan ini tidak bisa dibatalkan.'))callApi('apiPengumumanHapus',[x.id],function(){renderPengumuman();});}
 </script></body></html>
