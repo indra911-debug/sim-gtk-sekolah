@@ -2027,4 +2027,39 @@ function pgmSimpan(){
   callApi('apiPengumumanSimpan',[p],function(){renderPengumuman();});
 }
 function pgmHapus(i){var x=pgmList[i];if(!x)return;if(confirm('Hapus pengumuman "'+x.judul+'"? Tindakan ini tidak bisa dibatalkan.'))callApi('apiPengumumanHapus',[x.id],function(){renderPengumuman();});}
+
+/* ===== SEMESTER DI DASHBOARD GURU (v47) =====
+   Dashboard awalnya hanya menghitung bulan berjalan, sehingga bulan asesmen (mis. Desember) tampak "kosong".
+   Sekarang kartu angka memakai akumulasi semester berjalan (aturan sama dengan Dashboard Sekolah): item per-semester dihitung sekali. */
+var semGuruToken=0;
+(function(){
+  var asli=renderHome;
+  renderHome=function(){asli();semesterGuru();};
+})();
+function semesterGuru(){
+  if(!currentUser||!idToken||currentUser.peran==='ADMIN'||currentUser.peran==='ASESOR')return;
+  var tok=++semGuruToken;
+  var n=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Makassar'}));
+  var y=n.getFullYear(),m=n.getMonth()+1,awal=m>=7?7:1,daftar=[];
+  for(var i=awal;i<=m;i++)daftar.push(i);
+  Promise.all(daftar.map(function(b){return rpc('apiAdministrasiSaya',[String(b),String(y)]).catch(function(){return null;});})).then(function(rs){
+    if(tok!==semGuruToken)return;
+    var tot=0,ok=0,seen={},valid=0;
+    rs.forEach(function(r){
+      if(!r||!r.administrasi)return;valid++;
+      (r.administrasi.items||[]).forEach(function(x){
+        if(!x.wajib)return;
+        if(x.periode==='SEMESTER'){var k=(x.kategori||'')+'|'+(x.namaDokumen||'');if(seen[k])return;seen[k]=1;}
+        tot++;if(x.terpenuhi)ok++;
+      });
+    });
+    if(valid<daftar.length)return; /* data tidak lengkap: biarkan angka bulan berjalan */
+    setStat('statKewajiban',tot);setStat('statTerpenuhi',ok);setKelengkapan(tot?Math.round(ok/tot*100):null);
+    var BL=['','Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+    var ket=(awal===7?'Ganjil':'Genap')+' ('+BL[awal]+'–'+BL[m]+')';
+    [['statKewajiban','Kewajiban semester'],['statTerpenuhi','Terpenuhi semester'],['statKelengkapan','Kelengkapan semester']].forEach(function(p){
+      var e=document.getElementById(p[0]);if(!e||!e.parentNode)return;var l=e.parentNode.querySelector('.statlabel');if(l){l.textContent=p[1];l.title='Semester '+ket;}
+    });
+  });
+}
 </script></body></html>
