@@ -886,7 +886,7 @@ function showApp(stats){
   document.getElementById('schoolNav').style.display=privileged?'':'none';
   document.getElementById('profileNav').style.display=currentUser.peran==='ADMIN'?'none':'';
   document.getElementById('administrationNav').style.display=currentUser.peran==='ADMIN'?'none':'';
-  document.getElementById('asesorNav').style.display=['ASESOR','ADMIN','KEPALA_SEKOLAH'].includes(currentUser.peran)?'':'none';
+  document.getElementById('asesorNav').style.display=['ASESOR','ADMIN','KEPALA_SEKOLAH','KTU'].includes(currentUser.peran)?'':'none';
   if(currentUser.peran==='ASESOR'){
     document.querySelectorAll('.nav button').forEach(b=>{b.style.display=b.id==='asesorNav'?'':'none';});
     document.querySelectorAll('.pg-nav,.navlabel').forEach(()=>{});
