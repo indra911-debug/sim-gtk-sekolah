@@ -1304,8 +1304,11 @@ function loadProfile(){
     if(homeCache)isiProfAdm(homeCache);else callApi('apiAdministrasiSaya',[],x=>{homeCache=((x||{}).administrasi||{}).items||[];isiProfAdm(homeCache);},()=>{const e=document.getElementById('profAdm');if(e)e.textContent='Tidak tersedia untuk akun ini.';});
     callApi('apiDaftarDokumen',[],d=>{
       const mine=(d||[]).filter(x=>x.namaGtk===nama).slice().reverse();
+      const _bk=x=>{let b=String(x.bulan||'');if(/^\d{4}-\d{2}$/.test(b))return b;const t=String(x.tanggal||''),m=t.match(/(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/);return m?m[3]+'-'+('0'+m[2]).slice(-2):'';};
+      const _bl=x=>{const k=_bk(x);return k?ARS_BL[Number(k.slice(5))]+' '+k.slice(0,4):'';};
+      const mineDok=mine.slice().sort((p,q)=>_bk(q).localeCompare(_bk(p)));
       const dk=document.getElementById('profDok'),rw=document.getElementById('profRiw');
-      if(dk)dk.innerHTML=mine.length?mine.map(x=>'<div class="aktv"><span class="ikon">'+ikonDokumen(x.namaDokumen)+'</span><div><b>'+esc(x.namaDokumen)+'</b><small class="muted">'+esc(x.kategori)+'</small></div>'+(x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">Buka ↗</a>':'')+'</div>').join(''):'Belum ada dokumen.';
+      if(dk)dk.innerHTML=mine.length?mineDok.map(x=>'<div class="aktv"><span class="ikon">'+ikonDokumen(x.namaDokumen)+'</span><div><b>'+esc(x.namaDokumen)+'</b><small class="muted">'+esc(x.kategori)+(_bl(x)?' · '+esc(_bl(x)):'')+'</small></div>'+(x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">Buka ↗</a>':'')+'</div>').join(''):'Belum ada dokumen.';
       if(rw)rw.innerHTML=mine.length?mine.map(x=>'<div class="aktv"><span class="ikon">⬆️</span><div><b>Mengunggah '+esc(x.namaDokumen)+'</b></div><span class="pill">'+esc(String(x.tanggal||'').slice(0,10))+'</span></div>').join(''):'Belum ada riwayat.';
     },()=>{});
   },e=>document.getElementById('profileBox').textContent=e.message||String(e));
