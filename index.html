@@ -705,9 +705,9 @@ body{background:#e9f0fc;color:var(--ink)}
 <div id="pkksShade" onclick="tutupRuangPkks()"></div>
  <div class="card panel" id="pkksUploadPanel" style="display:none">
   <button class="drawer-x" onclick="tutupRuangPkks()" title="Tutup">✕</button>
-  <h2>Kelola Bukti PKKS</h2>
+  <h2 id="pkksPanelJudul">Kelola Bukti PKKS</h2>
   <p class="muted" id="pkksSelectedRoom">Pilih ruang PKKS terlebih dahulu.</p>
-  <div class="formgrid">
+  <div id="pkksFormWrap"><div class="formgrid">
    <div class="field"><label>Pilih butir</label><select id="pkksButirPilih"></select></div>
    <div class="field"><label>Judul bukti</label><input id="pkksBuktiJudul" placeholder="Contoh: SK Tim Pengembang Sekolah"></div>
    <div class="field"><label>Metode</label><select id="pkksBuktiMetode" onchange="togglePkksMetode()"><option value="LINK">Tautan Google Drive/Docs</option><option value="UPLOAD">Upload file</option></select></div>
@@ -715,7 +715,7 @@ body{background:#e9f0fc;color:var(--ink)}
    <div class="field" id="pkksFileWrap" style="display:none"><label>File (maks. 10 MB)</label><input id="pkksBuktiFile" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png"></div>
    <div class="field"><label>Keterangan</label><input id="pkksBuktiKet" placeholder="Keterangan tambahan"></div>
   </div>
-  <button class="btn primary" onclick="simpanBuktiPkks()">Simpan bukti PKKS</button><span id="pkksMsg" class="muted"></span>
+  <button class="btn primary" onclick="simpanBuktiPkks()">Simpan bukti PKKS</button><span id="pkksMsg" class="muted"></span></div>
  </div>
 </section>
 
@@ -1639,6 +1639,7 @@ function bukaRuangPkks(id){
  const b=(kinerjaCache.butir||[]).find(x=>x.ID_BUTIR===id);if(!b)return;pkksButirTerpilih=id;
  document.getElementById('pkksUploadPanel').style.display='block';document.getElementById('pkksShade').style.display='block';
  document.getElementById('pkksSelectedRoom').textContent=b.KODE_BUTIR+' — '+b.JUDUL_BUTIR;
+ {const _p=pkksPengelola();const fw=document.getElementById('pkksFormWrap'),pj=document.getElementById('pkksPanelJudul');if(fw)fw.style.display=_p?'':'none';if(pj)pj.textContent=_p?'Kelola Bukti PKKS':'Bukti PKKS (hanya lihat)';}
  document.getElementById('pkksButirPilih').innerHTML='<option value="'+esc(id)+'">'+esc(b.KODE_BUTIR+' — '+b.JUDUL_BUTIR)+'</option>';
  const bukti=(kinerjaCache.bukti||[]).filter(x=>x.ID_BUTIR===id);
  let box=document.getElementById('pkksEvidenceList');if(!box){box=document.createElement('div');box.id='pkksEvidenceList';document.getElementById('pkksUploadPanel').appendChild(box);}
@@ -1646,10 +1647,12 @@ function bukaRuangPkks(id){
  box.innerHTML=(ds?'<div class="pk-desk"><b>Deskripsi butir</b><p>'+esc(ds)+'</p></div>':'')+'<h3>Bukti yang sudah dikumpulkan ('+bukti.length+' · target '+f.g+')</h3>'+(bukti.map(x=>pkksBuktiKartu(x)).join('')||'<p class="muted">Belum ada bukti. Jadilah kontributor pertama.</p>');
 }
 function tutupRuangPkks(){pkksButirTerpilih='';const p=document.getElementById('pkksUploadPanel'),h=document.getElementById('pkksShade');if(p)p.style.display='none';if(h)h.style.display='none';}
-function pkksBolehKelola(x){
+const PKKS_PENGELOLA_EMAIL=['indra305@guru.sma.belajar.id'];
+function pkksPengelola(){
  if(!currentUser)return false;
- return currentUser.peran==='ADMIN'||currentUser.peran==='KEPALA_SEKOLAH'||(x.KONTRIBUTOR_EMAIL&&String(x.KONTRIBUTOR_EMAIL).toLowerCase()===String(currentUser.email||'').toLowerCase());
+ return ['ADMIN','KEPALA_SEKOLAH','KTU'].indexOf(currentUser.peran)>=0||PKKS_PENGELOLA_EMAIL.indexOf(String(currentUser.email||'').trim().toLowerCase())>=0;
 }
+function pkksBolehKelola(x){return pkksPengelola();}
 function pkksBolehHapus(){return !!currentUser&&currentUser.peran==='ADMIN';}
 function pkksBuktiKartu(x){
  const id=esc(x.ID_BUKTI);
