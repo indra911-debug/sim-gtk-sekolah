@@ -1411,6 +1411,32 @@ function asesorDetailHtml(){
   h+='<div class="card panel" style="margin-top:14px"><h2 style="margin:0 0 8px;font-size:17px">Riwayat dokumen terunggah ('+dk.length+')</h2>'+(dk.length?'<div class="tablewrap"><table class="mini"><thead><tr><th>Bulan</th><th>Dokumen</th><th>Kategori</th><th>Tautan</th>'+(isAdm?'<th>Aksi (Admin)</th>':'')+'</tr></thead><tbody>'+dk.map(d=>{const b=(d.bulan||'').split('-');return '<tr><td>'+(b[1]?esc(BL[Number(b[1])-1]+' '+b[0]):'-')+'</td><td>'+esc(d.namaDokumen)+(d.metode?'<small class="muted" style="display:block">'+(String(d.metode).toUpperCase()==='LINK'?'🔗 Link':'📎 Upload file')+'</small>':'')+'</td><td>'+esc(d.kategori)+'</td><td>'+(d.url?'<a href="'+esc(d.url)+'" target="_blank" rel="noopener">Buka ↗</a>':'-')+'</td>'+(isAdm?'<td>'+(d.id?'<div style="display:flex;gap:6px;flex-wrap:wrap">'+(String(d.metode).toUpperCase()==='LINK'?'<button class="btn light kecil" onclick="asesorGantiLink(\''+esc(d.id)+'\')">Ganti link</button>':'')+'<button class="btn danger kecil" onclick="asesorHapusDok(\''+esc(d.id)+'\')">🗑 Hapus</button></div>':'')+'</td>':'')+'</tr>';}).join('')+'</tbody></table></div>':'<div class="muted">Belum ada dokumen yang diunggah.</div>')+'</div>';
   return h;
 }
+var asesorKeg=null,asesorKegMuat=false;
+function asesorKegiatanMuat(){
+  if(asesorKeg||asesorKegMuat)return;asesorKegMuat=true;
+  callApi('apiAsesorKegiatan',[],r=>{asesorKeg=r;asesorKegMuat=false;if(asesorTab==='kegiatan')renderAsesor();},
+    e=>{asesorKegMuat=false;asesorKeg={aktif:false,kegiatan:[],galat:e.message||String(e)};if(asesorTab==='kegiatan')renderAsesor();});
+}
+function asesorKegiatanHtml(){
+  const g=asesorKeg;
+  if(!g)return '<div class="card panel">Memuat kegiatan sekolah…</div>';
+  if(!g.aktif||!(g.kegiatan||[]).length)return '<div class="card panel"><div class="notice">Data kegiatan sekolah belum tersedia.'+(g.galat?' ('+esc(g.galat)+')':'')+'</div></div>';
+  const kel={};g.kegiatan.forEach(k=>{(kel[k.kelompok||'Lainnya']=kel[k.kelompok||'Lainnya']||[]).push(k);});
+  const ikon={'JK-GEOPARK':'🌋','JK-SEHAT':'💪','JK-BERSIH':'🧹','JK-SOSIAL':'🤝','JK-TAQWA':'🕌','JK-ANTIKEK':'🛡️','G7KAIH':'🌟'};
+  const tF=g.kegiatan.reduce((n,k)=>n+k.foto,0),tL=g.kegiatan.reduce((n,k)=>n+k.laporan,0),ada=g.kegiatan.filter(k=>k.foto||k.laporan).length;
+  let h='<div class="as-stat card panel"><div><b>'+ada+' / '+g.kegiatan.length+'</b><small>Kegiatan terdokumentasi</small></div><div><b>'+tF+'</b><small>Foto dan video</small></div><div><b>'+tL+'</b><small>Laporan dan program</small></div></div>';
+  Object.keys(kel).forEach(gn=>{
+    h+='<div class="card panel" style="margin-top:14px"><h2 style="margin:0 0 8px;font-size:17px">'+esc(gn)+'</h2>'+kel[gn].map(k=>{
+      const ok=k.foto||k.laporan;
+      return '<div class="as-row"><span class="as-i">'+(ikon[k.kode]||'📌')+'</span><div class="as-t"><b>'+esc(k.nama)+'</b><small class="muted">'+
+        (ok?k.foto+' foto/video · '+k.laporan+' laporan/program'+(k.terakhir?' · terakhir '+esc(k.terakhir):''):esc(k.catatan||'Belum ada dokumentasi'))+'</small></div>'+
+        (ok?'<span class="abd ok">Terdokumentasi</span>':'<span class="abd wj">Belum ada</span>')+
+        (k.url?'<a class="btn light kecil" href="'+esc(k.url)+'" target="_blank" rel="noopener">Buka folder ↗</a>':'')+'</div>';
+    }).join('')+'</div>';
+  });
+  h+='<p class="muted" style="margin-top:10px">Dihitung dari isi folder Drive sekolah, diperbarui '+esc(g.diperbarui||'-')+'. Foto tidak ditampilkan di sini; akses foto mengikuti izin Drive.</p>';
+  return h;
+}
 function asesorGo(t){asesorTab=t;asesorDetail=null;asesorBidang=null;renderAsesor();}
 function loadAsesor(){
   if(!idToken)return;
@@ -1424,7 +1450,7 @@ function renderAsesor(){
   let h='<div class="pk-banner sk-banner"><div class="pk-img"></div><div class="pk-txt"><h2>Ruang Asesor</h2><p>SMA Negeri 2 Karang Intan. Data ditampilkan baca-saja, tanpa data pribadi GTK.</p></div><div class="pk-medal">🧾</div><div class="pk-year"><small>Dicetak</small><b>'+new Date().toLocaleDateString('id-ID')+'</b></div></div>';
   const st=[['pb','👥','Total GTK',d.totalGtk,null],['pg','📋','Kelengkapan Administrasi'+asesorKetStat(),nul(dm.persentase)?'–':dm.persentase+'%',nul(dm.persentase)?0:dm.persentase],['po','📎','Bukti PKKS',k.totalBukti,null],['pp','🎯','Kelengkapan PKKS',pp+'%',pp]];
   h+='<div class="pk-stats">'+st.map(x=>'<div class="pk-stat '+x[0]+'"><div class="pk-ico">'+x[1]+'</div><div class="pk-st-t"><small>'+x[2]+'</small><b>'+x[3]+'</b>'+(x[4]===null?'':'<div class="pk-st-b"><span class="pk-track"><i style="width:'+x[4]+'%"></i></span></div>')+'</div></div>').join('')+'</div>';
-  const tabs=[['ringkasan','Ringkasan'],['gtk','Kelengkapan GTK'],['pkks','PKKS']];
+  const tabs=[['ringkasan','Ringkasan'],['gtk','Kelengkapan GTK'],['pkks','PKKS'],['kegiatan','Kegiatan Sekolah']];
   h+='<div class="pk-tabs">'+tabs.map(t=>'<button class="'+(asesorTab===t[0]?'on':'')+'" onclick="asesorGo(\''+t[0]+'\')">'+t[1]+'</button>').join('')+'</div>';
   if(asesorTab==='ringkasan'&&asesorBidang){box.innerHTML=h+asesorBidangHtml();return;}
   if(asesorTab==='ringkasan'){
@@ -1451,6 +1477,7 @@ function renderAsesor(){
         return '<div class="aktv"><span class="ikon">'+(ev.length>=tg?'✅':'⬜')+'</span><div style="min-width:0;flex:1"><button type="button" class="pk-tog" onclick="pkksAsesorToggle(\''+bid+'\')"><span id="pkc-'+bid+'">▸</span> <b>'+esc(b.KODE_BUTIR)+' · '+esc(b.JUDUL_BUTIR)+'</b></button>'+det+'</div><span class="pill">'+ev.length+' / '+tg+'</span></div>';}).join('')||'<div class="muted">Belum ada butir.</div>')+'</div>';
     });
   }
+  if(asesorTab==='kegiatan'){box.innerHTML=h+asesorKegiatanHtml();asesorKegiatanMuat();return;}
   box.innerHTML=h;
   if(asesorPkksBuka&&asesorTab==='pkks'){const _b=asesorPkksBuka;asesorPkksBuka='';try{pkksAsesorToggle(_b);}catch(e){}}
 }
