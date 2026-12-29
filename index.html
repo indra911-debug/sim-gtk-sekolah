@@ -2032,7 +2032,7 @@ function renderPengumuman(){
       var panjang=(x.isi||'').length>220||(x.isi||'').split('\n').length>4;
       return '<div class="pgm-it'+(x.kedaluwarsa?' exp':'')+'" style="--pc:'+k[2]+'" id="pgm-'+i+'">'+
         '<div class="pgm-top"><span class="pgm-bd">'+k[1]+' '+k[0]+'</span>'+(x.penting?'<span class="pgm-pin">📌 Disematkan</span>':'')+(x.kedaluwarsa?'<span class="pgm-pin" style="background:#e2e8f0;color:#475569">Sudah berakhir</span>':'')+'</div>'+
-        '<div class="pgm-t">'+esc(x.judul)+'</div><div class="pgm-b">'+esc(x.isi)+'</div>'+
+        '<div class="pgm-t">'+esc(x.judul)+'</div><div class="pgm-b">'+pgmTaut(x.isi)+'</div>'+
         (panjang?'<button class="pgm-more" onclick="pgmBuka('+i+',this)">Selengkapnya ▾</button>':'')+
         '<div class="pgm-meta"><small>Diposting '+esc(pgmTgl(x.dibuat))+(x.berlakuSampai?' • berlaku sampai '+esc(pgmTgl(x.berlakuSampai)):'')+(x.diubah?' • diperbarui '+esc(pgmTgl(x.diubah)):'')+'</small>'+
         (admin?'<span class="pgm-act"><button class="btn light kecil" onclick="pgmForm('+i+')">Ubah</button><button class="btn light kecil" onclick="pgmHapus('+i+')">Hapus</button></span>':'')+'</div></div>';
@@ -2040,6 +2040,14 @@ function renderPengumuman(){
     var kosong='<div class="muted" style="padding:8px 0">'+(admin?'Belum ada pengumuman. Klik “Buat pengumuman” untuk menulis yang pertama.':'Belum ada pengumuman.')+'</div>';
     box.innerHTML='<div class="card panel pgm"><div class="ph"><h2>📢 Papan Pengumuman</h2>'+(admin?'<button class="btn primary kecil" onclick="pgmForm(-1)">+ Buat pengumuman</button>':'')+'</div>'+form+'<div class="pgm-list">'+(items||kosong)+'</div></div>';
   },function(){box.innerHTML='';});
+}
+/* v53: tautan di isi pengumuman bisa diklik (teks lain tetap di-escape) */
+function pgmTaut(t){
+  return String(t||'').split(/(https?:\/\/[^\s<>"']+)/g).map(function(b,i){
+    if(i%2===0)return esc(b);
+    var ekor=(b.match(/[.,;:!?)\]]+$/)||[''])[0],u=b.slice(0,b.length-ekor.length);
+    return '<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(u)+'</a>'+esc(ekor);
+  }).join('');
 }
 function pgmBuka(i,btn){var el=document.getElementById('pgm-'+i);if(!el)return;var o=el.classList.toggle('open');btn.textContent=o?'Sembunyikan ▴':'Selengkapnya ▾';}
 function pgmForm(i){
@@ -2101,6 +2109,7 @@ function semesterGuru(){
 #homePengumuman,#homePengumuman .pgm,#homePengumuman .pgm-it{min-width:0;max-width:100%;box-sizing:border-box}
 #homePengumuman .pgm-list{grid-template-columns:minmax(0,1fr)}
 #homePengumuman .pgm-t,#homePengumuman .pgm-b{overflow-wrap:anywhere}
+#homePengumuman .pgm-b a{color:#2563eb;font-weight:700;text-decoration:underline}
 @media(min-width:1001px){.adm-grid2.tg-guru{grid-template-columns:minmax(240px,1fr) 1.9fr;align-items:start}}
 </style>
 </body></html>
