@@ -1118,7 +1118,7 @@ function renderTenggat(){
     const baris=(list||[]).map(t=>{const d=Math.round((new Date(t.tanggal+'T23:59:59')-now)/86400000);
       const lbl=d<0?'Terlambat '+(-d)+' hari':d===0?'Hari ini':'H-'+d;
       return '<div class="tenggat-row'+(d<=3?' warn':'')+'"><div><b>'+esc(t.judul)+'</b><small class="muted">'+esc(t.tanggal)+(t.keterangan?' • '+esc(t.keterangan):'')+'</small></div><span class="pill">'+lbl+'</span>'+(admin?'<button class="btn light kecil" onclick="hapusTenggat(\''+esc(t.id)+'\')">Hapus</button>':'')+'</div>';}).join('');
-    if(!admin){box.innerHTML='<div class="adm-grid2"><div class="card panel tenggat" style="margin:0"><h2>Tenggat pengumpulan</h2>'+(baris||'<div class="muted">Belum ada tenggat.</div>')+'</div><div class="card panel"><h2>Kalender kegiatan sekolah</h2>'+kalHtml(list)+'</div></div>';return;}
+    if(!admin){box.innerHTML='<div class="adm-grid2 tg-guru"><div class="card panel tenggat" style="margin:0"><h2>Tenggat pengumpulan</h2>'+(baris||'<div class="muted">Belum ada tenggat.</div>')+'</div><div class="card panel"><h2>Kalender kegiatan sekolah</h2>'+kalHtml(list)+'</div></div>';return;}
     box.innerHTML='<div class="card panel tenggat"><h2>Tenggat pengumpulan</h2>'+(baris||'<div class="muted">Belum ada tenggat.</div>')+(admin?'<div class="tenggat-form"><input id="tgJudul" placeholder="Judul, mis. Laporan bulan Desember" maxlength="120"><input id="tgTgl" type="date"><button class="btn primary" onclick="tambahTenggat()">Tambah tenggat</button></div>':'')+'</div>';
   },()=>{box.innerHTML='';});
 }
@@ -2095,4 +2095,8 @@ function semesterGuru(){
     });
   });
 }
-</script></body></html>
+</script><style>/* v51: bingkai papan pengumuman berwarna; kolom tenggat guru diperkecil */
+#homePengumuman .pgm{border:2px solid #2563eb;border-top:7px solid #f59e0b;border-radius:18px;box-shadow:0 10px 26px rgba(37,99,235,.16)}
+@media(min-width:1001px){.adm-grid2.tg-guru{grid-template-columns:minmax(240px,1fr) 1.9fr;align-items:start}}
+</style>
+</body></html>
