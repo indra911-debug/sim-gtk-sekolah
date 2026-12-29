@@ -2097,6 +2097,10 @@ function semesterGuru(){
 }
 </script><style>/* v51: bingkai papan pengumuman berwarna; kolom tenggat guru diperkecil */
 #homePengumuman .pgm{border:2px solid #2563eb;border-top:7px solid #f59e0b;border-radius:18px;box-shadow:0 10px 26px rgba(37,99,235,.16)}
+/* v52: isi pengumuman tidak melebar keluar layar HP */
+#homePengumuman,#homePengumuman .pgm,#homePengumuman .pgm-it{min-width:0;max-width:100%;box-sizing:border-box}
+#homePengumuman .pgm-list{grid-template-columns:minmax(0,1fr)}
+#homePengumuman .pgm-t,#homePengumuman .pgm-b{overflow-wrap:anywhere}
 @media(min-width:1001px){.adm-grid2.tg-guru{grid-template-columns:minmax(240px,1fr) 1.9fr;align-items:start}}
 </style>
 </body></html>
